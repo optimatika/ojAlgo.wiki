@@ -13,7 +13,7 @@ Compared to using ojAlgo's [MarkowitzModel](http://ojalgo.org/generated/org/ojal
 
 ## Example code
 
-```
+```java
 import static org.ojalgo.constant.BigMath.*;
 
 import org.ojalgo.OjAlgoUtils;
