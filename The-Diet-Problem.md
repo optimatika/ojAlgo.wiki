@@ -7,7 +7,7 @@ It should be easy for you to adapt this example code to whatever optimization pr
 
 # Details
 
-```
+```java
 import org.ojalgo.OjAlgoUtils;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.optimisation.Expression;
