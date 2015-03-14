@@ -1,0 +1,95 @@
+import static org.ojalgo.constant.PrimitiveMath.*;
+import static org.ojalgo.function.PrimitiveFunction.*;
+
+import java.io.File;
+
+import org.ojalgo.OjAlgoUtils;
+import org.ojalgo.array.Array2D;
+import org.ojalgo.array.ArrayAnyD;
+import org.ojalgo.array.BufferArray;
+import org.ojalgo.function.aggregator.AggregatorFunction;
+import org.ojalgo.function.aggregator.PrimitiveAggregator;
+import org.ojalgo.machine.JavaType;
+import org.ojalgo.netio.BasicLogger;
+import org.ojalgo.random.Uniform;
+
+/**
+ * The basics on how to use what's in the org.ojalgo.array package.
+ *
+ * @author apete
+ */
+public class ArrayBasics {
+
+    public static void main(final String[] args) {
+
+        BasicLogger.debug();
+        BasicLogger.debug(ArrayBasics.class.getSimpleName());
+        BasicLogger.debug(OjAlgoUtils.getTitle());
+        BasicLogger.debug(OjAlgoUtils.getDate());
+        BasicLogger.debug();
+
+        // The file pathname - previously existing or not
+        final File tmpFile = new File("BasicDemo.array");
+
+        final long tmpJvmMemory = OjAlgoUtils.ENVIRONMENT.memory;
+        BasicLogger.debug("The JVM was started with a max heap size of {}MB", (tmpJvmMemory / 1024L) / 1024L);
+
+        final long tmpMaxDimension = (long) Math.sqrt(tmpJvmMemory / JavaType.DOUBLE.memory());
+        BasicLogger.debug("The maximum number of rows and columns: {}", tmpMaxDimension);
+        // Disregarding any overhead and all other objects
+
+        // A max sized 2-dimensional file based array
+        final Array2D<Double> tmpArray2D = BufferArray.make(tmpFile, tmpMaxDimension, tmpMaxDimension);
+
+        // An equally sized multi/any-dimensional array, based on the same file
+        final ArrayAnyD<Double> tmpArrayAnyD = BufferArray.make(tmpFile, tmpMaxDimension, tmpMaxDimension, 1L, 1L);
+
+        // Fill the entire array/file with zeros
+        tmpArrayAnyD.fillAll(ZERO);
+
+        BasicLogger.debug("Number of elements in...");
+        BasicLogger.debug("\t2D: {}", tmpArray2D.count());
+        BasicLogger.debug("\tAnyD: {}", tmpArrayAnyD.count());
+
+        final AggregatorFunction<Double> tmpCardinality = PrimitiveAggregator.getSet().cardinality();
+
+        final long tmpRowIndex = Uniform.randomInteger(tmpMaxDimension);
+        final long tmpColumnIndex = Uniform.randomInteger(tmpMaxDimension);
+
+        // Using the arbitrary dimensinal interface we will update an entire row (all columns) of the first matrix of the first cube...
+        long[] tmpReferenceToFirstElement = new long[] { tmpRowIndex, 0L, 0L, 0L };
+        int tmpDimension = 1; // That's the column-dimension
+        tmpArrayAnyD.fillSet(tmpReferenceToFirstElement, tmpDimension, PI);
+
+        // Using the arbitrary dimensional interface we will update an entire row (all columns) of the first matrix of the first cube...
+        tmpReferenceToFirstElement = new long[] { 0L, tmpColumnIndex, 0L, 0L };
+        tmpDimension = 0; // That's the row-dimension
+        tmpArrayAnyD.fillSet(tmpReferenceToFirstElement, tmpDimension, PI);
+
+        tmpCardinality.reset();
+        tmpArray2D.visitRow(tmpRowIndex, 0L, tmpCardinality);
+        BasicLogger.debug("Number of nonzero elements in row {}: {}", tmpRowIndex, tmpCardinality.intValue());
+
+        tmpCardinality.reset();
+        tmpArray2D.visitColumn(0L, tmpColumnIndex, tmpCardinality);
+        BasicLogger.debug("Number of nonzero elements in column {}: {}", tmpColumnIndex, tmpCardinality.intValue());
+
+        tmpCardinality.reset();
+        tmpArray2D.visitAll(tmpCardinality);
+        BasicLogger.debug("Number of nonzero elements in the 2D array: {}", tmpCardinality.intValue());
+
+        BasicLogger.debug("Divide the elements of row {} to create 1.0:s", tmpRowIndex);
+        tmpArray2D.modifyRow(tmpRowIndex, 0L, DIVIDE.second(PI));
+        BasicLogger.debug("Subtract from the elements of column {} to create 0.0:s", tmpColumnIndex);
+        tmpArray2D.modifyColumn(0L, tmpColumnIndex, SUBTRACT.second(PI));
+        BasicLogger.debug("Explictly set the intersection element to 0.0 using the arbitrary-dimensional array.");
+        tmpArrayAnyD.set(new long[] { tmpRowIndex, tmpColumnIndex }, ZERO);
+
+        final AggregatorFunction<Double> tmpSum = PrimitiveAggregator.getSet().sum();
+        BasicLogger.debug("Expected sum of all elements: {}", tmpMaxDimension - 1L);
+        tmpSum.reset();
+        tmpArray2D.visitAll(tmpSum);
+        BasicLogger.debug("Actual sum of all elements: {}", tmpSum.intValue());
+
+    }
+}
