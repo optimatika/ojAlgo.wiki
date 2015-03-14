@@ -12,7 +12,6 @@ Compared to using ojAlgo's [MarkowitzModel](http://ojalgo.org/generated/org/ojal
   1. Compared to these timings the [MarkowitzModel](http://ojalgo.org/generated/org/ojalgo/finance/portfolio/MarkowitzModel.html) class would have additional overhead in creating the optimisation model. Apart from creating a somewhat simplified model, the model creation time is not measured here at all.
 
 ## Example code
-
 ```java
 import static org.ojalgo.constant.BigMath.*;
 
@@ -96,11 +95,8 @@ public class ConvexSolverPerformance {
 
 }
 ```
-
 ## Console output
-
 ```
-
 ConvexSolverPerformance
 ojAlgo
 2015-02-28
