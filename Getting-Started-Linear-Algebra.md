@@ -24,7 +24,7 @@ Typically you do NOT instantiate matrices using constructors. Instead you use fa
 
 Once you've decided which implementation layers to use, you need to know how to create instances to work with. This is another thing new users often get wrong. Apart from trying to use the constructors rather than the factories users fail to realize that BasicMatrix instances are immutable.
 
-```
+```java
 
         final Factory<PrimitiveMatrix> tmpFactory = PrimitiveMatrix.FACTORY;
         // A MatrixFactory has 13 different methods that return BasicMatrix instances.
@@ -84,7 +84,7 @@ Once you've decided which implementation layers to use, you need to know how to 
 
 In many ways working with MatrixStore/PhysicalStore is similar to working with BasicMatrix. Just look at these examples doing roughly the same things the above examples did with BasicMatrix.
 
-```
+```java
 
         final PhysicalStore.Factory<Double, PrimitiveDenseStore> tmpFactory = PrimitiveDenseStore.FACTORY;
 
