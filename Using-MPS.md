@@ -37,7 +37,7 @@ There are 3 columns/variables named XONE, YTWO and ZTHREE, and a number of const
 
 ## Example code
 
-```
+```java
 import java.io.File;
 
 import org.ojalgo.OjAlgoUtils;
