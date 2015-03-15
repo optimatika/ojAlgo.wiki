@@ -2,7 +2,7 @@
 
 Here's a changelog covering the latest 10 releases, as well as what's done so far towards the next upcoming release.
 
-The CVS repository at SourceForge contains unbroken history since 2003-04-16 (it's still used/updated) and all versions ever released have a tag/version in that repository. The naming convention for those tags have, however, changed over the years. Here's a table over tag names associted with the releases.
+The CVS repository at [SourceForge](http://sourceforge.net/p/ojalgo/code/) contains unbroken history since 2003-04-16 (it's still used/updated) and all versions ever released have a tag/version in that repository. The naming convention for those tags have, however, changed over the years. Here's a table over tag names associted with the releases.
 
 Release Version | CVS tag/version
 ----------------|----------------
