@@ -1,4 +1,4 @@
-Changelog
+[Changelog](Changelog)
 
 [v38](v38) 
 [v37](v37) 
