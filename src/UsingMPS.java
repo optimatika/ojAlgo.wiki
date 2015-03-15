@@ -79,7 +79,7 @@ public class UsingMPS {
         tmpExtracted.getExpression("LIM1").upper(5.5); // Change from 5.0 to 5.5
         tmpExtracted.getExpression("LIM2").lower(9.5); // Change from 10.0 to 9.5
         BasicLogger.debug("Modified => " + tmpExtracted.minimise());
-        // Now the solution is no longer integer valued (as it was before),
+        // Now the solution is no longer integer valued (as it happened to be before),
         // but we can add that requirement to each of the variables...
         for (final Variable tmpVariable : tmpExtracted.getVariables()) {
             tmpVariable.integer(true);
