@@ -6,10 +6,10 @@ In particular we get this question in relation to the [MarkowitzModel](http://oj
 To examine this we've created this simple test. It creates a simplified streamlined version of a Markowitz portfolio
 optimisation model.
 
-Compared to using ojAlgo's [MarkowitzModel](http://ojalgo.org/generated/org/ojalgo/finance/portfolio/MarkowitzModel.html) class, and the performance you could expect with it, there are 3 things to remember:
-  1. The [MarkowitzModel](http://ojalgo.org/generated/org/ojalgo/finance/portfolio/MarkowitzModel.html) class can be used in 3 different ways; "target variance", "target return" and "risk aversion". The model here corresponds to the "risk aversion" problem formulation. The "target variance" and "target return" use cases could be something like 10 times slower, because they actually solve a sequence of optimisation problems.
+Compared to using ojAlgo's MarkowitzModel class, and the performance you could expect with it, there are 3 things to remember:
+  1. The MarkowitzModel class can be used in 3 different ways; "target variance", "target return" and "risk aversion". The model here corresponds to the "risk aversion" problem formulation. The "target variance" and "target return" use cases could be something like 10 times slower, because they actually solve a sequence of optimisation problems.
   1. The covariance matrix used here is much simplified compared to a realistic one - it's a diagonal matrix. This structure could be exploited by a solver to greatly increase performance, but ojAlgo does not have that feature. Therefore we assume performance will be similar to that of a more realistic case.
-  1. Compared to these timings the [MarkowitzModel](http://ojalgo.org/generated/org/ojalgo/finance/portfolio/MarkowitzModel.html) class would have additional overhead in creating the optimisation model. Apart from creating a somewhat simplified model, the model creation time is not measured here at all.
+  1. Compared to these timings the MarkowitzModel class would have additional overhead in creating the optimisation model. Apart from creating a somewhat simplified model, the model creation time is not measured here at all.
 
 ## Example code
 ```java
@@ -154,5 +154,4 @@ Variance: 0.021807 (2.000000)
 2048 variables =>   OPTIMAL in 274.184578823s
 
 4096 variables =>   OPTIMAL in 4249.644597523s
-
 ```
