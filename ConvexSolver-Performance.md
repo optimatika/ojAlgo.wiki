@@ -1,4 +1,4 @@
-# Convex Solver Performance
+# ConvexSolver Performance
 
 We're often asked about how large problems/models the ojAlgo mathematical programming solvers can handle.
 In particular we get this question in relation to the [MarkowitzModel](http://ojalgo.org/generated/org/ojalgo/finance/portfolio/MarkowitzModel.html) class.
