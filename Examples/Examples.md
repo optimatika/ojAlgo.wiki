@@ -1,6 +1,6 @@
 ### Examples
 
-#### Linear Algebra
+#### Linear Algebra / ojAlgo Basiscs
 
 * [Getting Started](Getting-Started)
 
