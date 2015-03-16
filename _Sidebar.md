@@ -1,5 +1,5 @@
 [Home](Home) 
 
-*[Tutorial](Tutorial) 
-*[Benchmark](Benchmark) 
-*[Changelog](Changelog) 
+* [Tutorial](Tutorial) 
+* [Benchmark](Benchmark) 
+* [Changelog](Changelog) 
