@@ -19,12 +19,12 @@ In the charts to the left; a "lower" curve is better as it means less time. In t
 
 In either chart it is no good if a library has no value for the largest matrices. It means the calculations failed. Probably because the implementation is too slow and/or consumes too much memory. None of the tested libraries could do a singular values decomposition for a 10 000 x 10 000 matrix within the benchmark's time limit.
 
-Some questions you may have:
-
 Q: Native code?
+
 A: For heavy operations on large matrices using high quality native code (optimised for the specific hardware) will improve performance. With simpler operations (regardless of matrix size) or small matrices (regardless of operation) there is nothing to gain buy calling native code. Actually the benchmark includes some libraries using native code. I just didn't publish the results here. If you download the full/raw benchmark results mentioned above they include results for libraries using native code. When everything is to native code's advantage it can easily be 10x faster
 
 Q: Other (lesser) hardware?
+
 A: Different hardware and/or different virtual machines yields different results. ojAlgo performs well on higher (server) grade hardware and modern virtual machines.
 
 There are more/other executions of the benchmark at the Java Matrix Benchmark site.
