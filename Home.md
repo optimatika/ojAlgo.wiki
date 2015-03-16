@@ -1,7 +1,7 @@
 Welcome to the ojAlgo wiki!
 
 The pages are organized in three categories:
-* [Tutorial](Tutorial)
+* [Examples](Examples)
 * [Benchmark](Benchmark)
 * [Changelog](Changelog)
 

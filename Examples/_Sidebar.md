@@ -1,4 +1,4 @@
-[Tutorial](Tutorial) 
+[Examples](Examples) 
 
 * [Getting Started](Getting-Started) 
 * [The Diet Problem](The-Diet-Problem) 
