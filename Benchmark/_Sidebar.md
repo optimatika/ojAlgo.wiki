@@ -1,14 +1,25 @@
 [Benchmark](Benchmark) 
 
+Basic Operations
+
 * [Add](Add) 
-* [Determinant](Determinant) 
-* [EvD-symmetric](EvD-symmetric) 
-* [Invert-SPD](Invert-SPD) 
-* [Invert](Invert) 
-* [Transpose](Transpose) 
-* [Least-squares](Least-squares) 
+* [Scale](Scale) 
 * [Multiply](Multiply) 
 * [Multiply-transposed](Multiply-transposed) 
-* [Scale](Scale) 
-* [SVD](SVD) 
 * [Transpose](Transpose) 
+
+More Advanced Operations
+
+* [Invert](Invert) 
+* [Invert-SPD](Invert-SPD) 
+* [Determinant](Determinant) 
+
+Solving Linear Systems
+
+* [Solve](Solve) 
+* [Least-squares](Least-squares) 
+
+SVD & EvD
+
+* [SVD](SVD) 
+* [EvD-symmetric](EvD-symmetric) 
