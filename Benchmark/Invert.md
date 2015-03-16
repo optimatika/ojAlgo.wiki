@@ -1,5 +1,5 @@
 ### Relative Performance
-![Absolute](http://ojalgo.org/generated/ejml/relative/invert.png)
+![Absolute](https://ojalgo.org/generated/ejml/relative/invert.png)
 
 ### Absolute Time
-![Absolute](http://ojalgo.org/generated/ejml/absolute/invert.png)
+![Absolute](https://ojalgo.org/generated/ejml/absolute/invert.png)
