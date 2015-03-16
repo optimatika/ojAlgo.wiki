@@ -1,15 +1,13 @@
-### Examples
-
-#### Linear Algebra / ojAlgo Basiscs
+### Linear Algebra / ojAlgo Basiscs
 
 * [Getting Started](Getting-Started)
 
-#### Optimisation
+### Optimisation
 
 * [The Diet Problem](The-Diet-Problem) 
 * [Using MPS](Using-MPS) 
 * [ConvexSolver Performance](ConvexSolver-Performance) 
 
-#### Financials
+### Financials
 
 * Coming soon...
