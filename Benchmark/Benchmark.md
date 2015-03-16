@@ -25,7 +25,7 @@ A: For heavy operations on large matrices using high quality native code (optimi
 
 Q: Other (lesser) hardware?
 
-A: Different hardware and/or different virtual machines yields different results. ojAlgo performs well on higher (server) grade hardware and modern virtual machines.
+A: Different hardware and/or different virtual machines yield different results. Using a modern virtual machine ojAlgo will performs well on any hardware.
 
 There are more/other executions of the benchmark at the Java Matrix Benchmark site.
 <http://code.google.com/p/java-matrix-benchmark/>
