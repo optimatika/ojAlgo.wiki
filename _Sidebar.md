@@ -1,5 +1,7 @@
+[Home](Home) 
+
+[Tutorial](Tutorial) 
+
 [Benchmark](Benchmark) 
 
-[Add](Add) 
-[Multiply](Multiply) 
-[Transpose](Transpose) 
+[Changelog](Changelog) 
