@@ -13,7 +13,7 @@ public class InstantiateBasicMatrix {
 
         final BasicMatrix tmpA = tmpFactory.makeEye(5000, 300);
         // Internally this creates an "eye-structure" - not a large array...
-        final BasicMatrix tmpB = tmpFactory.makeRandom(300, 2, new Weibull(5.0, 2.0));
+        final BasicMatrix tmpB = tmpFactory.makeFilled(300, 2, new Weibull(5.0, 2.0));
         // When you create a matrix with random elements you can specify their distribution.
 
         final BasicMatrix tmpC = tmpB.multiplyLeft(tmpA);

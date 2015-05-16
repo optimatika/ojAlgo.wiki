@@ -1,0 +1,19 @@
+import org.ojalgo.array.Array1D;
+import org.ojalgo.array.PrimitiveArray;
+import org.ojalgo.function.PrimitiveFunction;
+import org.ojalgo.random.Uniform;
+
+public class ModifyArray {
+
+    public static void main(final String[] args) {
+
+        final PrimitiveArray array = PrimitiveArray.make(48);
+
+        array.fillAll(new Uniform());
+
+        array.modifyAll(PrimitiveFunction.POW.second(3.0));
+
+        final Array1D<Double> tmpOneD = Array1D.PRIMITIVE.makeFilled(45, null);
+
+    }
+}

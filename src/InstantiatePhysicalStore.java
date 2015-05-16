@@ -11,7 +11,7 @@ public class InstantiatePhysicalStore {
 
         final PrimitiveDenseStore tmpA = tmpFactory.makeEye(5000, 300);
         // A PrimitiveDenseStore is always a "full array". No smart data structures here...
-        final PrimitiveDenseStore tmpB = tmpFactory.makeRandom(300, 2, new Weibull(5.0, 2.0));
+        final PrimitiveDenseStore tmpB = tmpFactory.makeFilled(300, 2, new Weibull(5.0, 2.0));
         // The BasicMatrix and PhysicalStore factories are very similar. They both inherit a common interface.
 
         final MatrixStore<Double> tmpC = tmpB.multiplyLeft(tmpA);
