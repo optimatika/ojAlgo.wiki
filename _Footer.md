@@ -1,1 +1,1 @@
-[Home](Home) | [Examples](Examples) | [Benchmark](Benchmark) | [Changelog](Changelog)
+[Home](Home) | [Examples](Examples) | [Java Matrix Benchmark](Java-Matrix-Benchmark) | [Changelog](Changelog)
