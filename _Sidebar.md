@@ -1,5 +1,5 @@
 [Home](Home) 
 
 * [Examples](Examples) 
-* [Java Matrix Benchmark](Java-Matrix-Benchmark) 
+* [Performance](Performance) 
 * [Changelog](Changelog) 

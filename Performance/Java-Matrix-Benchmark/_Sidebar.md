@@ -1,12 +1,15 @@
-[Benchmark](Benchmark) 
+[Java Matrix Benchmark](ava-Matrix-Benchmark) 
 
-Basic Operations
+The Very Basics
 
 * [Add](Add) 
 * [Scale](Scale) 
+* [Transpose](Transpose) 
+
+Matrix Multiplication
+
 * [Multiply](Multiply) 
 * [Multiply-transposed](Multiply-transposed) 
-* [Transpose](Transpose) 
 
 More Advanced Operations
 
