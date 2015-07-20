@@ -1,4 +1,4 @@
-[Java Matrix Benchmark](ava-Matrix-Benchmark) 
+[Java Matrix Benchmark](Java-Matrix-Benchmark) 
 
 The Very Basics
 
