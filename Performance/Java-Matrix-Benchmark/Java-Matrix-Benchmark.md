@@ -9,6 +9,8 @@ What I did:
 2. Updated all libraries to their latest released versions
 3. Ran the tests (takes about 2 weeks) and generated the charts.
 
+*** It appears something went wrong with Parallel Colt. Will try to figure out what, and then possibly rerun that part of the benchmark. ***  
+
 Hardware & JVM: MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.9.4 (64-bit kernel), JVM 1.8.0_45-b14 64-bit
 
 For each operation there are two charts. One that shows the absolute operation timings for each library and matrix size - to the left - and one that shows relative performance - to the right. The fastest library, for each operation at each matrix size, has relative performance 1.0. A library that performs a specific operation for a specific matrix size, half as fast has the fastest library has relative performance 0.5...
