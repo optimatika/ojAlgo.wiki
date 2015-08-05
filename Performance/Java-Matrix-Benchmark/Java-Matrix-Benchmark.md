@@ -13,6 +13,22 @@ What I did:
 
 Hardware & JVM: MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.9.4 (64-bit kernel), JVM 1.8.0_45-b14 64-bit
 
+Library | Version | Comment
+----------------|----------------
+Colt | ? |
+Commons Math | ? |
+EJML | ? |
+JAMA | ? |
+jBLAS | ? |
+MTJ | ? |
+MTJ-N | ? |
+ojAlgo | 38.1 |
+Parallel Colt | ? |
+UJMP | ? |
+
+
+
+
 For each operation there are two charts. One that shows the absolute operation timings for each library and matrix size - to the left - and one that shows relative performance - to the right. The fastest library, for each operation at each matrix size, has relative performance 1.0. A library that performs a specific operation for a specific matrix size, half as fast has the fastest library has relative performance 0.5...
 
 In the charts to the left; a "lower" curve is better as it means less time. In the charts to the right it's better to be "above" as it means higher speed.
