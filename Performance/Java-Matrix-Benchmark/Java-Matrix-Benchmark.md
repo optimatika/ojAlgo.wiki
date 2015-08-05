@@ -1,4 +1,3 @@
-### Performance: Java Matrix Benchmark / EJML
 The author of EJML benchmark his library against several other libraries. ojAlgo is one of them.
 
 What I did:
@@ -9,9 +8,7 @@ What I did:
 2. Updated all libraries to their latest released versions
 3. Ran the tests (takes about 2 weeks) and generated the charts.
 
-*** It appears something went wrong with Parallel Colt. Will try to figure out what, and then possibly rerun that part of the benchmark. ***  
-
-Hardware & JVM: MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.9.4 (64-bit kernel), JVM 1.8.0_45-b14 64-bit
+### Tested Libraries
 
 Library | Version | Comment
 ----------------|----------------|----------------
@@ -27,7 +24,8 @@ ojAlgo | 38.1 |
 Parallel Colt | 0.10.1 | A class path problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases.
 UJMP | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. On the other hand it's been a while since UJMP released a new version (other than maven snapshot builds).
 
-
+### Hardware & JVM
+MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.9.4 (64-bit kernel), JVM 1.8.0_45-b14 64-bit
 
 
 For each operation there are two charts. One that shows the absolute operation timings for each library and matrix size - to the left - and one that shows relative performance - to the right. The fastest library, for each operation at each matrix size, has relative performance 1.0. A library that performs a specific operation for a specific matrix size, half as fast has the fastest library has relative performance 0.5...
