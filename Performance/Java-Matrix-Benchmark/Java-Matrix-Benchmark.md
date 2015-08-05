@@ -15,16 +15,17 @@ Hardware & JVM: MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, 
 
 Library | Version | Comment
 ----------------|----------------|----------------
-Colt | ? |
-Commons Math | ? |
-EJML | ? |
-JAMA | ? |
-jBLAS | ? |
-MTJ | ? |
-MTJ-N | ? |
+Colt | 1.2.0 |
+Commons Math | 3.5 |
+EJML | 0.27 |
+JAMA | 1.0.3 |
+jBLAS | 1.2.4 |
+la4j | 0.5.5 |
+MTJ | 1.0.3 |
+MTJ-N | 1.0.3 |
 ojAlgo | 38.1 |
-Parallel Colt | ? |
-UJMP | ? |
+Parallel Colt | 0.10.1 |
+UJMP | 0.2.5 |
 
 
 
