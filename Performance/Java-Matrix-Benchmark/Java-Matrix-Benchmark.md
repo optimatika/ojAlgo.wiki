@@ -14,7 +14,7 @@ What I did:
 Hardware & JVM: MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.9.4 (64-bit kernel), JVM 1.8.0_45-b14 64-bit
 
 Library | Version | Comment
-----------------|----------------
+----------------|----------------|----------------
 Colt | ? |
 Commons Math | ? |
 EJML | ? |
