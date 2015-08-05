@@ -1,4 +1,4 @@
-![Summary Performance (pure Java only)](http://ojalgo.org/generated/ejml/summary-size.png)
+![Summary Performance (pure Java only)](http://ojalgo.org/generated/ejml/summary_size.png)
 
 The author of EJML benchmark his library against several other libraries. ojAlgo is one of them.
 
