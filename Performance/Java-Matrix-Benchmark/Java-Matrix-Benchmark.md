@@ -1,10 +1,6 @@
 ![Summary Performance (pure Java only)](http://ojalgo.org/generated/ejml/summary_size.png)
 
-The author of EJML benchmark his library against several other libraries. ojAlgo is one of them.
-
-What I did:
-
-2015-07-03
+The author of EJML benchmark his library against several other libraries. ojAlgo is one of them. What I did (2015-07-03):
 
 1. Downloaded the test code and third party libraries from <http://code.google.com/p/java-matrix-benchmark/source/checkout>
 2. Updated all libraries to their latest released versions
