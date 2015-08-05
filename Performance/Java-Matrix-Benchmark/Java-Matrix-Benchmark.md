@@ -25,7 +25,7 @@ MTJ | 1.0.3 |
 MTJ-N | 1.0.3 |
 ojAlgo | 38.1 |
 Parallel Colt | 0.10.1 |
-UJMP | 0.2.5 |
+UJMP | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library. On the other hand it's been a while since UJMP released a new version (other than maven snapshot builds).
 
 
 
