@@ -28,30 +28,16 @@ MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.10.4 (64
 
 ### Benchmark Cases
 
-The Very Basics
-
 * [Add](Add) 
 * [Scale](Scale) 
 * [Transpose](Transpose) 
-
-Matrix Multiplication
-
 * [Multiply](Multiply) 
 * [Multiply-transposed](Multiply-transposed) 
-
-More Advanced Operations
-
 * [Invert](Invert) 
 * [Invert-SPD](Invert-SPD) 
 * [Determinant](Determinant) 
-
-Solving Linear Systems
-
 * [Solve](Solve) 
 * [Least-squares](Least-squares) 
-
-SVD & EvD
-
 * [SVD](SVD) 
 * [EvD-symmetric](EvD-symmetric) 
 
