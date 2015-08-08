@@ -22,10 +22,12 @@ UJMP | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on 
 
 #### Native Code Libraries
 
+This is a **Java** linear algebra benchmark, but it contains 2 libraries using native code. These are included in the benchmark calculations but excluded from the main chart generation (presenting the results). For each specific operation (test case) an additional chart including the native code libraries have been generated. (It's quite interesting to see how pure Java compares to native code.)
+
 Library | Version | Comment
 ----------------|----------------|----------------
-jBLAS | 1.2.4 | Not pure Java - uses native code.
-MTJ-N | 1.0.3 | Configured to use native code. In this case Apple's vecLib framework - it is very fast. Running MTJ on a Linux box with some generally available native code library will NOT give you the same performance. It'll probably performance more like jBLAS.
+jBLAS | 1.2.4 | 
+MTJ-N | 1.0.3 | MTJ configured to use native code. In this case Apple's vecLib framework - it is very fast. Running MTJ on a Linux box with some generally available native code library will NOT give you the same performance. It'll probably performance more like jBLAS.
 
 ### Hardware & JVM
 
@@ -33,18 +35,7 @@ MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.10.4 (64
 
 ### Benchmark Cases
 
-* [Add](Add) 
-* [Scale](Scale) 
-* [Transpose](Transpose) 
-* [Multiply](Multiply) 
-* [Multiply-transposed](Multiply-transposed) 
-* [Invert](Invert) 
-* [Invert-SPD](Invert-SPD) 
-* [Determinant](Determinant) 
-* [Solve](Solve) 
-* [Least-squares](Least-squares) 
-* [SVD](SVD) 
-* [EvD-symmetric](EvD-symmetric) 
+See the sidebar menu...
 
 ### Explanations
 
