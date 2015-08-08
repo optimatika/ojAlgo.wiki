@@ -18,7 +18,7 @@ la4j | 0.5.5 |
 MTJ | 1.0.3 | Configured to run pure Java code.
 ojAlgo | 38.1 |
 Parallel Colt | 0.10.1 | A class path problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases.
-UJMP | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. On the other hand it's been a while since UJMP released a new version (other than maven snapshot builds).
+UJMP | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
 
 #### Native Code Libraries
 
