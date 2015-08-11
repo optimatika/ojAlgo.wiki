@@ -6,13 +6,10 @@ The Very Basics
 * [Scale](Scale) 
 * [Transpose](Transpose) 
 
-Matrix Multiplication
+More Advanced Operations
 
 * [Multiply](Multiply) 
 * [Multiply-transposed](Multiply-transposed) 
-
-More Advanced Operations
-
 * [Invert](Invert) 
 * [Invert-SPD](Invert-SPD) 
 * [Determinant](Determinant) 
