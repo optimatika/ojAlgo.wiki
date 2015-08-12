@@ -11,7 +11,7 @@ The author of EJML benchmark his library against several other libraries. ojAlgo
 Library | Version | Comment
 ----------------|----------------|----------------
 [Colt](https://dst.lbl.gov/ACSSoftware/colt/) | 1.2.0 |
-[Commons Math](http://commons.apache.org/proper/commons-math/) | 3.5 |
+[Commons&nbsp;Math](http://commons.apache.org/proper/commons-math/) | 3.5 |
 [EJML](http://ejml.org/wiki/index.php?title=Main_Page) | 0.27 |
 [JAMA](http://math.nist.gov/javanumerics/jama/) | 1.0.3 |
 [la4j](http://la4j.org) | 0.5.5 |
