@@ -17,7 +17,7 @@ Library | Version | Comment
 [la4j](http://la4j.org) | 0.5.5 |
 [MTJ](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | Configured to run pure Java code.
 [ojAlgo](http://ojalgo.org) | 38.1 |
-[Parallel Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases. In terms of practical results Parallel Colt cannot be included in this comparison.
+[Parallel&nbsp;Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases. In terms of practical results Parallel Colt cannot be included in this comparison.
 [UJMP](https://ujmp.org) | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
 
 #### Native Code Libraries
