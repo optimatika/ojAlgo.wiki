@@ -10,15 +10,15 @@ The author of EJML benchmark his library against several other libraries. ojAlgo
 
 Library | Version | Comment
 ----------------|----------------|----------------
-Colt | 1.2.0 |
-Commons Math | 3.5 |
-EJML | 0.27 |
-JAMA | 1.0.3 |
-la4j | 0.5.5 |
-MTJ | 1.0.3 | Configured to run pure Java code.
-ojAlgo | 38.1 |
-Parallel Colt | 0.10.1 | A classpath problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases. In terms of practical results Parallel Colt cannot be included in this comparison.
-UJMP | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
+[Colt](https://dst.lbl.gov/ACSSoftware/colt/) | 1.2.0 |
+[Commons Math](http://commons.apache.org/proper/commons-math/) | 3.5 |
+[EJML](http://ejml.org/wiki/index.php?title=Main_Page) | 0.27 |
+[JAMA](http://math.nist.gov/javanumerics/jama/) | 1.0.3 |
+[la4j](http://la4j.org) | 0.5.5 |
+[MTJ](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | Configured to run pure Java code.
+[ojAlgo](http://ojalgo.org) | 38.1 |
+[Parallel Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases. In terms of practical results Parallel Colt cannot be included in this comparison.
+[UJMP](https://ujmp.org) | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
 
 #### Native Code Libraries
 
@@ -26,8 +26,8 @@ This is a **Java** linear algebra benchmark, but it contains 2 libraries using n
 
 Library | Version | Comment
 ----------------|----------------|----------------
-jBLAS | 1.2.4 | 
-MTJ-N | 1.0.3 | MTJ configured to use native code. In this case Apple's vecLib framework - it is very fast. Running MTJ on a Linux box with some generally available native code library will NOT give you the same performance. It'll probably performance more like jBLAS.
+[jBLAS](http://jblas.org) | 1.2.4 | 
+[MTJ-N](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | MTJ configured to use native code. In this case Apple's vecLib framework - it is very fast. Running MTJ on a Linux box with some generally available native code library will NOT give you the same performance. It'll probably performance more like jBLAS.
 
 ### Hardware & JVM
 
