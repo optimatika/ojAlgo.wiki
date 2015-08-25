@@ -16,7 +16,7 @@ public class InstantiatePhysicalStore {
 
         final MatrixStore<Double> tmpC = tmpB.multiplyLeft(tmpA);
         final MatrixStore<Double> tmpD = tmpA.multiply(tmpB);
-        // When both matrices are PhysicalStore instances there is no difference
+        // When both matrices are PhysicalStore instances there is no major difference
         // between multiplying from the left and from the right.
 
         tmpA.set(1000, 19, 3.14);
@@ -33,6 +33,7 @@ public class InstantiatePhysicalStore {
         final PrimitiveDenseStore tmpH = tmpFactory.rows(tmpData);
         // A, perhaps, natural way to create a small matrix, but the arrays are copied.
         // Doing it this way is clumsy for larger matrices.
+        // If you don't have to create that array - then don't.
 
         final PrimitiveDenseStore tmpI = tmpFactory.makeZero(500, 500);
         for (int j = 0; j < tmpI.getColDim(); j++) {

@@ -20,8 +20,7 @@ public class InstantiateBasicMatrix {
         final BasicMatrix tmpD = tmpA.multiply(tmpB);
         // ojAlgo differentiates between multiplying from the left and from the right.
         // The matrices C and D will be equal, but the code executed to calculate them are different.
-        // The second alternative, resulting in D, will be much faster!
-        // How you created the matrices determines the speed difference.
+        // The second alternative, resulting in D, will be MUCH faster!
 
         final BasicMatrix tmpE = tmpA.add(1000, 19, 3.14);
         final BasicMatrix tmpF = tmpE.add(10, 270, 2.18);
@@ -44,6 +43,7 @@ public class InstantiateBasicMatrix {
         final double[][] tmpData = new double[][] { { 1.0, 2.0, 3.0 }, { 4.0, 5.0, 6.0 }, { 7.0, 8.0, 9.0 } };
         final BasicMatrix tmpH = tmpFactory.rows(tmpData);
         // A, perhaps, natural way to create a small matrix, but the arrays are copied.
+        // You do not want to create that array just as an intermediate step towards populating your matrix.
         // Doing it this way is clumsy for larger matrices.
 
         final Builder<PrimitiveMatrix> tmpBuilder = tmpFactory.getBuilder(500, 500);
