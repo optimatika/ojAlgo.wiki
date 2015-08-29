@@ -17,7 +17,7 @@ Library | Version | Comment
 [la4j](http://la4j.org) | 0.5.5 |
 [MTJ](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | Configured to run pure Java code.
 [ojAlgo](http://ojalgo.org) | 38.1 |
-[Parallel&nbsp;Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases. In terms of practical results Parallel Colt cannot be included in this comparison.
+[Parallel&nbsp;Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath problem prevented Parallel Colt from functioning properly. Three different jars contain the exact same class (package and name) but with different sets of methods. The benchmark loads the "incorrect" alternative and therefore cannot execute several (most) of the benchmark cases. In terms of practical results Parallel Colt cannot be included in this comparison. Therefore it has been removed from the summary chart above.
 [UJMP](https://ujmp.org) | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
 
 #### Native Code Libraries
@@ -44,3 +44,5 @@ For each operation there are two charts. One that shows the absolute operation t
 In the absolute time charts; a "lower" curve is better as it means less time. In the relative performance charts it's better to be "above" as it means greater speed.
 
 In either chart it is no good if a library is missing values. If the curve for a specific library is not drawn at all it means that function is not supported or has a problem. If only the last points (representing the largest matrices) are missing the implementation is too slow and/or consumes too much memory. None of the tested libraries could do a singular values decomposition for a 10 000 x 10 000 matrix within the benchmark's time/memory limit.
+
+Each of these 2 charts can be drawn with or excluding the libraries using native code - resulting in 4 different charts. Here we show the relative performance chart excluding the native libraries and the absolute time chart including the native libraries.

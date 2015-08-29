@@ -36,8 +36,8 @@ public class InstantiatePhysicalStore {
         // If you don't have to create that array - then don't.
 
         final PrimitiveDenseStore tmpI = tmpFactory.makeZero(500, 500);
-        for (int j = 0; j < tmpI.getColDim(); j++) {
-            for (int i = 0; i < tmpI.getRowDim(); i++) {
+        for (int j = 0; j < tmpI.countColumns(); j++) {
+            for (int i = 0; i < tmpI.countRows(); i++) {
                 tmpI.set(i, j, 100.0 * Math.min(i, j));
             }
         }
