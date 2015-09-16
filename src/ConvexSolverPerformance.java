@@ -32,7 +32,7 @@ public class ConvexSolverPerformance {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
-        // Tiny bit of warup to get rid of the worst timing problems
+        // Tiny bit of warmup to get rid of the worst timing problems
         ConvexSolverPerformance.buildModel(3).minimise();
         ConvexSolverPerformance.buildModel(33).minimise();
         ConvexSolverPerformance.buildModel(333).minimise();
