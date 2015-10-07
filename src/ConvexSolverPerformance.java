@@ -26,6 +26,8 @@ public class ConvexSolverPerformance {
 
     public static void main(final String[] args) {
 
+        // ExpressionsBasedModel.INTEGRATIONS.add(SolverCPLEX.INTEGRATION);
+
         BasicLogger.debug();
         BasicLogger.debug(ConvexSolverPerformance.class.getSimpleName());
         BasicLogger.debug(OjAlgoUtils.getTitle());
@@ -49,7 +51,7 @@ public class ConvexSolverPerformance {
             final State tmpState = tmpResult.getState();
             final double tmpTime = (tmpAfter - tmpBefore) / 1_000_000_000.0;
 
-            BasicLogger.debug(); // Log the problem size, execution time and result state
+            BasicLogger.debug(); // Print the problem size, execution time and result state
             BasicLogger.debug("{} variables =>\t{} in {}s", tmpNumberOfVariables, tmpState, tmpTime);
 
             // If the problem is small; also print the entire model
@@ -79,6 +81,8 @@ public class ConvexSolverPerformance {
             tmpVar.setQuadraticFactor(tmpVariable, tmpVariable, UNIFORM_20);
         }
         tmpVar.weight(TWO);
+
+        // ExpressionsBasedModel.INTEGRATIONS.add(SolverCPLEX.INTEGRATION);
 
         return retVal;
     }
