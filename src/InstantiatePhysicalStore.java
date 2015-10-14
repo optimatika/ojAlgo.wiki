@@ -14,7 +14,7 @@ public class InstantiatePhysicalStore {
         final PrimitiveDenseStore tmpB = tmpFactory.makeFilled(300, 2, new Weibull(5.0, 2.0));
         // The BasicMatrix and PhysicalStore factories are very similar. They both inherit a common interface.
 
-        final MatrixStore<Double> tmpC = tmpB.multiplyLeft(tmpA);
+        final MatrixStore<Double> tmpC = tmpB.multiplyLeft(tmpA).get();
         final MatrixStore<Double> tmpD = tmpA.multiply(tmpB);
         // When both matrices are PhysicalStore instances there is no major difference
         // between multiplying from the left and from the right.
