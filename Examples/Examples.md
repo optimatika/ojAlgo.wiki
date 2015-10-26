@@ -7,7 +7,7 @@
 * [The Diet Problem](The-Diet-Problem)
 * [Using MPS](Using-MPS) 
 * [ConvexSolver Performance](ConvexSolver-Performance) 
-* [Modelling Advice](Modelling-Advice) 
+* [Optimisation Modelling Advice](Optimisation-Modelling-Advice) 
 
 ### Financials
 
