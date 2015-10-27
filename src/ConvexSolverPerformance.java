@@ -44,6 +44,8 @@ public class ConvexSolverPerformance {
 
             final ExpressionsBasedModel tmpModel = ConvexSolverPerformance.buildModel(tmpNumberOfVariables);
 
+            // tmpModel.options.debug(ConvexSolver.class);
+
             final long tmpBefore = System.nanoTime();
             final Result tmpResult = tmpModel.minimise();
             final long tmpAfter = System.nanoTime();
