@@ -63,7 +63,9 @@ public class ElementConsumersAndSuppliers {
             // Still nothing...
             BasicLogger.debug("The matrix [G] will have {} rows and {} columns.", tmpIntermediateG.countRows(), tmpIntermediateG.countColumns());
 
+            // Now it happens all at once!
             tmpIntermediateG.supplyTo(tmpMtrxD);
+            // ...and you get to decide where to put the results.
 
             if (tmpIntermediateG.count() <= 100) {
                 BasicLogger.debug("Resulting D", tmpMtrxD);
