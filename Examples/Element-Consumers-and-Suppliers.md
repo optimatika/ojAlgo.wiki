@@ -78,7 +78,9 @@ public class ElementConsumersAndSuppliers {
 }
 ```
 ## Console output
-Not very interesting at all... What you should do take the code and start experimenting yourself.
+Not very interesting at all...
+
+What you should do take the code and start experimenting yourself.
 ```
 
 ElementConsumersAndSuppliers
