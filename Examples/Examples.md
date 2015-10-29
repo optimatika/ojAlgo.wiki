@@ -1,6 +1,7 @@
 ### Linear Algebra / ojAlgo Basiscs
 
 * [Getting Started](Getting-Started)
+* [Element Consumers and Suppliers](Element-Consumers-and-Suppliers)
 
 ### Optimisation
 
