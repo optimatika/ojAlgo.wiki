@@ -1,6 +1,6 @@
 In the org.ojalgo.array package there are classes supporting 1, 2 or “any” dimensional arrays of double, BigDecimal, ComplexNumber, Quaternion and RationalNumber. The arrays can be sparse or dense and arbitrarily large.
 
-This example code demonstrate some of the general features available, but it does so by using an odd member of ojAlgo array family - memory mapped file based arrays.
+This example code demonstrate some of the general features available, but it does so by using an odd member of ojAlgo's array family - memory mapped file based arrays.
 
 ```java
 import static org.ojalgo.constant.PrimitiveMath.*;
@@ -19,7 +19,7 @@ import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.random.Uniform;
 
 /**
- * The basics on how to use what's in the org.ojalgo.array package.
+ * Demonstrate some basic array functionality using memory mapped file based arrays.
  *
  * @author apete
  */
@@ -48,6 +48,8 @@ public class ArrayBasics {
 
         // An equally sized multi/any-dimensional array, based on the same file
         final ArrayAnyD<Double> tmpArrayAnyD = BufferArray.make(tmpFile, tmpMaxDimension, tmpMaxDimension, 1L, 1L);
+        // An any-dimensional array can of course be 1- or 2-dimensional. In this case we instantiated a 4-dimensional
+        // array, but the size of the 3:d and 4:th dimensions are just 1. Effectively this is just a 2-dimensioanl array.
 
         // Fill the entire array/file with zeros
         tmpArrayAnyD.fillAll(ZERO);
@@ -61,15 +63,18 @@ public class ArrayBasics {
         final long tmpRowIndex = Uniform.randomInteger(tmpMaxDimension);
         final long tmpColumnIndex = Uniform.randomInteger(tmpMaxDimension);
 
-        // Using the arbitrary dimensinal interface we will update an entire row (all columns) of the first matrix of the first cube...
+        // Using the arbitrary dimensinal interface/facade we will update an entire row (all columns) of the first matrix of the first cube...
         long[] tmpReferenceToFirstElement = new long[] { tmpRowIndex, 0L, 0L, 0L };
         int tmpDimension = 1; // That's the column-dimension
         tmpArrayAnyD.fillSet(tmpReferenceToFirstElement, tmpDimension, PI);
 
-        // Using the arbitrary dimensional interface we will update an entire row (all columns) of the first matrix of the first cube...
+        // Using the arbitrary dimensional interface/facade we will update an entire row (all columns) of the first matrix of the first cube...
         tmpReferenceToFirstElement = new long[] { 0L, tmpColumnIndex, 0L, 0L };
         tmpDimension = 0; // That's the row-dimension
         tmpArrayAnyD.fillSet(tmpReferenceToFirstElement, tmpDimension, PI);
+
+        // So far we've been writing to the array-file using ArrayAnyD
+        // Now we'll switch to using Array2D, but they're both mapped to the same files
 
         tmpCardinality.reset();
         tmpArray2D.visitRow(tmpRowIndex, 0L, tmpCardinality);
@@ -111,11 +116,11 @@ The maximum number of rows and columns: 18919
 Number of elements in...
 	2D: 357928561
 	AnyD: 357928561
-Number of nonzero elements in row 11347: 18919
-Number of nonzero elements in column 11951: 18919
+Number of nonzero elements in row 12259: 18919
+Number of nonzero elements in column 13969: 18919
 Number of nonzero elements in the 2D array: 37837
-Divide the elements of row 11347 to create 1.0:s
-Subtract from the elements of column 11951 to create 0.0:s
+Divide the elements of row 12259 to create 1.0:s
+Subtract from the elements of column 13969 to create 0.0:s
 Explictly set the intersection element to 0.0 using the arbitrary-dimensional array.
 Expected sum of all elements: 18918
 Actual sum of all elements: 18918
