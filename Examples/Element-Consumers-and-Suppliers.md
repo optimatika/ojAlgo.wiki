@@ -1,4 +1,6 @@
-A relatively new design feature of ojAlgo is the functionality provided by the ElementsSupplier and ElementsConsumer interfaces - they bring important benefits. Primarily they make it possible to setup a chain of operations and have those operations execited all at once without the need to allocate memory for intermediate results. Further the end result can be "consumed" by predefined memory structures. The chain of operations are encapsulated by ElementsSupplier instances and ElementsConsumer:s are the memory structures accept/receive results.
+A relatively new design feature of ojAlgo is the functionality provided by the ElementsSupplier and ElementsConsumer interfaces - they bring important benefits.
+
+Primarily they make it possible to setup a chain of operations and have those operations execited all at once without the need to allocate memory for intermediate results. Further the end result can be "consumed" by predefined memory structures. The chain of operations are encapsulated by ElementsSupplier instances and ElementsConsumer:s are the memory structures accept/receive results.
 
 ```java
 import static org.ojalgo.function.PrimitiveFunction.*;
