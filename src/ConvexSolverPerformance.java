@@ -74,13 +74,13 @@ public class ConvexSolverPerformance {
 
         final Expression tmp100P = retVal.addExpression("Balance");
         for (final Variable tmpVariable : tmpVariables) {
-            tmp100P.setLinearFactor(tmpVariable, ONE);
+            tmp100P.set(tmpVariable, ONE);
         }
         tmp100P.level(ONE);
 
         final Expression tmpVar = retVal.addExpression("Variance");
         for (final Variable tmpVariable : tmpVariables) {
-            tmpVar.setQuadraticFactor(tmpVariable, tmpVariable, UNIFORM_20);
+            tmpVar.set(tmpVariable, tmpVariable, UNIFORM_20);
         }
         tmpVar.weight(TWO);
 

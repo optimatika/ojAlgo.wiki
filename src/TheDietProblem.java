@@ -38,15 +38,15 @@ public class TheDietProblem {
         // Set lower and upper limits and then specify how much vitamin A a serving of each of the
         // foods contain.
         final Expression tmpVitaminA = tmpModel.addExpression("Vitamin A").lower(5000).upper(50000);
-        tmpVitaminA.setLinearFactor(tmpBread, 0);
-        tmpVitaminA.setLinearFactor(tmpCorn, 107);
-        tmpVitaminA.setLinearFactor(tmpMilk, 500);
+        tmpVitaminA.set(tmpBread, 0);
+        tmpVitaminA.set(tmpCorn, 107);
+        tmpVitaminA.set(tmpMilk, 500);
 
         // Create a calories constraint...
         final Expression tmpCalories = tmpModel.addExpression("Calories").lower(2000).upper(2250);
-        tmpCalories.setLinearFactor(tmpBread, 65);
-        tmpCalories.setLinearFactor(tmpCorn, 72);
-        tmpCalories.setLinearFactor(tmpMilk, 121);
+        tmpCalories.set(tmpBread, 65);
+        tmpCalories.set(tmpCorn, 72);
+        tmpCalories.set(tmpMilk, 121);
 
         // Solve the problem - minimise the cost
         Optimisation.Result tmpResult = tmpModel.minimise();
