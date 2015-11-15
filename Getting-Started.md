@@ -1,3 +1,11 @@
+# Getting Started Using ojAlgo
+
+A short guide of ojAlgo's various array, vector and matrix classes to help you get started.
+
+## The Very Basiscs
+
+The org.ojalgo.access package contains a number of interfaces widely used throughout ojAlgo, and the root of them all is [org.ojalgo.access.Structure1D](http://ojalgo.org/generated/org/ojalgo/access/Structure1D.html). This interface only dedlares one method – count() – returning the total number of elements/items in a data structure. It's equivalent to the size() method of java.util.Collection but returns long rather than int. Some data structures in ojAlgo actually support containg this many elements/items.
+
 # Getting Started: Linear Algebra
 
 The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It's not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
