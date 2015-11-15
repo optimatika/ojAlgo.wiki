@@ -4,7 +4,15 @@ A short guide of ojAlgo's various array, vector and matrix classes to help you g
 
 ## The Very Basiscs
 
-The org.ojalgo.access package contains a number of interfaces widely used throughout ojAlgo, and the root of them all is [org.ojalgo.access.Structure1D](http://ojalgo.org/generated/org/ojalgo/access/Structure1D.html). This interface only dedlares one method – count() – returning the total number of elements/items in a data structure. It's equivalent to the size() method of java.util.Collection but returns long rather than int. Some data structures in ojAlgo actually support containg this many elements/items.
+The org.ojalgo.access package contains a number of interfaces widely used throughout ojAlgo, and the root of them all is [org.ojalgo.access.Structure1D](http://ojalgo.org/generated/org/ojalgo/access/Structure1D.html). This interface only declares one method – count() – returning the total number of elements/items in a data structure. It's equivalent to the size() method of java.util.Collection but returns long rather than int. Some data structures in ojAlgo actually support containg this many elements/items.
+
+In your IDE - assuming you have a project setup with ojAlgo on the classpath - open a type hierarchy with Structure1D at the root. That type hierarchy is fairly deep/complex and encompasses a very large subset of everything in ojAlgo. Understanding at least the basics of how this hierchy is constructed is necessary for all ojAlgo users - please spend some time exploring it!
+
+Studying the various interfaces and classes you should notice 3 things:
+
+1. There are interfaces Structure2D and StructureAnyD both of which extend Structure1D. Extending each of the three Structure- interfaces you'll find the Access1D, Access2D and AccessAnyD interfaces. Access2D extends Structure2D AND Access1D, similarly AccessAnyD extends StructureAnyD AND Access1D. This pattern is one of the core design decisions of ojAlgo. Anything "2D" or "AnyD" is also/simultaneously "1D" – there's a 1D variant of the API. How the 1D and 2D/AnyD API variants correlate is strictly specified, and the [AccessUtils](http://ojalgo.org/generated/org/ojalgo/access/AccessUtils.html) class contain methods to help with the translations.
+2. A large portion of the classes/interfaces in ojAlgo use generic type parameters to specify what they contain, and practicly always the generic type declaration is: <N extends Number>. The ojAlgo data structures are not general purpose "collections". They're for numbers and maths only.
+3. The Access1D, Access2D and AccessAnyD interfaces declare methods to get/extract/access one specific elements of a data structure. They each have a get(...) method returning a generic "N" (a Number subclass) as well as a doubleValue(...) method returning primitive double. Whatever Number subclass you're working with you always have direct access to primitive double representations. Methods returning (or accepting as input) primitive double are of course preferable when/if that matches the internal element type. Double precision floating point maths is by far the most common use case.
 
 # Getting Started: Linear Algebra
 
