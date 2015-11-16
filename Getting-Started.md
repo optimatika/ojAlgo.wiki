@@ -22,6 +22,7 @@ Assuming you need a general purpose array, vector or matrix implementation of so
 2. Something from the org.ojalgo.matrix package or its sub packages
 
 The classes in the org.ojalgo.array package have three clear advantage over the various matrix implementations:
+
 1. They can be any-dimensional (AnyD) - matrices are 2D.
 2. They support huge data structures. You really can make use of those long element indices.
 3. They support a larger set of Number subclasses (for instance rational numbers and quaternions).
