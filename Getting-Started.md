@@ -9,8 +9,10 @@ In your IDE - assuming you have a project setup with ojAlgo on the classpath - o
 Studying the various interfaces and classes you should notice 3 things:
 
 1. To complement Structure1D there are interfaces Structure2D and StructureAnyD, both of which extend Structure1D. Extending each of those three Structure- interfaces you'll find the Access1D, Access2D and AccessAnyD interfaces. Access2D extends Structure2D AND Access1D, similarly AccessAnyD extends StructureAnyD AND Access1D. This pattern is one of the core design decisions of ojAlgo. Anything "2D" or "AnyD" is also/simultaneously "1D" – there's a 1D variant of the API. How the 1D and 2D/AnyD API variants correlate is strictly specified, and the [AccessUtils](http://ojalgo.org/generated/org/ojalgo/access/AccessUtils.html) class contain methods to help with the translations.
-2. A large portion of the classes/interfaces in ojAlgo use generic type parameters to specify what they contain/handle, and practicly always the generic type declaration is: <pre>\<N extends Number\></pre>. The ojAlgo data structures are not general purpose "collections". They're for numbers and maths only.
+2. A large portion of the classes/interfaces in ojAlgo use generic type parameters to specify what they contain/handle, and practicly always the generic type declaration is: <pre>\<N extends Number\></pre> The ojAlgo data structures are not general purpose "collections". They're for numbers and maths only.
 3. The Access1D, Access2D and AccessAnyD interfaces declare methods to get/extract/access one specific elements of a data structure. They each have a get(...) method returning a generic "N" (a Number subclass) as well as a doubleValue(...) method returning primitive double. Whatever Number subclass you're working with you always have direct access to primitive double representations. That can be very handy; particularly when the internal data type actually is primitive double, and that's by far the most commonly used type for maths. This parallel type pattern is another of ojAlgo's core design decisions.
+
+##3 Which implementation is right for you?
 
 # Getting Started: Linear Algebra
 
