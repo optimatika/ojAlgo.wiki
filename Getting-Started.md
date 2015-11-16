@@ -14,6 +14,16 @@ Studying the various interfaces and classes you should notice 3 things:
 
 ### Which implementation is right for you?
 
+Assuming you need a general purpose array, vector or matrix implementation of some sort there are two main alternatives:
+
+1. Array1D, Array2D or ArrayAnyD from the org.ojalgo.array package
+2. Something from the org.ojalgo.matrix package or its sub packages
+
+The classes in the org.ojalgo.array package have three clear advantage over the various matrix implementations:
+1. They can be any-dimensional (AnyD) - matrices are 2D.
+2. They support huge data structures. You really can make use of those long element indices.
+3. They support a larger set of Number subclasses (for instance rational numbers and quaternions).
+
 # Getting Started: Linear Algebra
 
 The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It's not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
