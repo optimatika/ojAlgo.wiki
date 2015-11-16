@@ -1,6 +1,4 @@
-# Getting Started Using ojAlgo
-
-A short guide of ojAlgo's various array, vector and matrix classes to help you get started.
+A short guide on ojAlgo's various array, vector and matrix classes to help you get started.
 
 ## The Very Basiscs
 
