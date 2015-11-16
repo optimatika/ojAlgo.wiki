@@ -6,11 +6,13 @@ The org.ojalgo.access package contains a number of interfaces widely used throug
 
 In your IDE - assuming you have a project setup with ojAlgo on the classpath - open a type hierarchy with Structure1D at the root. That type hierarchy is fairly deep/complex and encompasses a very large subset of everything in ojAlgo. Understanding at least the basics of how this hierchy is constructed is necessary for all ojAlgo users - please spend some time exploring it!
 
-Studying the various interfaces and classes you should notice 3 things:
+Studying that hierarchy you should notice 3 things:
 
-1. To complement Structure1D there are interfaces Structure2D and StructureAnyD, both of which extend Structure1D. Extending each of those three Structure- interfaces you'll find the Access1D, Access2D and AccessAnyD interfaces. Access2D extends Structure2D AND Access1D, similarly AccessAnyD extends StructureAnyD AND Access1D. This pattern is one of the core design decisions of ojAlgo. Anything "2D" or "AnyD" is also/simultaneously "1D" – there's a 1D variant of the API. How the 1D and 2D/AnyD API variants correlate is strictly specified, and the [AccessUtils](http://ojalgo.org/generated/org/ojalgo/access/AccessUtils.html) class contain methods to help with the translations.
-2. A large portion of the classes/interfaces in ojAlgo use generic type parameters to specify what they contain/handle, and practicly always the generic type declaration is: <pre>\<N extends Number\></pre> The ojAlgo data structures are not general purpose "collections". They're for numbers and maths only.
+1. To complement Structure1D there are interfaces Structure2D and StructureAnyD, both of which extend Structure1D. Extending each of those three Structure- interfaces you'll find the Access1D, Access2D and AccessAnyD interfaces. Access2D extends Structure2D AND Access1D, similarly AccessAnyD extends StructureAnyD AND Access1D. This pattern is one of the core design decisions of ojAlgo. Anything "2D" or "AnyD" is also/simultaneously "1D" – there's always a 1D variant of the API. How the 1D and 2D/AnyD API variants correlate is strictly specified, and the [AccessUtils](http://ojalgo.org/generated/org/ojalgo/access/AccessUtils.html) class contain methods to help with the translations.
+2. A large portion of the classes/interfaces in ojAlgo use generic type parameters to specify what they contain/handle, and practicly always the generic type declaration is: <pre>\<N extends Number\></pre>
 3. The Access1D, Access2D and AccessAnyD interfaces declare methods to get/extract/access one specific elements of a data structure. They each have a get(...) method returning a generic "N" (a Number subclass) as well as a doubleValue(...) method returning primitive double. Whatever Number subclass you're working with you always have direct access to primitive double representations. That can be very handy; particularly when the internal data type actually is primitive double, and that's by far the most commonly used type for maths. This parallel type pattern is another of ojAlgo's core design decisions.
+
+The ojAlgo data structures are not general purpose "collections". They're fixed size and structure, contain numbers only, and primitive double gets special treatment.
 
 ### Which implementation is right for you?
 
@@ -24,11 +26,13 @@ The classes in the org.ojalgo.array package have three clear advantage over the 
 2. They support huge data structures. You really can make use of those long element indices.
 3. They support a larger set of Number subclasses (for instance rational numbers and quaternions).
 
-# Getting Started: Linear Algebra
+The key thing not available in the org.ojalgo.array package is "Linear Algebra".
+
+## Getting Started: Linear Algebra
 
 The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It's not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
 
-## Two Implementation Layers
+### Two Implementation Layers
 
 The first thing you should know is that there are two implementation layers. There's a [BasicMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/BasicMatrix.html) interface as well as [MatrixStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/MatrixStore.html) and [PhysicalStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/PhysicalStore.html) interfaces.
 
@@ -38,15 +42,15 @@ Initially BasicMatrix was "the" interface to use. Everything else was just imple
 
 The two layers are to some extent interoperable, but most users should choose either or.
 
-### Three Element Types
+#### Three Element Types
 
 Each of the two implementation layers support three element types: double, BigDecimal and [ComplexNumber](http://ojalgo.org/generated/org/ojalgo/scalar/ComplexNumber.html). Most people will just use the double implementations, but some need ComplexNumber. If the matrices are not too large and you need that extra precision you can use BigDecimal.
 
-## Instantiating Matrices
+### Instantiating Matrices
 
 Typically you do NOT instantiate matrices using constructors. Instead you use factories and/or builders.
 
-### BasicMatrix
+#### BasicMatrix
 
 Once you've decided which implementation layers to use, you need to know how to create instances to work with. This is another thing new users often get wrong. Apart from trying to use the constructors rather than the factories users fail to realize that BasicMatrix instances are immutable.
 
@@ -106,7 +110,7 @@ Once you've decided which implementation layers to use, you need to know how to 
 
 ```
 
-### PhysicalStore
+#### PhysicalStore
 
 In many ways working with MatrixStore/PhysicalStore is similar to working with BasicMatrix. Just look at these examples doing roughly the same things the above examples did with BasicMatrix.
 
@@ -157,7 +161,7 @@ In many ways working with MatrixStore/PhysicalStore is similar to working with B
 
 ```
 
-## Summary
+### Summary
   1. There are two implementation layers and you should (probably) choose to only work with one of them.
   1. If you choose to work with BasicMatrix you should bear in mind that BigMatrix, ComplexMatrix and PrimitiveMatrix are immutable. This is a very useful feature when implementing high level business logic (they're thread safe by design).
   1. Don't use the constructors. Use factories and/or builders instead.
