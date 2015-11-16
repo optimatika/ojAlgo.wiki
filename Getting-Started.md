@@ -12,7 +12,7 @@ Studying the various interfaces and classes you should notice 3 things:
 2. A large portion of the classes/interfaces in ojAlgo use generic type parameters to specify what they contain/handle, and practicly always the generic type declaration is: <pre>\<N extends Number\></pre> The ojAlgo data structures are not general purpose "collections". They're for numbers and maths only.
 3. The Access1D, Access2D and AccessAnyD interfaces declare methods to get/extract/access one specific elements of a data structure. They each have a get(...) method returning a generic "N" (a Number subclass) as well as a doubleValue(...) method returning primitive double. Whatever Number subclass you're working with you always have direct access to primitive double representations. That can be very handy; particularly when the internal data type actually is primitive double, and that's by far the most commonly used type for maths. This parallel type pattern is another of ojAlgo's core design decisions.
 
-##3 Which implementation is right for you?
+### Which implementation is right for you?
 
 # Getting Started: Linear Algebra
 
