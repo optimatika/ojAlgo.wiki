@@ -26,6 +26,9 @@ public class ConvexSolverPerformance {
 
     public static void main(final String[] args) {
 
+        //        MatrixUtils.setAllOperationThresholds(Integer.MAX_VALUE);
+        //        OjAlgoUtils.ENVIRONMENT = Hardware.makeSimple("x86", 1024L * 1024L * 1024L * 8L, 1).virtualise();
+
         // ExpressionsBasedModel.INTEGRATIONS.add(SolverCPLEX.INTEGRATION);
 
         BasicLogger.debug();
