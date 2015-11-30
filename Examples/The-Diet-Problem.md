@@ -16,12 +16,12 @@ import org.ojalgo.optimisation.Optimisation;
 import org.ojalgo.optimisation.Variable;
 
 /**
- * An example of how to implement a simple optimisation problem - The Diet Problem. It's one of the earliest real-life
- * problems to be solved using linear programming.
+ * An example of how to implement a simple optimisation problem - The Diet Problem. It's one of the earliest
+ * real-life problems to be solved using linear programming.
  *
  * @author apete
  */
-public abstract class TheDietProblem {
+public class TheDietProblem {
 
     public static void main(final String[] args) {
 
@@ -48,15 +48,11 @@ public abstract class TheDietProblem {
         // Set lower and upper limits and then specify how much vitamin A a serving of each of the
         // foods contain.
         final Expression tmpVitaminA = tmpModel.addExpression("Vitamin A").lower(5000).upper(50000);
-        tmpVitaminA.setLinearFactor(tmpBread, 0);
-        tmpVitaminA.setLinearFactor(tmpCorn, 107);
-        tmpVitaminA.setLinearFactor(tmpMilk, 500);
+        tmpVitaminA.set(tmpBread, 0).set(tmpCorn, 107).set(tmpMilk, 500);
 
         // Create a calories constraint...
         final Expression tmpCalories = tmpModel.addExpression("Calories").lower(2000).upper(2250);
-        tmpCalories.setLinearFactor(tmpBread, 65);
-        tmpCalories.setLinearFactor(tmpCorn, 72);
-        tmpCalories.setLinearFactor(tmpMilk, 121);
+        tmpCalories.set(tmpBread, 65).set(tmpCorn, 72).set(tmpMilk, 121);
 
         // Solve the problem - minimise the cost
         Optimisation.Result tmpResult = tmpModel.minimise();
