@@ -1,4 +1,3 @@
-import org.ojalgo.access.Access2D.Builder;
 import org.ojalgo.matrix.BasicMatrix;
 import org.ojalgo.matrix.BasicMatrix.Factory;
 import org.ojalgo.matrix.PrimitiveMatrix;
@@ -46,7 +45,7 @@ public class InstantiateBasicMatrix {
         // You do not want to create that array just as an intermediate step towards populating your matrix.
         // Doing it this way is clumsy for larger matrices.
 
-        final Builder<PrimitiveMatrix> tmpBuilder = tmpFactory.getBuilder(500, 500);
+        final BasicMatrix.Builder<PrimitiveMatrix> tmpBuilder = tmpFactory.getBuilder(500, 500);
         // If you want to individually set many/all elements of a larger matrix you should use the builder.
         for (int j = 0; j < 500; j++) {
             for (int i = 0; i < 500; i++) {
