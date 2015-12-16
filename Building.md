@@ -19,7 +19,7 @@ The Ant script is very old. It has been used for years (decades) to package the 
 In addition there are some "secrets" you need to know in order to execute the script:
 
 1. You need to have all modules from the SourceForge CVS repository checked out and available on your disk (there are 8 of them).
-2. In the build.properties file there are a collection of variables named alias.* These should be set to match what you named the modules/projects when you checked them out from CVS.
+2. In the build.properties file there's a collection of variables named alias.* These should be set to match what you named the modules/projects when you checked them out from CVS.
 3. You also have to set dist.doc.alias and dist.doc.dir. Together they make out the path to where the generated javadoc ends up.
 
 I think that's all, but if I were you; I simply wouldn't bother with the Ant script.
