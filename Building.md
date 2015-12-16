@@ -24,6 +24,16 @@ In addition there are some "secrets" you need to know in order to execute the sc
 
 I think that's all, but if I were you; I simply wouldn't bother with the Ant script.
 
-### Unit Tests
+## Unit Tests
 
-ojAlgo uses JUnit. The tests are not executed as part of the builds. There is a [separate page](Running-the-JUnit-tests) with some info about the tests and instructions on how to execute them.
+ojAlgo uses JUnit. The tets are not run as part of either build process - Ant or Maven. They’re executed separately during development. Any/all modern IDE:s have features to allow easy execution of unit tests.
+
+The class org.ojalgo.FunctionalityTest has a main method you can use to run the tests as a plain Java program (just remember JUnit needs to be on the classpath).
+
+In the future it is desirable to integrate test execution with the build process, but the tests need to be cleaned up a bit before this can happen:
+
+* In the optimisation packages there are tests that fail (difficult optimisation problems). Improving ojAlgo so that all these tests pass can be very time consuming, and ignoring them (turning them off) puts them "off the radar".
+* A (large) number of tests use randomly generated input. Sometimes that results in test failures. Typically this may happen with complex valued matrices, tests checking overflow/underflow errors or tests actually trying to verify the behaviour of the random number generators.
+* There are tests that download data from Yahoo Finance ond Google Finance. With no access to the Internet these tests fail. Further some tests actually compare data from Google and Yahoo. At times they return different data when it should be the same - and that fails a tests.
+
+All these "problems" are fixable, and individually they're not too hard to fix either...
