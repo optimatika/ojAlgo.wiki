@@ -1,5 +1,5 @@
 [Home](Home) 
 
-* [Examples](Examples) 
-* [Performance](Performance) 
-* [Changelog](Changelog) 
+* [Linear Algebra / Basics](Linear-Algebra)
+* [Optimisation](Optimisation)
+* [Changelog](Changelog)
