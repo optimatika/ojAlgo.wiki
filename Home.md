@@ -1,11 +1,6 @@
 Welcome to the ojAlgo wiki!
 
-The pages are organized in three categories:
-* [Linear Algebra / Basics](Linear-Algebra)
-* [Optimisation](Optimisation)
-* [Changelog](Changelog)
-
-In addition to that there is a page with instructions on [how to build ojAlgo](Building).
+[Instructions on how to build ojAlgo](Building).
 
 ## Linear Algebra / Basics
 
