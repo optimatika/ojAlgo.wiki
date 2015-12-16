@@ -7,7 +7,7 @@ The pages are organized in three categories:
 
 In addition to that there is a page with instructions on [how to build ojAlgo](Building).
 
-## Linear Algebra / Basiscs
+## Linear Algebra / Basics
 
 * [Getting Started](Getting-Started)
 * [Element Consumers and Suppliers](Element-Consumers-and-Suppliers)
