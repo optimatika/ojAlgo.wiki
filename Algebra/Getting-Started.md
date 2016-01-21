@@ -1,6 +1,6 @@
 A short guide on ojAlgo's various array, vector and matrix classes to help you get started.
 
-## The Very Basiscs
+## The Very Basics
 
 The org.ojalgo.access package contains a number of interfaces widely used throughout ojAlgo, and the root of them all is [org.ojalgo.access.Structure1D](http://ojalgo.org/generated/org/ojalgo/access/Structure1D.html). This interface only declares one method – count() – returning the total number of elements/items in a data structure. It's equivalent to the size() method of java.util.Collection but returns long rather than int. Some data structures in ojAlgo actually support containg this many elements/items.
 
@@ -164,5 +164,5 @@ In many ways working with MatrixStore/PhysicalStore is similar to working with B
 
 ### Summary
   1. There are two implementation layers and you should (probably) choose to only work with one of them.
-  1. If you choose to work with BasicMatrix you should bear in mind that BigMatrix, ComplexMatrix and PrimitiveMatrix are immutable. This is a very useful feature when implementing high level business logic (they're thread safe by design).
+  1. If you choose to work with BasicMatrix you should bear in mind that BigMatrix, ComplexMatrix and PrimitiveMatrix are immutable. This is a very useful feature when implementing high level business logic (they're thread safe by design), but immutable matrices are NOT SUITABLE for many use cases. Think about what you need!
   1. Don't use the constructors. Use factories and/or builders instead.
