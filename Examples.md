@@ -1,4 +1,4 @@
-## Linear Algebra / Basiscs
+## Linear Algebra / Basics
 
 * [Getting Started](Getting-Started)
 * [Element Consumers and Suppliers](Element-Consumers-and-Suppliers)
