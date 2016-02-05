@@ -22,7 +22,9 @@ Library | Version | Comment
 
 #### Native Code Libraries
 
-This is a **Java** linear algebra benchmark, but it contains 2 libraries using native code. These are included in the benchmark calculations but not highlighted when presenting the results. For each specific operation (test case) there are two charts. One that shows the absolute operation timings for each library and matrix size, and one that shows relative performance. The fastest library, for each operation at each matrix size, has relative performance 1.0. A library that performs a specific operation for a specific matrix size, half as fast has the fastest library has relative performance 0.5...
+This is a **Java** linear algebra benchmark, but it contains 2 libraries using native code. These are included in the benchmark calculations but not highlighted when presenting the results.
+
+For each specific operation (test case) there are two charts. One that shows the absolute operation timings for each library and matrix size, and one that shows relative performance. The fastest library, for each operation at each matrix size, has relative performance 1.0. A library that performs a specific operation for a specific matrix size, half as fast has the fastest library has relative performance 0.5...
 
 In the absolute time charts; a "lower" curve is better as it means less time. In the relative performance charts it's better to be "above" as it means greater speed.
 
