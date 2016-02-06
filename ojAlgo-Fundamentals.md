@@ -14,7 +14,7 @@ Studying that hierarchy you should notice 3 things:
 
 The ojAlgo data structures are not general purpose "collections". They're fixed size and structure, contain numbers only, and primitive double gets special treatment.
 
-### Which implementation is right for you?
+### Arrays or Matrices?
 
 Assuming you need a general purpose array, vector or matrix implementation of some sort there are two main alternatives:
 
