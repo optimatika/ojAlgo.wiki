@@ -1,5 +1,5 @@
 [Home](Home) 
 
-* [Linear Algebra / Basics](Linear-Algebra)
+* [Linear Algebra](Linear-Algebra)
 * [Optimisation](Optimisation)
 * [Changelog](Changelog)

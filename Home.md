@@ -1,8 +1,9 @@
 Welcome to the ojAlgo wiki!
 
-[Instructions on how to build ojAlgo](Building).
+* [ojAlgo Fundamentals](ojAlgo-Fundamentals)
+* [Instructions on how to build ojAlgo](Building)
 
-## Linear Algebra / Basics
+## Linear Algebra
 
 * [Getting Started](Getting-Started)
 * [Element Consumers and Suppliers](Element-Consumers-and-Suppliers)
