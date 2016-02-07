@@ -1,6 +1,14 @@
+The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It's not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
+
+## BasicMatrix
+
+The [BasicMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/BasicMatrix.html) interface and its 3 implementations, BigMatrix, ComplexMatrix and PrimitiveMatrix, is what most new users find when they're looking for "ojAlgo's matrix class". There are a few things you should know before you produce too much code using BasicMatrix:
+
+* The interface is designed for immutable implementations, and the BigMatrix, ComplexMatrix and PrimitiveMatrix implementations are indeed immutable. This is unusual for mathematical matrix classes, and most likely not what you expected. The main thing users tend to get wrong is how to instantiate, and fully populate, an immutable matrix object.
+* BasicMatrix is not the only alternative
+
 ## Getting Started: Linear Algebra
 
-The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It's not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
 
 ### Two Implementation Layers
 
