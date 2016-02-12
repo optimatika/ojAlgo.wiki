@@ -18,16 +18,16 @@ public class InstantiateBasicMatrix {
 
         final PrimitiveMatrix tmpC = tmpB.multiplyLeft(tmpA);
         final PrimitiveMatrix tmpD = tmpA.multiply(tmpB);
-        final Builder<I> tmpBuilder1 = tmpA.copyToBuilder();
-        
+        final Builder<PrimitiveMatrix> tmpBuilder1 = tmpA.copyToBuilder();
+
         tmpBuilder1.add(1000, 19, (Number) 3.14);
         // ojAlgo differentiates between multiplying from the left and from the right.
         // The matrices C and D will be equal, but the code executed to calculate them are different.
         // The second alternative, resulting in D, will be MUCH faster!
 
         final PrimitiveMatrix tmpE = tmpBuilder1.build();
-        final Builder<I> tmpBuilder2 = tmpE.copyToBuilder();
-        
+        final Builder<PrimitiveMatrix> tmpBuilder2 = tmpE.copyToBuilder();
+
         tmpBuilder2.add(10, 270, (Number) 2.18);
         final PrimitiveMatrix tmpF = tmpBuilder2.build();
         // The BasicMatrix interface does not specify a set-method for matrix elements.
@@ -40,8 +40,8 @@ public class InstantiateBasicMatrix {
             for (int i = 0; i < tmpG.countRows(); i++) {
                 final int row = i;
                 final int col = j;
-                final Builder<I> tmpBuilder3 = tmpG.copyToBuilder();
-                
+                final Builder<PrimitiveMatrix> tmpBuilder3 = tmpG.copyToBuilder();
+
                 tmpBuilder3.add(row, col, (Number) (100.0 * Math.min(i, j)));
                 tmpG = tmpBuilder3.build();
                 // Note that add(..) actually adds the specified value to whatever is already there.
