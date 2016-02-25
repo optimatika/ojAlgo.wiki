@@ -37,13 +37,13 @@ public class IterativeSolverComparison {
         // Same problem and requirements/limits, but using a Gauss Seidel solver.
         tmpGaussSeidel.configurator().debug(BasicLogger.DEBUG).iterations(50).accuracy(NumberContext.getMath(6));
         BasicLogger.debug();
-        BasicLogger.debug("Gauss Seidel");
+        BasicLogger.debug("Gauss-Seidel");
         tmpGaussSeidel.solve(tmpBody, tmpRHS);
 
         tmpGaussSeidel.setRelaxationFactor(0.9);
         // The Gauss Seidel solver again, but this time (under) relaxed by a factor 0.9
         BasicLogger.debug();
-        BasicLogger.debug("Gauss Seidel (relaxed x 0.9)");
+        BasicLogger.debug("Gauss-Seidel (relaxed x 0.9)");
         tmpGaussSeidel.solve(tmpBody, tmpRHS);
 
         BasicLogger.debug();
@@ -55,7 +55,7 @@ public class IterativeSolverComparison {
         final PrimitiveDenseStore tmpRHS1952 = PrimitiveDenseStore.FACTORY.columns(new double[] { 3, 9, 5, 6 });
 
         final ConjugateGradientSolver tmpConjugateGradient = new ConjugateGradientSolver();
-        // Theretically a conjugate gradient solver should be able to solve a 4x4 system within 4 iterations
+        // Theoretically a conjugate gradient solver should be able to solve a 4x4 system within 4 iterations
         tmpConjugateGradient.configurator().debug(BasicLogger.DEBUG).iterations(50).accuracy(NumberContext.getMath(6));
         BasicLogger.debug();
         BasicLogger.debug("Conjugate Gradient");
@@ -64,7 +64,7 @@ public class IterativeSolverComparison {
         tmpGaussSeidel.setRelaxationFactor(1.75);
         // The same problem using the Gauss Seidel solver (over) relaxed by a factor 1.75
         BasicLogger.debug();
-        BasicLogger.debug("Gauss Seidel (relaxed x 1.75)");
+        BasicLogger.debug("Gauss-Seidel (relaxed x 1.75)");
         tmpGaussSeidel.solve(tmpBody1952, tmpRHS1952);
 
     }
