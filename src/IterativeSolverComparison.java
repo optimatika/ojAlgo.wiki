@@ -7,7 +7,7 @@ import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.type.context.NumberContext;
 
 /**
- * UsingTheIterativeSolvers
+ * IterativeSolverComparison
  *
  * @author apete
  */
