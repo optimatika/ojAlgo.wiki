@@ -16,7 +16,7 @@ public class InstantiateBasicMatrix {
         final PrimitiveMatrix tmpB = tmpFactory.makeFilled(300, 2, new Weibull(5.0, 2.0));
         // When you create a matrix with random elements you can specify their distribution.
 
-        final PrimitiveMatrix tmpC = tmpB.multiplyLeft(tmpA);
+        final PrimitiveMatrix tmpC = tmpA.multiply(tmpB);
         final PrimitiveMatrix tmpD = tmpA.multiply(tmpB);
         final Builder<PrimitiveMatrix> tmpBuilder1 = tmpA.copyToBuilder();
 
