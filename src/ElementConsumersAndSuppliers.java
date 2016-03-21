@@ -47,7 +47,7 @@ public class ElementConsumersAndSuppliers {
             tmpMtrxB.fillAll(tmpNormalDistribution);
 
             // [E] = [A][B]
-            final ElementsSupplier<Double> tmpIntermediateE = tmpMtrxB.multiplyLeft(tmpMtrxA);
+            final ElementsSupplier<Double> tmpIntermediateE = tmpMtrxB.premultiply(tmpMtrxA);
             // Note that the multiplcation is not yet performed - it's a placeholder for a deferred operation.
             BasicLogger.debug("The matrix [E] = [A][B] will have {} rows and {} columns.", tmpIntermediateE.countRows(), tmpIntermediateE.countColumns());
 
