@@ -6,6 +6,8 @@ The author of EJML benchmark his library against several other libraries. ojAlgo
 2. Updated all libraries to their latest released versions
 3. Ran the tests (takes about 2 weeks) and generated the charts.
 
+See the sidebar menu for links to pages with charts for the individual tests!
+
 ### Tested Libraries
 
 Library | Version | Comment
@@ -17,8 +19,8 @@ Library | Version | Comment
 [la4j](http://la4j.org) | 0.5.5 |
 [MTJ](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | Configured to run pure Java code.
 [ojAlgo](http://ojalgo.org) | 38.1 |
-[Parallel&nbsp;Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath (class loading order) problem prevented Parallel Colt from functioning properly. In terms of practical results Parallel Colt cannot be included in this comparison. Therefore it has been removed from the summary chart above. Matrix multiplication are the only individual tests where it could participate. Parallel Colt has performed well in previous benchmark executions.
-[UJMP](https://ujmp.org) | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
+[Parallel&nbsp;Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath (class loading order) problem prevented Parallel Colt from functioning properly. In terms of practical results Parallel Colt cannot be included in this comparison. Therefore it has been removed from the summary chart above. Matrix multiplication are the only individual tests where it could participate (and it is included in those particular results charts). Parallel Colt has performed well in previous benchmark executions.
+[UJMP](https://ujmp.org) | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many (all) other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
 
 #### Native Code Libraries
 
