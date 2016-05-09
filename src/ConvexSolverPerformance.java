@@ -42,27 +42,31 @@ public class ConvexSolverPerformance {
         ConvexSolverPerformance.buildModel(33).minimise();
         ConvexSolverPerformance.buildModel(333).minimise();
 
-        for (int exp = 1; exp <= 12; exp++) {
-            final int tmpNumberOfVariables = (int) Math.pow(2, exp);
+        for (int l = 0; l < 100; l++) {
 
-            final ExpressionsBasedModel tmpModel = ConvexSolverPerformance.buildModel(tmpNumberOfVariables);
+            for (int exp = 1; exp <= 12; exp++) {
+                final int tmpNumberOfVariables = (int) Math.pow(2, exp);
 
-            // tmpModel.options.debug(ConvexSolver.class);
+                final ExpressionsBasedModel tmpModel = ConvexSolverPerformance.buildModel(tmpNumberOfVariables);
 
-            final long tmpBefore = System.nanoTime();
-            final Result tmpResult = tmpModel.minimise();
-            final long tmpAfter = System.nanoTime();
+                // tmpModel.options.debug(ConvexSolver.class);
 
-            final State tmpState = tmpResult.getState();
-            final double tmpTime = (tmpAfter - tmpBefore) / 1_000_000_000.0;
+                final long tmpBefore = System.nanoTime();
+                final Result tmpResult = tmpModel.minimise();
+                final long tmpAfter = System.nanoTime();
 
-            BasicLogger.debug(); // Print the problem size, execution time and result state
-            BasicLogger.debug("{} variables =>\t{} in {}s", tmpNumberOfVariables, tmpState, tmpTime);
+                final State tmpState = tmpResult.getState();
+                final double tmpTime = (tmpAfter - tmpBefore) / 1_000_000_000.0;
 
-            // If the problem is small; also print the entire model
-            if (tmpNumberOfVariables <= 10) {
-                BasicLogger.debug(tmpModel);
+                BasicLogger.debug(); // Print the problem size, execution time and result state
+                BasicLogger.debug("{} variables =>\t{} in {}s", tmpNumberOfVariables, tmpState, tmpTime);
+
+                // If the problem is small; also print the entire model
+                if (tmpNumberOfVariables <= 10) {
+                    BasicLogger.debug(tmpModel);
+                }
             }
+
         }
     }
 

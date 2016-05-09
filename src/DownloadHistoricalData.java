@@ -1,0 +1,48 @@
+import java.util.Map.Entry;
+
+import org.ojalgo.finance.data.GoogleSymbol;
+import org.ojalgo.finance.data.YahooSymbol;
+import org.ojalgo.netio.BasicLogger;
+import org.ojalgo.random.SampleSet;
+import org.ojalgo.series.CalendarDateSeries;
+import org.ojalgo.series.CoordinationSet;
+import org.ojalgo.type.CalendarDateUnit;
+
+public abstract class DownloadHistoricalData {
+
+    public static void main(final String[] args) {
+
+        final YahooSymbol tmpYahooAAPL = new YahooSymbol("AAPL", CalendarDateUnit.DAY);
+        final GoogleSymbol tmpGoogleAAPL = new GoogleSymbol("AAPL", CalendarDateUnit.DAY);
+
+        final CalendarDateSeries<Double> tmpYahooSeries = tmpYahooAAPL.getPriceSeries();
+        final CalendarDateSeries<Double> tmpGoogleSeries = tmpGoogleAAPL.getPriceSeries();
+
+        final CoordinationSet<Double> tmpUncoordinated = new CoordinationSet<>();
+        tmpUncoordinated.put("Yahoo", tmpYahooSeries);
+        tmpUncoordinated.put("Google", tmpGoogleSeries);
+
+        BasicLogger.debug("Uncoordinated");
+        for (final Entry<String, CalendarDateSeries<Double>> tmpEntry : tmpUncoordinated.entrySet()) {
+            BasicLogger.debug("\tSeries: {} = {}", tmpEntry.getKey(), tmpEntry.getValue());
+        }
+
+        final CoordinationSet<Double> tmpCoordinated = tmpUncoordinated.prune(CalendarDateUnit.MONTH);
+
+        BasicLogger.debug();
+        BasicLogger.debug("Coordinated");
+        for (final Entry<String, CalendarDateSeries<Double>> tmpEntry : tmpCoordinated.entrySet()) {
+            BasicLogger.debug("\tSeries: {} = {}", tmpEntry.getKey(), tmpEntry.getValue());
+        }
+
+        final SampleSet tmpYahooSet = SampleSet.wrap(tmpCoordinated.get("Yahoo").getDataSeries().log().differences());
+        final SampleSet tmpGoolgleSet = SampleSet.wrap(tmpCoordinated.get("Google").getDataSeries().log().differences());
+
+        BasicLogger.debug();
+        BasicLogger.debug("Sample statistics");
+        BasicLogger.debug("Yahoo:  {}", tmpYahooSet);
+        BasicLogger.debug("Google: {}", tmpGoolgleSet);
+        BasicLogger.debug("Correlation: {}", tmpGoolgleSet.getCorrelation(tmpYahooSet));
+    }
+
+}
