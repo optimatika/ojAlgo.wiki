@@ -4,6 +4,7 @@ import org.ojalgo.finance.data.GoogleSymbol;
 import org.ojalgo.finance.data.YahooSymbol;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.random.SampleSet;
+import org.ojalgo.random.process.GeometricBrownianMotion;
 import org.ojalgo.series.CalendarDateSeries;
 import org.ojalgo.series.CoordinationSet;
 import org.ojalgo.type.CalendarDateUnit;
@@ -35,7 +36,7 @@ public abstract class DownloadHistoricalData {
             BasicLogger.debug("\tSeries: {} = {}", tmpEntry.getKey(), tmpEntry.getValue());
         }
 
-        final SampleSet tmpYahooSet = SampleSet.wrap(tmpCoordinated.get("Yahoo").getDataSeries().log().differences());
+        final SampleSet tmpYahooSet = SampleSet.wrap(tmpCoordinated.get("Yahoo").getDataSeries().quotients().log());
         final SampleSet tmpGoolgleSet = SampleSet.wrap(tmpCoordinated.get("Google").getDataSeries().log().differences());
 
         BasicLogger.debug();
@@ -43,6 +44,21 @@ public abstract class DownloadHistoricalData {
         BasicLogger.debug("Yahoo:  {}", tmpYahooSet);
         BasicLogger.debug("Google: {}", tmpGoolgleSet);
         BasicLogger.debug("Correlation: {}", tmpGoolgleSet.getCorrelation(tmpYahooSet));
+
+        final double tmpSamplePeriod = CalendarDateUnit.YEAR.convert(tmpCoordinated.getResolution());
+
+        final GeometricBrownianMotion tmpYahooProc = GeometricBrownianMotion.estimate(tmpCoordinated.get("Yahoo").getDataSeries(), tmpSamplePeriod);
+        tmpYahooProc.setValue(1.0);
+        final GeometricBrownianMotion tmpGoogleProc = GeometricBrownianMotion.estimate(tmpCoordinated.get("Google").getDataSeries(), tmpSamplePeriod);
+        tmpGoogleProc.setValue(1.0);
+
+        BasicLogger.debug();
+        BasicLogger.debug("Sample statistics");
+        BasicLogger.debug("Value:  {}", tmpYahooProc.getValue());
+        BasicLogger.debug("Expected:  {}", tmpYahooProc.getExpected());
+        BasicLogger.debug("Std Dev:  {}", tmpYahooProc.getStandardDeviation());
+        BasicLogger.debug("Yahoo:  {}", tmpYahooProc.getDistribution(1.0));
+
     }
 
 }
