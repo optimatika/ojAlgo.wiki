@@ -1,12 +1,15 @@
 import java.util.Map.Entry;
 
+import org.ojalgo.finance.FinanceUtils;
 import org.ojalgo.finance.data.GoogleSymbol;
 import org.ojalgo.finance.data.YahooSymbol;
+import org.ojalgo.function.UnaryFunction;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.random.SampleSet;
 import org.ojalgo.random.process.GeometricBrownianMotion;
 import org.ojalgo.series.CalendarDateSeries;
 import org.ojalgo.series.CoordinationSet;
+import org.ojalgo.series.primitive.DataSeries;
 import org.ojalgo.type.CalendarDateUnit;
 
 public abstract class DownloadHistoricalData {
@@ -36,7 +39,20 @@ public abstract class DownloadHistoricalData {
             BasicLogger.debug("\tSeries: {} = {}", tmpEntry.getKey(), tmpEntry.getValue());
         }
 
-        final SampleSet tmpYahooSet = SampleSet.wrap(tmpCoordinated.get("Yahoo").getDataSeries().quotients().log());
+        final DataSeries tmpDataSeries = tmpCoordinated.get("Yahoo").getDataSeries().quotients().log().toDataSeries();
+        tmpDataSeries.modify(new UnaryFunction<Double>() {
+
+            public Double invoke(final Double arg) {
+                return this.invoke(arg.doubleValue());
+            }
+
+            public double invoke(final double arg) {
+                // TODO Auto-generated method stub
+                return FinanceUtils.toAnnualReturnFromGrowthRate(arg, CalendarDateUnit.MONTH);
+            }
+        });
+        final SampleSet tmpYahooSet = SampleSet.wrap(tmpDataSeries);
+
         final SampleSet tmpGoolgleSet = SampleSet.wrap(tmpCoordinated.get("Google").getDataSeries().log().differences());
 
         BasicLogger.debug();
