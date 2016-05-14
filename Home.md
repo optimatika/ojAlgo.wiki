@@ -16,6 +16,10 @@ Welcome to the ojAlgo wiki!
 * [Using MPS](Using-MPS) 
 * [Optimisation Modelling Advice](Optimisation-Modelling-Advice)
 
+## Finance
+
+* [Financial Data](Financial-Data)
+
 ## Performance
 
 * [Java Matrix Benchmark](Java Matrix Benchmark)
