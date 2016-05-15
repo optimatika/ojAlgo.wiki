@@ -2,6 +2,7 @@ In the org.ojalgo.array package there are classes supporting 1, 2 or “any” d
 
 This example code demonstrate some of the general features available, but it does so by using an odd member of ojAlgo's array family - memory mapped file based arrays.
 
+## Example code
 ```java
 import static org.ojalgo.constant.PrimitiveMath.*;
 import static org.ojalgo.function.PrimitiveFunction.*;

@@ -1,12 +1,8 @@
-# Introduction
-
 The diet problem is one of the earliest real-life problems to be solved using linear programming. This example shows how to use ojAlgo to model and solve a (miniature) instance of this problem. Background information as well as the actual numbers used in this example can be found at  [NEOS](http://www.neos-guide.org/content/diet-problem).
 
 It should be easy for you to adapt this example code to whatever optimization problem you want to model.
 
-
-# Details
-
+## Example code
 ```java
 import org.ojalgo.OjAlgoUtils;
 import org.ojalgo.netio.BasicLogger;
@@ -81,9 +77,7 @@ public class TheDietProblem {
 
 }
 ```
-
-Running the above program results in this console output:
-
+## Console output
 ```
 
 TheDietProblem

@@ -8,6 +8,7 @@ An example that demonstrates some of ojAlgo's features related to working with f
  6. The probability distributions, one year into the future, of Apple and Google are compared.
  7. The stochastic process for Google is used to simulate a 1000 future scenarios, and the scenmarios' value one year into the future is compared to theoretical distribution.
 
+## Example code
 ```java
 import java.util.Map.Entry;
 

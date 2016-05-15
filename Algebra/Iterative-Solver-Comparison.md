@@ -2,6 +2,7 @@ Via Google you may find  [linAlg34.pdf](https://docs.google.com/viewer?a=v&pid=s
 
 Further the Gauss-Seidel solver is compared to the Conjugate Gradient solver using a small example from Hestenes and Steifel's original paper from 1952.
 
+## Example code
 ```java
 import org.ojalgo.OjAlgoUtils;
 import org.ojalgo.matrix.store.PrimitiveDenseStore;

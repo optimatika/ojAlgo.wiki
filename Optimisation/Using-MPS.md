@@ -1,5 +1,3 @@
-# Using MPS models with ojAlgo
-
 MPS (Mathematical Programming System) is a file format for describing linear programming (LP) and mixed integer programming (MIP) problems.
 It's an old format developed by IBM for one of their early optimisation products, but it's still widely used and supported by all the major commercial LP solvers.
 The ojAlgo optimisation models and solvers can be initiated using MPS files.
@@ -36,7 +34,6 @@ ENDATA
 There are 3 columns/variables named XONE, YTWO and ZTHREE, and a number of constraints as well as an objective function (named COST).
 
 ## Example code
-
 ```java
 import java.io.File;
 
@@ -131,9 +128,7 @@ public class UsingMPS {
 
 }
 ```
-
 ## Console output
-
 ```
 
 UsingMPS
