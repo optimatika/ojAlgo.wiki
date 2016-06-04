@@ -1,6 +1,6 @@
 The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It's not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
 
-The BasicMatrix interface and its 3 implementations, BigMatrix, ComplexMatrix and PrimitiveMatrix, is what most new users find when they're looking for "ojAlgo's matrix class", but there are actually two matrix implementation layers in ojAlgo. There's the [BasicMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/BasicMatrix.html) interface as well as the [MatrixStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/MatrixStore.html) and [PhysicalStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/PhysicalStore.html) interfaces.
+The BasicMatrix interface and its 3 implementations, BigMatrix, ComplexMatrix and PrimitiveMatrix, is what most new users find when they're looking for "ojAlgo's matrix class", but there are actually two matrix implementation layers in ojAlgo. There's the [BasicMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/BasicMatrix.html) interface and its implementations as well as the [MatrixStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/MatrixStore.html)/[PhysicalStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/PhysicalStore.html) family of interfaces and classes.
 
 BasicMatrix is a higher/application/logic level interface with a fixed and limited feature set, and MatrixStore/PhysicalStore are lower/algorithm/implementation level interfaces offering  greater flexibility and control. Initially BasicMatrix was "the" interface to use. Everything else was just implementation stuff preferably hidden to users. This has changed. The lower level stuff is since long open and available to use for anyone. It is also where most of the development has been lately.
 
@@ -12,7 +12,7 @@ The two layers are to some extent interoperable, but most users should choose ei
 
 ## Example code
 
-Below is some code demonstarting how to do some basic stuff, as well as pointing out some differences between PrimitiveMatrix and PrimitiveDenseStore.
+Below is some code demonstrating how to do some basic stuff, as well as pointing out some differences between PrimitiveMatrix and PrimitiveDenseStore.
 ```java
 import org.ojalgo.OjAlgoUtils;
 import org.ojalgo.matrix.BasicMatrix;
