@@ -1,145 +1,230 @@
 The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It's not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
 
-## BasicMatrix
+The BasicMatrix interface and its 3 implementations, BigMatrix, ComplexMatrix and PrimitiveMatrix, is what most new users find when they're looking for "ojAlgo's matrix class", but there are actually two matrix implementation layers in ojAlgo. There's the [BasicMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/BasicMatrix.html) interface as well as the [MatrixStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/MatrixStore.html) and [PhysicalStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/PhysicalStore.html) interfaces.
 
-The [BasicMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/BasicMatrix.html) interface and its 3 implementations, BigMatrix, ComplexMatrix and PrimitiveMatrix, is what most new users find when they're looking for "ojAlgo's matrix class". There are a few things you should know before you produce too much code using BasicMatrix:
+BasicMatrix is a higher/application/logic level interface with a fixed and limited feature set, and MatrixStore/PhysicalStore are lower/algorithm/implementation level interfaces offering  greater flexibility and control. Initially BasicMatrix was "the" interface to use. Everything else was just implementation stuff preferably hidden to users. This has changed. The lower level stuff is since long open and available to use for anyone. It is also where most of the development has been lately.
 
-* The interface is designed for immutable implementations, and the BigMatrix, ComplexMatrix and PrimitiveMatrix implementations are indeed immutable. This is unusual for mathematical matrix classes, and most likely not what you expected. The main thing users tend to get wrong is how to instantiate, and fully populate, an immutable matrix object.
-* BasicMatrix is not the only alternative
-
-## Getting Started: Linear Algebra
-
-
-### Two Implementation Layers
-
-The first thing you should know is that there are two implementation layers. There's a [BasicMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/BasicMatrix.html) interface as well as [MatrixStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/MatrixStore.html) and [PhysicalStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/PhysicalStore.html) interfaces.
-
-BasicMatrix is a higher/application/logic level interface, and MatrixStore/PhysicalStore are lower/algorithm/implementation level interfaces. If you're building an application where you need to manipulate matrices to implement business logic then BasicMatrix is for you. MatrixStore/PhysicalStore is for those who code (complex) algorithms and need full control.
-
-Initially BasicMatrix was "the" interface to use. Everything else was just implementation stuff preferably hidden to users. This has changed. The lower level stuff is since long open and available to use for anyone.
-
-The two layers are to some extent interoperable, but most users should choose either or.
-
-#### Three Element Types
+The BasicMatrix interface is designed for immutable implementations, and the BigMatrix, ComplexMatrix and PrimitiveMatrix implementations are indeed immutable. This can be very practical, but is an unusual feature for mathematical matrix classes, and most likely not what you expected. One of the things new users tend to get wrong is how to instantiate, and fully populate, an immutable matrix.
 
 Each of the two implementation layers support three element types: double, BigDecimal and [ComplexNumber](http://ojalgo.org/generated/org/ojalgo/scalar/ComplexNumber.html). Most people will just use the double implementations, but some need ComplexNumber. If the matrices are not too large and you need that extra precision you can use BigDecimal.
 
-### Instantiating Matrices
+The two layers are to some extent interoperable, but most users should choose either or. Have a look at both [PrimitiveMatrix](http://ojalgo.org/generated/org/ojalgo/matrix/PrimitiveMatrix.html) and [PrimitiveDenseStore](http://ojalgo.org/generated/org/ojalgo/matrix/store/PrimitiveDenseStore.html) (assuming you need primitive double elements) and try to get some idea about the differences before you write too much code.
 
-Typically you do NOT instantiate matrices using constructors. Instead you use factories and/or builders.
+## Example code
 
-#### BasicMatrix
-
-Once you've decided which implementation layers to use, you need to know how to create instances to work with. This is another thing new users often get wrong. Apart from trying to use the constructors rather than the factories users fail to realize that BasicMatrix instances are immutable.
-
+Below is some code demonstarting how to do some basic stuff, as well as pointing out some differences between PrimitiveMatrix and PrimitiveDenseStore.
 ```java
+import org.ojalgo.OjAlgoUtils;
+import org.ojalgo.matrix.BasicMatrix;
+import org.ojalgo.matrix.BasicMatrix.Builder;
+import org.ojalgo.matrix.PrimitiveMatrix;
+import org.ojalgo.matrix.decomposition.QR;
+import org.ojalgo.matrix.store.ElementsSupplier;
+import org.ojalgo.matrix.store.MatrixStore;
+import org.ojalgo.matrix.store.PhysicalStore;
+import org.ojalgo.matrix.store.PrimitiveDenseStore;
+import org.ojalgo.matrix.task.InverterTask;
+import org.ojalgo.matrix.task.SolverTask;
+import org.ojalgo.matrix.task.TaskException;
+import org.ojalgo.netio.BasicLogger;
+import org.ojalgo.random.Weibull;
 
-        final Factory<PrimitiveMatrix> tmpFactory = PrimitiveMatrix.FACTORY;
-        // A MatrixFactory has 13 different methods that return BasicMatrix instances.
+public class GettingStarted {
 
-        final BasicMatrix tmpA = tmpFactory.makeEye(5000, 300);
-        // Internally this creates an "eye-structure" - not a large array...
-        final BasicMatrix tmpB = tmpFactory.makeFilled(300, 2, new Weibull(5.0, 2.0));
+    public static void main(final String[] args) {
+
+        BasicLogger.debug();
+        BasicLogger.debug(GettingStarted.class.getSimpleName());
+        BasicLogger.debug(OjAlgoUtils.getTitle());
+        BasicLogger.debug(OjAlgoUtils.getDate());
+        BasicLogger.debug();
+
+        final BasicMatrix.Factory<PrimitiveMatrix> mtrxFactory = PrimitiveMatrix.FACTORY;
+        final PhysicalStore.Factory<Double, PrimitiveDenseStore> storeFactory = PrimitiveDenseStore.FACTORY;
+        // BasicMatrix.Factory and PhysicalStore.Factory are very similar.
+        // Every factory in ojAlgo that makes 2D-structures extends/implements the same interface.
+
+        final PrimitiveMatrix mtrxA = mtrxFactory.makeEye(5, 5);
+        // Internally this creates an "eye-structure" - not a large array.
+        final PrimitiveDenseStore storeA = storeFactory.makeEye(5, 5);
+        // A PrimitiveDenseStore is always a "full array". No smart data structures here.
+
+        final PrimitiveMatrix mtrxB = mtrxFactory.makeFilled(5, 3, new Weibull(5.0, 2.0));
+        final PrimitiveDenseStore storeB = storeFactory.makeFilled(5, 3, new Weibull(5.0, 2.0));
         // When you create a matrix with random elements you can specify their distribution.
 
-        final BasicMatrix tmpC = tmpB.multiplyLeft(tmpA);
-        final BasicMatrix tmpD = tmpA.multiply(tmpB);
-        // ojAlgo differentiates between multiplying from the left and from the right.
-        // The matrices C and D will be equal, but the code executed to calculate them are different.
-        // The second alternative, resulting in D, will be MUCH faster!
+        /***********************************************************************
+         * Matrix multiplication
+         */
 
-        final BasicMatrix tmpE = tmpA.add(1000, 19, 3.14);
-        final BasicMatrix tmpF = tmpE.add(10, 270, 2.18);
-        // The BasicMatrix interface does not specify a set-method for matrix elements.
-        // BasicMatrix instances are immutable.
-        // The add(...) method should only be used to modify a small number of elements.
+        final PrimitiveMatrix mtrxC = mtrxA.multiply(mtrxB);
+        // Multiplying two PrimitiveMatrix:s is trivial. There are no alternatives,
+        // and the returned product is a PrimitiveMatrix (same as the inputs).
 
-        // Don't do this!!!
-        BasicMatrix tmpG = tmpFactory.makeZero(500, 500);
-        for (int j = 0; j < tmpG.countColumns(); j++) {
-            for (int i = 0; i < tmpG.countRows(); i++) {
-                tmpG = tmpG.add(i, j, 100.0 * Math.min(i, j));
-                // Note that add(..) actually adds the specified value to whatever is already there.
-                // In this case that, kind of, works since the base matrix is all zeros.
-                // Completely populating a matrix this way is a really bad idea!
-            }
+        // Doing the same thing using PrimitiveDenseStore (MatrixStore) you have options...
+
+        BasicLogger.debug("Different ways to do matrix multiplication with MatrixStore:s");
+        BasicLogger.debug();
+
+        final MatrixStore<Double> storeC = storeA.multiply(storeB);
+        // One option is to do exactly what you did with PrimitiveMatrix.
+        // The only difference is that the return type is MatrixStore rather than
+        // PhysicalStore, PrimitiveDenseStore or whatever else you input.
+        BasicLogger.debug("MatrixStore MatrixStore#multiply(MatrixStore)", storeC);
+
+        final PrimitiveDenseStore storeCpreallocated = storeFactory.makeZero(5, 3);
+        // Another option is to first create the matrix that should hold the resulting product,
+        storeA.multiply(storeB, storeCpreallocated);
+        // and then perform the multiplication. This enables reusing memory (the product matrix).
+        BasicLogger.debug("void MatrixStore#multiply(Access1D, ElementsConsumer)", storeCpreallocated);
+
+        final ElementsSupplier<Double> storeCsupplier = storeB.premultiply(storeA);
+        // A third option is the premultiply method:
+        // 1) The left and right argument matrices are interchanged.
+        // 2) The return type is an ElementsSupplier rather than a MatrixStore.
+        // This is because the multiplication is not yet performed.
+        // It is possible to define additional operation on an ElementsSupplier.
+        final MatrixStore<Double> storeClater = storeCsupplier.get();
+        // The multiplication, and whatever additional operations you defined,
+        // is performed when you call #get().
+        BasicLogger.debug("ElementsSupplier MatrixStore#premultiply(Access1D)", storeClater);
+
+        // A couple of more alternatives that will do the same thing.
+        storeCpreallocated.fillByMultiplying(storeA, storeB);
+        BasicLogger.debug("void ElementsConsumer#fillByMultiplying(Access1D, Access1D)", storeClater);
+        storeCsupplier.supplyTo(storeCpreallocated);
+        BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)", storeClater);
+
+        /***********************************************************************
+         * Inverting a matrix
+         */
+
+        final PrimitiveMatrix mtrxI = mtrxA.invert();
+        // With PrimitiveMatrix (BasicMatrix) it is trivial, with only one option.
+        // That method will do its best to always return something - possibly a
+        // generalized inverse.
+
+        // With MatrixStore:s you need to use an InverterTask
+        final InverterTask<Double> tmpInverter = InverterTask.PRIMITIVE.make(storeA);
+        // There are many implementations of that interface. This factory method
+        // will return one that may be suitable, but most likely you will want to
+        // choose implementaion based on what you know about the matrix.
+        try {
+            final MatrixStore<Double> storeI = tmpInverter.invert(storeA);
+        } catch (final TaskException exception) {
+            // Will throw and exception if inversion fails
         }
-        // Don't do this!!!
+
+        /***********************************************************************
+         * Solving an equation system
+         */
+
+        // Same same, but different, as inverting
+
+        final PrimitiveMatrix mtrxX = mtrxA.solve(mtrxC);
+
+        final SolverTask<Double> tmpSolver = SolverTask.PRIMITIVE.make(storeA, storeC);
+        MatrixStore<Double> storeX;
+        try {
+            storeX = tmpSolver.solve(storeA, storeC);
+        } catch (final TaskException exception) {
+            // Will throw and exception if solving fails
+        }
+
+        // Most likely you want to do is to instantiate some matrix decomposition (there are several)
+
+        final QR<Double> tmpQR = QR.PRIMITIVE.make(storeA);
+        tmpQR.decompose(storeA);
+        if (tmpQR.isSolvable()) {
+            storeX = tmpQR.solve(storeC);
+        } else {
+            // You should verify that the equation system is solvable,
+            // and do something else if it is not.
+        }
+
+        /***********************************************************************
+         * Setting individual elements
+         */
+
+        storeA.set(3, 1, 3.14);
+        storeA.set(3, 0, 2.18);
+        // PhysicalStore instances are naturally mutable.
+        // If you want to set or modify something - just do it
+
+        final Builder<PrimitiveMatrix> mtrxBuilder = mtrxA.copyToBuilder();
+        // PrimitiveMatrix is immutable. To modify anything you need to copy it to Builder instance.
+
+        mtrxBuilder.add(3, 1, 3.14);
+        mtrxBuilder.add(3, 0, 2.18);
+
+        final PrimitiveMatrix mtrxM = mtrxBuilder.build();
+
+        /***********************************************************************
+         * Creating matrices by explicitly setting all elements
+         */
 
         final double[][] tmpData = new double[][] { { 1.0, 2.0, 3.0 }, { 4.0, 5.0, 6.0 }, { 7.0, 8.0, 9.0 } };
-        final BasicMatrix tmpH = tmpFactory.rows(tmpData);
-        // A, perhaps, natural way to create a small matrix, but the arrays are copied.
-        // You do not want to create that array just as an intermediate step towards populating your matrix.
-        // Doing it this way is clumsy for larger matrices.
 
-        final Builder<PrimitiveMatrix> tmpBuilder = tmpFactory.getBuilder(500, 500);
-        // If you want to individually set many/all elements of a larger matrix you should use the builder.
-        for (int j = 0; j < 500; j++) {
-            for (int i = 0; i < 500; i++) {
-                tmpBuilder.set(i, j, 100.0 * Math.min(i, j));
+        final PrimitiveMatrix mtrxR = mtrxFactory.rows(tmpData);
+        final PrimitiveDenseStore storeR = storeFactory.rows(tmpData);
+        // There more different #rows(...) methods, each with a corresponding #columns(...) method.
+
+        // If you don't want/need to first create some (intermediate) array to for
+        // the elements, you can of course set them on the matrix directly.
+        final PrimitiveDenseStore storeZ = storeFactory.makeEye(3, 3);
+        // Since PrimitiveMatrix is immutable this has to be done via a builder.
+        final Builder<PrimitiveMatrix> mtrxZbuilder = mtrxFactory.getBuilder(3, 3);
+
+        for (int j = 0; j < 3; j++) {
+            for (int i = 0; i < 3; i++) {
+                mtrxZbuilder.set(i, j, i * j);
+                storeZ.set(i, j, i * j);
             }
         }
-        final BasicMatrix tmpI = tmpBuilder.build();
-        // Now you've seen 4 of the 13 MatrixFactory methods...
 
-        final BasicMatrix tmpJ = tmpA.mergeRows(tmpD);
-        final BasicMatrix tmpK = tmpJ.selectRows(1, 10, 100, 1000);
-        // Sometimes it's practical to only use the factory/builder to create parts of the final matrix.
+        final PrimitiveMatrix mtrxZ = mtrxZbuilder.get();
 
+    }
+}
+```
+## Console output
 ```
 
-#### PhysicalStore
+GettingStarted
+ojAlgo
+2016-06-04
 
-In many ways working with MatrixStore/PhysicalStore is similar to working with BasicMatrix. Just look at these examples doing roughly the same things the above examples did with BasicMatrix.
+Different ways to do matrix multiplication with MatrixStore:s
 
-```java
-
-        final PhysicalStore.Factory<Double, PrimitiveDenseStore> tmpFactory = PrimitiveDenseStore.FACTORY;
-
-        final PrimitiveDenseStore tmpA = tmpFactory.makeEye(5000, 300);
-        // A PrimitiveDenseStore is always a "full array". No smart data structures here...
-        final PrimitiveDenseStore tmpB = tmpFactory.makeFilled(300, 2, new Weibull(5.0, 2.0));
-        // The BasicMatrix and PhysicalStore factories are very similar. They both inherit a common interface.
-
-        final MatrixStore<Double> tmpC = tmpB.multiplyLeft(tmpA);
-        final MatrixStore<Double> tmpD = tmpA.multiply(tmpB);
-        // When both matrices are PhysicalStore instances there is no major difference
-        // between multiplying from the left and from the right.
-
-        tmpA.set(1000, 19, 3.14);
-        tmpA.set(10, 270, 2.18);
-        // PhysicalStore instances are mutable - very mutable.
-        // None of the methods defined in the PhysicalStore interface return matrices (of any type).
-        // Most methods don't return anything at all... They just mutate the matrix.
-
-        final PrimitiveDenseStore tmpE = tmpA.copy();
-        final MatrixStore<Double> tmpF = tmpA.transpose();
-        // If you need a copy to work with, you have to explicitly make that copy.
-
-        final double[][] tmpData = new double[][] { { 1.0, 2.0, 3.0 }, { 4.0, 5.0, 6.0 }, { 7.0, 8.0, 9.0 } };
-        final PrimitiveDenseStore tmpH = tmpFactory.rows(tmpData);
-        // A, perhaps, natural way to create a small matrix, but the arrays are copied.
-        // Doing it this way is clumsy for larger matrices.
-        // If you don't have to create that array - then don't.
-
-        final PrimitiveDenseStore tmpI = tmpFactory.makeZero(500, 500);
-        for (int j = 0; j < tmpI.getColDim(); j++) {
-            for (int i = 0; i < tmpI.getRowDim(); i++) {
-                tmpI.set(i, j, 100.0 * Math.min(i, j));
-            }
-        }
-        // Doing this is, of course, no problem at all! In many cases it's what you should do.
-
-        final MatrixStore<Double> tmpJ = tmpA.builder().right(tmpD).build();
-        final MatrixStore<Double> tmpK = tmpJ.builder().row(1, 10, 100, 1000).build();
-        // Once you have a MatrixStore instance you can build on it, logically.
-
-        final MatrixStore<Double> tmpG = tmpA.builder().right(tmpD).row(1, 10, 100, 1000).build();
-        // And of course you can do it in one movement. The matrices K and G are equal.
+MatrixStore MatrixStore#multiply(MatrixStore)
+ 0.035402 0.136427 0.020905
+ 0.144587 0.167127 0.328782
+ 0.188371 0.219277 0.124169
+ 0.060072 0.251923 0.151292
+ 0.087232 0.149757 0.083103
+void MatrixStore#multiply(Access1D, ElementsConsumer)
+ 0.035402 0.136427 0.020905
+ 0.144587 0.167127 0.328782
+ 0.188371 0.219277 0.124169
+ 0.060072 0.251923 0.151292
+ 0.087232 0.149757 0.083103
+ElementsSupplier MatrixStore#premultiply(Access1D)
+ 0.035402 0.136427 0.020905
+ 0.144587 0.167127 0.328782
+ 0.188371 0.219277 0.124169
+ 0.060072 0.251923 0.151292
+ 0.087232 0.149757 0.083103
+void ElementsConsumer#fillByMultiplying(Access1D, Access1D)
+ 0.035402 0.136427 0.020905
+ 0.144587 0.167127 0.328782
+ 0.188371 0.219277 0.124169
+ 0.060072 0.251923 0.151292
+ 0.087232 0.149757 0.083103
+void ElementsSupplier#supplyTo(ElementsConsumer)
+ 0.035402 0.136427 0.020905
+ 0.144587 0.167127 0.328782
+ 0.188371 0.219277 0.124169
+ 0.060072 0.251923 0.151292
+ 0.087232 0.149757 0.083103
 
 ```
-
-### Summary
-  1. There are two implementation layers and you should (probably) choose to only work with one of them.
-  1. If you choose to work with BasicMatrix you should bear in mind that BigMatrix, ComplexMatrix and PrimitiveMatrix are immutable. This is a very useful feature when implementing high level business logic (they're thread safe by design), but immutable matrices are NOT SUITABLE for many use cases. Think about what you need!
-  1. Don't use the constructors. Use factories and/or builders instead.
