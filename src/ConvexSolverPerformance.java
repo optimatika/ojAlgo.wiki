@@ -26,11 +26,6 @@ public class ConvexSolverPerformance {
 
     public static void main(final String[] args) {
 
-        //        MatrixUtils.setAllOperationThresholds(Integer.MAX_VALUE);
-        //        OjAlgoUtils.ENVIRONMENT = Hardware.makeSimple("x86", 1024L * 1024L * 1024L * 8L, 1).virtualise();
-
-        // ExpressionsBasedModel.INTEGRATIONS.add(SolverCPLEX.INTEGRATION);
-
         BasicLogger.debug();
         BasicLogger.debug(ConvexSolverPerformance.class.getSimpleName());
         BasicLogger.debug(OjAlgoUtils.getTitle());
@@ -42,32 +37,27 @@ public class ConvexSolverPerformance {
         ConvexSolverPerformance.buildModel(33).minimise();
         ConvexSolverPerformance.buildModel(333).minimise();
 
-        for (int l = 0; l < 100; l++) {
+        for (int exp = 1; exp <= 12; exp++) {
+            final int tmpNumberOfVariables = (int) Math.pow(2, exp);
 
-            for (int exp = 1; exp <= 12; exp++) {
-                final int tmpNumberOfVariables = (int) Math.pow(2, exp);
+            final ExpressionsBasedModel tmpModel = ConvexSolverPerformance.buildModel(tmpNumberOfVariables);
 
-                final ExpressionsBasedModel tmpModel = ConvexSolverPerformance.buildModel(tmpNumberOfVariables);
+            final long tmpBefore = System.nanoTime();
+            final Result tmpResult = tmpModel.minimise();
+            final long tmpAfter = System.nanoTime();
 
-                // tmpModel.options.debug(ConvexSolver.class);
+            final State tmpState = tmpResult.getState();
+            final double tmpTime = (tmpAfter - tmpBefore) / 1_000_000_000.0;
 
-                final long tmpBefore = System.nanoTime();
-                final Result tmpResult = tmpModel.minimise();
-                final long tmpAfter = System.nanoTime();
+            BasicLogger.debug(); // Print the problem size, execution time and result state
+            BasicLogger.debug("{} variables =>\t{} in {}s", tmpNumberOfVariables, tmpState, tmpTime);
 
-                final State tmpState = tmpResult.getState();
-                final double tmpTime = (tmpAfter - tmpBefore) / 1_000_000_000.0;
-
-                BasicLogger.debug(); // Print the problem size, execution time and result state
-                BasicLogger.debug("{} variables =>\t{} in {}s", tmpNumberOfVariables, tmpState, tmpTime);
-
-                // If the problem is small; also print the entire model
-                if (tmpNumberOfVariables <= 10) {
-                    BasicLogger.debug(tmpModel);
-                }
+            // If the problem is small; also print the entire model
+            if (tmpNumberOfVariables <= 10) {
+                BasicLogger.debug(tmpModel);
             }
-
         }
+
     }
 
     private static ExpressionsBasedModel buildModel(final int numberOfVariables) {
@@ -90,8 +80,6 @@ public class ConvexSolverPerformance {
             tmpVar.set(tmpVariable, tmpVariable, UNIFORM_20);
         }
         tmpVar.weight(TWO);
-
-        // ExpressionsBasedModel.INTEGRATIONS.add(SolverCPLEX.INTEGRATION);
 
         return retVal;
     }

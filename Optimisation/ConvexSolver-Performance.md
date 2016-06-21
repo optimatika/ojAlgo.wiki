@@ -45,6 +45,11 @@ public class ConvexSolverPerformance {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
+        // Tiny bit of warmup to get rid of the worst timing problems
+        ConvexSolverPerformance.buildModel(3).minimise();
+        ConvexSolverPerformance.buildModel(33).minimise();
+        ConvexSolverPerformance.buildModel(333).minimise();
+
         for (int exp = 1; exp <= 12; exp++) {
             final int tmpNumberOfVariables = (int) Math.pow(2, exp);
 
@@ -57,7 +62,7 @@ public class ConvexSolverPerformance {
             final State tmpState = tmpResult.getState();
             final double tmpTime = (tmpAfter - tmpBefore) / 1_000_000_000.0;
 
-            BasicLogger.debug(); // Log the problem size, execution time and result state
+            BasicLogger.debug(); // Print the problem size, execution time and result state
             BasicLogger.debug("{} variables =>\t{} in {}s", tmpNumberOfVariables, tmpState, tmpTime);
 
             // If the problem is small; also print the entire model
@@ -65,6 +70,7 @@ public class ConvexSolverPerformance {
                 BasicLogger.debug(tmpModel);
             }
         }
+
     }
 
     private static ExpressionsBasedModel buildModel(final int numberOfVariables) {
@@ -78,13 +84,13 @@ public class ConvexSolverPerformance {
 
         final Expression tmp100P = retVal.addExpression("Balance");
         for (final Variable tmpVariable : tmpVariables) {
-            tmp100P.setLinearFactor(tmpVariable, ONE);
+            tmp100P.set(tmpVariable, ONE);
         }
         tmp100P.level(ONE);
 
         final Expression tmpVar = retVal.addExpression("Variance");
         for (final Variable tmpVariable : tmpVariables) {
-            tmpVar.setQuadraticFactor(tmpVariable, tmpVariable, UNIFORM_20);
+            tmpVar.set(tmpVariable, tmpVariable, UNIFORM_20);
         }
         tmpVar.weight(TWO);
 
@@ -97,59 +103,59 @@ public class ConvexSolverPerformance {
 ```
 ConvexSolverPerformance
 ojAlgo
-2015-02-28
+2016-06-21
 
 
-2 variables =>  OPTIMAL in 0.135668217s
+2 variables =>  OPTIMAL in 0.007090837s
 ############################################
-0 <= V0: 0.409057 (-0.039568)
-0 <= V1: 0.590943 (-0.059210)
+0 <= V0: 0.675025 (-0.177244) <= 1.000000
+0 <= V1: 0.324975 (-0.042475) <= 1.000000
 1.000000 <= Balance: 1.0 <= 1.000000
-Variance: 0.057609 (2.000000)
+Variance: 0.053618 (2.000000)
 ############################################
 
 
-4 variables =>  OPTIMAL in 0.004440233s
+4 variables =>  OPTIMAL in 0.002845425s
 ############################################
-0 <= V0: 0.571081 (-0.109783)
-0 <= V1: 0.123390 (-0.083583)
-0 <= V2: 0.054572 (-0.022376)
-0 <= V3: 0.250957 (-0.144587)
+0 <= V0: 0.633435 (-0.077728)
+0 <= V1: 0.124587 (-0.027958)
+0 <= V2: 0 (-0.007380)
+0 <= V3: 0.241978 (-0.090821)
 1.000000 <= Balance: 1.0 <= 1.000000
-Variance: 0.027543 (2.000000)
+Variance: 0.016004 (2.000000)
 ############################################
 
 
-8 variables =>  OPTIMAL in 0.009055943s
+8 variables =>  OPTIMAL in 0.003616068s
 ############################################
-0 <= V0: 0.061132 (-0.082050)
-0 <= V1: 0 (-0.058770)
-0 <= V2: 0.000990 (-0.068060)
-0 <= V3: 0.223310 (-0.164476)
-0 <= V4: 0.616204 (-0.167632)
-0 <= V5: 0.052287 (-0.101037)
-0 <= V6: 0.046077 (-0.091844)
-0 <= V7: 0 (-0.047347)
+0 <= V0: 0 (-0.045985)
+0 <= V1: 0 (-0.077335)
+0 <= V2: 0.078457 (-0.149730)
+0 <= V3: 0.023964 (-0.136193)
+0 <= V4: 0.897578 (-0.160384)
+0 <= V5: 0 (-0.116369)
+0 <= V6: 0 (-0.036489)
+0 <= V7: 0 (-0.008732)
 1.000000 <= Balance: 1.0 <= 1.000000
-Variance: 0.021807 (2.000000)
+Variance: 0.00677 (2.000000)
 ############################################
 
 
-16 variables => OPTIMAL in 0.012746123s
+16 variables => OPTIMAL in 0.008724122s
 
-32 variables => OPTIMAL in 0.031890699s
+32 variables => OPTIMAL in 0.013094184s
 
-64 variables => OPTIMAL in 0.113378838s
+64 variables => OPTIMAL in 0.042818407s
 
-128 variables =>    OPTIMAL in 0.136877527s
+128 variables =>    OPTIMAL in 0.059538885s
 
-256 variables =>    OPTIMAL in 0.614879036s
+256 variables =>    OPTIMAL in 0.165197883s
 
-512 variables =>    OPTIMAL in 2.984121601s
+512 variables =>    OPTIMAL in 0.558241339s
 
-1024 variables =>   OPTIMAL in 31.028329649s
+1024 variables =>   OPTIMAL in 2.257617094s
 
-2048 variables =>   OPTIMAL in 274.184578823s
+2048 variables =>   OPTIMAL in 15.365805817s
 
-4096 variables =>   OPTIMAL in 4249.644597523s
+4096 variables =>   OPTIMAL in 68.704221689s
 ```
