@@ -2,7 +2,7 @@ A short guide on ojAlgo's various array, vector and matrix classes to help you g
 
 ## The Very Basics
 
-The org.ojalgo.access package contains a number of interfaces widely used throughout ojAlgo, and the root of them all is [org.ojalgo.access.Structure1D](http://ojalgo.org/generated/org/ojalgo/access/Structure1D.html). This interface only declares one method – count() – returning the total number of elements/items in a data structure. It's equivalent to the size() method of java.util.Collection but returns long rather than int. Some data structures in ojAlgo actually support containg that many elements/items.
+The org.ojalgo.access package contains a number of interfaces widely used throughout ojAlgo, and the root of them all is [org.ojalgo.access.Structure1D](http://ojalgo.org/generated/org/ojalgo/access/Structure1D.html). This interface only declares one method – count() – returning the total number of elements/items in a data structure. It's equivalent to the size() method of java.util.Collection but returns long rather than int. Some data structures in ojAlgo actually support containing that many elements/items.
 
 In your IDE - assuming you have a project setup with ojAlgo on the classpath - open a type hierarchy with Structure1D at the root. That type hierarchy is fairly deep/complex and encompasses a very large subset of everything in ojAlgo. Understanding at least the basics of how this hierarchy is constructed is necessary for all ojAlgo users - please spend some time exploring it!
 
