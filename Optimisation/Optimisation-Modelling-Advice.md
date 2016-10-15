@@ -16,7 +16,7 @@ In most cases it is not beneficial to model redundant constraints. In particular
 
 ### 3. Think about how you put together the optimisation model
 
-ojAlgo's buil-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they actually are convex . it doesn't happen automatically.
+ojAlgo's buil-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they actually are convex. This does not happen automatically.
 
 You should pay attention to what numbers are actually fed to the model - extremely large or small numbers can cause problems. Internally ExpressionsBasedModel stores all model parameters as BigDecimal. If you supply the model parameters as BigDecimal then you control the precision and scale of the model parameters, and you should actively set the precision and scale of the model parameters.
 
@@ -25,7 +25,7 @@ The ExpressionsBasedModel has a public 'options' attribute through which you con
 model.options.validate = true;
 ```
 
-### 4. Presolver plug-ins and 3:d party solver integrations
+### 4. Presolver plug-ins and 3:d party solver integrations may help you
 
 The presolver functionality of ExpressionsBasedModel is an important part of the model-solve-chain. These are implemented as a collection of individual plug-ins - they can be (individually) turned off and you can add other/new ones.
 
