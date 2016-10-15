@@ -8,7 +8,7 @@ Don't use the various solvers directly. [ExpressionsBasedModel](http://ojalgo.or
 
 Fewer variables and expressions is practically always better. Adding auxiliary variables and expressions may make the model easier to construct and/or read, but most of the time it becomes harder to solve.
 
-Model entities (variables and expressions) can contribute to the objective function and be constrained (at both ends) simultaneously - do not create separate expressions to define these properties.
+Model entities (variables and expressions) can contribute to the objective function and be constrained (at both ends) simultaneously - do not create separate expressions to define multiple properties.
 
 Encode as much as possible on the variables directly. The variables are model entities just like expressions. Do not create single variable expressions. What ever properties you intend for that expression you can set on the variable directly, and that's much more efficient.
 
