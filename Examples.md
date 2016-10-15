@@ -8,4 +8,8 @@
 
 * [The Diet Problem](The-Diet-Problem)
 * [Using MPS](Using-MPS) 
-* [Optimisation Modelling Advice](Optimisation-Modelling-Advice) 
+* [Optimisation Modelling Advice](Optimisation-Modelling-Advice)
+
+## Finance
+
+* [Financial Data](Financial-Data)

@@ -135,7 +135,7 @@ public class GettingStarted {
         // PhysicalStore instances are naturally mutable.
         // If you want to set or modify something - just do it
 
-        final Builder<PrimitiveMatrix> mtrxBuilder = mtrxA.copyToBuilder();
+        final Builder<PrimitiveMatrix> mtrxBuilder = mtrxA.copy();
         // PrimitiveMatrix is immutable. To modify anything you need to copy it to Builder instance.
 
         mtrxBuilder.add(3, 1, 3.14);
