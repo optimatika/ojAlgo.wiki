@@ -14,11 +14,11 @@ Encode as much as possible on the variables directly. The variables are model en
 
 In most cases it is not beneficial to model redundant constraints. In particular; if a constraint is an inequality (open at one end) then leave it as such. Do not insert some artificial limit/bound on the open side.
 
-### 3. Programmatically building an optimisation model
+### 3. Think about how you put together the optimisation model
 
-ojAlgo's buil-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they are convex.
+ojAlgo's buil-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they actually are convex . it doesn't happen automatically.
 
-You should pay attention to what numbers are actually fed to the model - extremely large or small numbers can cause problems. Internally ExpressionsBasedModel stores all model parameters as BigDecimal. If you supply the model parameters as BigDecimal then you control the precision and scale of the parameters, and you should actively set the precision and scale of the model parameters
+You should pay attention to what numbers are actually fed to the model - extremely large or small numbers can cause problems. Internally ExpressionsBasedModel stores all model parameters as BigDecimal. If you supply the model parameters as BigDecimal then you control the precision and scale of the model parameters, and you should actively set the precision and scale of the model parameters.
 
 The ExpressionsBasedModel has a public 'options' attribute through which you control model/solver behaviour. If the solvers can't handle your model you should experiment with different settings. In particular you should turn on validation:
 ```java
