@@ -1,8 +1,8 @@
 ![Summary Performance (pure Java only)](http://www.ojalgo.org/generated/ejml/summary_size.png)
 
-The author of EJML benchmark his library against several other libraries (ojAlgo is one of them). To do that he created the Java Matrix Benchmark. This is by far the most ambitious java linear algebra benchmarking suite available. As far as I know all the library (contestant) specific code has been written/reviewed by people with expert knowledge of the individual libraries.
+The author of EJML benchmark his library against several other libraries (ojAlgo is one of them). To do that he created the Java Matrix Benchmark. This is by far the most ambitious java linear algebra benchmarking suite available. As far as I know all the library (contestant) specific code has been written/reviewed by people with expert knowledge of the individual libraries. Several of those persons also had some influence on what/how to benchmark.
 
-There is a newer version of the [Java Matrix Benchmark](https://github.com/lessthanoptimal/Java-Matrix-Benchmark) at GitHub, but there has never been any results published from executions of that code base. The results published here are based on the older code base. What I did (2015-07-03):
+There is a newer version of the Java Matrix Benchmark [at GitHub](https://github.com/lessthanoptimal/Java-Matrix-Benchmark), but there has never been any results published from executions of that code base. (Last time I checked it still wasn't 100% functional.) The results published here are based on the older code base. What I did (2015-07-03):
 
 1. Downloaded the test code and third party libraries from <http://code.google.com/p/java-matrix-benchmark/source/checkout>
 2. Updated all libraries to their latest released versions
