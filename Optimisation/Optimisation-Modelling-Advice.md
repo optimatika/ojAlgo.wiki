@@ -29,7 +29,7 @@ model.options.validate = true;
 
 The presolver functionality of ExpressionsBasedModel is an important part of the model-solve-chain. These are implemented as a collection of individual plug-ins - they can be (individually) turned off and you can add other/new ones.
 
-ojAlgo comes with a collection of built-in pure Java solvers. ExpressionsBasedModel analyses the model and selects the appropriate solver. It's possible to specify additional solvers with different capabilities, and these will be used seamlessly by ExpressionsBasedModel. Optimatika has built three sunch 3:d party solver integrations:
+ojAlgo comes with a collection of built-in pure Java solvers. ExpressionsBasedModel analyses the model and selects the appropriate solver. It's possible to specify additional solvers with different capabilities, and these will be used seamlessly by ExpressionsBasedModel. Optimatika has built three such 3:d party solver integrations:
 
  * [CPLEX](https://github.com/optimatika/ojSolverCPLEX)
  * [GUROBI](https://github.com/optimatika/ojSolverGurobi)
