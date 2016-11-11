@@ -120,7 +120,7 @@ public class GettingStarted {
         final QR<Double> tmpQR = QR.PRIMITIVE.make(storeA);
         tmpQR.decompose(storeA);
         if (tmpQR.isSolvable()) {
-            storeX = tmpQR.solve(storeC);
+            storeX = tmpQR.getSolution(storeC);
         } else {
             // You should verify that the equation system is solvable,
             // and do something else if it is not.
