@@ -35,7 +35,7 @@ public class SolveEquationSystem {
         final LU<Double> tmpLU = LU.PRIMITIVE.make();
         tmpLU.decompose(A);
         if (tmpLU.isSquareAndNotSingular()) {
-            x = tmpLU.solve(b);
+            x = tmpLU.getSolution(b);
         } else {
             // Do something else...
         }
