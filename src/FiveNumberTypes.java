@@ -38,7 +38,7 @@ public class FiveNumberTypes {
 
         final BasicArray<BigDecimal> tmpBigArray = BigArray.make(500);
         final BasicArray<ComplexNumber> tmpComplexArray = ComplexArray.make(500);
-        final BasicArray<Double> tmpPrimitiveArray = PrimitiveArray.make(500);
+        final BasicArray<Double> tmpPrimitiveArray = Primitive64Array.make(500);
         final BasicArray<Quaternion> tmpQuaternionArray = QuaternionArray.make(500);
         final BasicArray<RationalNumber> tmpRationalArray = RationalArray.make(500);
 
