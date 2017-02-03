@@ -27,65 +27,65 @@ public class UsingMPS {
         final File tmpFile = new File("./src/testprob.mps");
 
         // Instantiate the MPS-model
-        final MathProgSysModel tmpModelMPS = MathProgSysModel.make(tmpFile);
+        final MathProgSysModel model = MathProgSysModel.make(tmpFile);
 
         // Optionally validate the model
-        if (tmpModelMPS.validate()) {
+        if (model.validate()) {
             BasicLogger.debug("MPS-model ok!");
         } else {
             BasicLogger.debug("MPS-model problem!");
         }
-        BasicLogger.debug(tmpModelMPS);
+        BasicLogger.debug(model);
 
         // The MPS format does not include a standard way to specify if the
         // model/problem is meant to be minimised or maximised. There is a convention
         // to include an OBJSENSE section where this would be specified, but this
         // is not a requirement. By default ojAlgo will minimise the problem.
-        final Result tmpSolveResult = tmpModelMPS.solve();
+        final Result solveResult = model.solve();
 
         // Print the result
-        BasicLogger.debug("Solved => " + tmpSolveResult);
+        BasicLogger.debug("Solved => " + solveResult);
         // The solution variable values are returned in the order the columns/variables
         // were defined in the MPS-file.
 
         // Optionally you may explicitly call minimise() or maximise() rather than solve().
-        final Result tmpMaxResult = tmpModelMPS.maximise();
-        final Result tmpMinResult = tmpModelMPS.minimise();
+        final Result maximiseResult = model.maximise();
+        final Result minimiseResult = model.minimise();
 
-        BasicLogger.debug("Maximised => " + tmpMaxResult);
-        BasicLogger.debug("Minimised => " + tmpMinResult);
+        BasicLogger.debug("Maximised => " + maximiseResult);
+        BasicLogger.debug("Minimised => " + minimiseResult);
 
         // Internally MathProgSysModel contains an ExpressionsBasedModel. You may
-        // extract that and continue working with it. ExpressionsBasedModel is ojAlgo's
-        // main modelling "tool".
-        final ExpressionsBasedModel tmpExtracted = tmpModelMPS.getExpressionsBasedModel();
+        // extract that underlying model and continue working with it. ExpressionsBasedModel
+        // is ojAlgo's main modelling "tool".
+        final ExpressionsBasedModel underlying = model.getExpressionsBasedModel();
 
         // Among other things you get explicit access to model variables...
         BasicLogger.debug();
         BasicLogger.debug("=== Variables ===");
-        for (final Variable tmpVariable : tmpExtracted.getVariables()) {
-            BasicLogger.debug(tmpVariable);
+        for (final Variable var : underlying.getVariables()) {
+            BasicLogger.debug(var);
         }
 
         // ...and expressions.
         BasicLogger.debug();
         BasicLogger.debug("=== Expressions ===");
-        for (final Expression tmpExpression : tmpExtracted.getExpressions()) {
-            BasicLogger.debug(tmpExpression);
+        for (final Expression exp : underlying.getExpressions()) {
+            BasicLogger.debug(exp);
         }
         BasicLogger.debug();
 
         // Alter the two inequalities to allow a slightly wider range
-        tmpExtracted.getExpression("LIM1").upper(5.5); // Change from 5.0 to 5.5
-        tmpExtracted.getExpression("LIM2").lower(9.5); // Change from 10.0 to 9.5
-        BasicLogger.debug("Modified => " + tmpExtracted.minimise());
+        underlying.getExpression("LIM1").upper(5.5); // Change from 5.0 to 5.5
+        underlying.getExpression("LIM2").lower(9.5); // Change from 10.0 to 9.5
+        BasicLogger.debug("Modified => " + underlying.minimise());
         // Now the solution is no longer integer valued (as it happened to be before),
         // but we can add that requirement to each of the variables...
-        for (final Variable tmpVariable : tmpExtracted.getVariables()) {
-            tmpVariable.integer(true);
+        for (final Variable var : underlying.getVariables()) {
+            var.integer(true);
         }
         // We get the old solution back
-        BasicLogger.debug("Integer constrained => " + tmpExtracted.minimise());
+        BasicLogger.debug("Integer constrained => " + underlying.minimise());
 
     }
 
