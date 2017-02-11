@@ -9,7 +9,7 @@ import org.ojalgo.random.Normal;
 import org.ojalgo.random.Uniform;
 
 /**
- * A small example to show what can be done with {@link MatrixSupplier}s and {@link ElementsConsumer}s. To
+ * A small example to show what can be done with {@link ElementsSupplier}s and {@link ElementsConsumer}s. To
  * realy "see" the benefit of using these you should take this example, scale up the matrix dimensions and
  * extend the loop. Then run the code in a profiler and monitor memory allocation and garbage collection.
  *
