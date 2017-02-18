@@ -13,7 +13,7 @@ public class ModifyArray {
 
         array.modifyAll(PrimitiveFunction.POW.second(3.0));
 
-        final Array1D<Double> tmpOneD = Array1D.PRIMITIVE.makeFilled(45, null);
+        final Array1D<Double> tmpOneD = Array1D.PRIMITIVE64.makeFilled(45, null);
 
     }
 }
