@@ -62,8 +62,8 @@ public class FiveNumberTypes {
 
         final BasicArray<Double> tmpPrimitiveSparse = SparseArray.makePrimitive(5000);
 
-        final BasicArray<Double> tmpSegmentedDense = SegmentedArray.makePrimitiveDense(50000);
-        final BasicArray<Double> tmpSegmentedSparse = SegmentedArray.makePrimitiveSparse(500000);
+        //        final BasicArray<Double> tmpSegmentedDense = Primitive64Array.FACTORY.makeSegmented((long) 50000);
+        //        final BasicArray<Double> tmpSegmentedSparse = BasicArray.PRIMITIVE.makeSegmented((long) 500000);
 
         final BasicArray<Double> tmpBuffer = BufferArray.make(500);
         //   final BasicArray<Double> tmpOffHeap = OffHeapArray.make(500);
