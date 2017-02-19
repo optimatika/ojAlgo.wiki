@@ -59,8 +59,9 @@ public class FiveNumberTypes {
         final Scalar.Factory<Double> tmpPrimitiveScalarFactory = PrimitiveScalar.FACTORY;
         final Scalar.Factory<Quaternion> tmpQuaternionFactory = Quaternion.FACTORY;
         final Scalar.Factory<RationalNumber> tmpRationalNumberFactory = RationalNumber.FACTORY;
+        final long count = 5000;
 
-        final BasicArray<Double> tmpPrimitiveSparse = SparseArray.makePrimitive(5000);
+        final BasicArray<Double> tmpPrimitiveSparse = SparseArray.factory(Primitive64Array.FACTORY, count).make();
 
         //        final BasicArray<Double> tmpSegmentedDense = Primitive64Array.FACTORY.makeSegmented((long) 50000);
         //        final BasicArray<Double> tmpSegmentedSparse = BasicArray.PRIMITIVE.makeSegmented((long) 500000);
