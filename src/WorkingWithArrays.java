@@ -18,12 +18,12 @@ import org.ojalgo.random.Uniform;
  *
  * @author apete
  */
-public class ArrayBasics {
+public class WorkingWithArrays {
 
     public static void main(final String[] args) {
 
         BasicLogger.debug();
-        BasicLogger.debug(ArrayBasics.class.getSimpleName());
+        BasicLogger.debug(WorkingWithArrays.class.getSimpleName());
         BasicLogger.debug(OjAlgoUtils.getTitle());
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
