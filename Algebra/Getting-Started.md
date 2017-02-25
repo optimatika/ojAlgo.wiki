@@ -136,7 +136,7 @@ public class GettingStarted {
         final QR<Double> tmpQR = QR.PRIMITIVE.make(storeA);
         tmpQR.decompose(storeA);
         if (tmpQR.isSolvable()) {
-            storeX = tmpQR.solve(storeC);
+            storeX = tmpQR.getSolution(storeC);
         } else {
             // You should verify that the equation system is solvable,
             // and do something else if it is not.
@@ -151,7 +151,7 @@ public class GettingStarted {
         // PhysicalStore instances are naturally mutable.
         // If you want to set or modify something - just do it
 
-        final Builder<PrimitiveMatrix> mtrxBuilder = mtrxA.copyToBuilder();
+        final Builder<PrimitiveMatrix> mtrxBuilder = mtrxA.copy();
         // PrimitiveMatrix is immutable. To modify anything you need to copy it to Builder instance.
 
         mtrxBuilder.add(3, 1, 3.14);
