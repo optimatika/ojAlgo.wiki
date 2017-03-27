@@ -22,7 +22,7 @@ Welcome to the ojAlgo wiki!
 
 ## Performance
 
-* [Java Matrix Benchmark](Java Matrix Benchmark)
+* [Java Matrix Benchmark](Java-Matrix-Benchmark)
 * [ConvexSolver Performance](ConvexSolver-Performance)
 
 
