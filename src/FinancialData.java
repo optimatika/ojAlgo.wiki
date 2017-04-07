@@ -8,7 +8,7 @@ import org.ojalgo.random.process.GeometricBrownianMotion;
 import org.ojalgo.random.process.RandomProcess.SimulationResults;
 import org.ojalgo.series.CalendarDateSeries;
 import org.ojalgo.series.CoordinationSet;
-import org.ojalgo.series.primitive.DataSeries;
+import org.ojalgo.series.primitive.PrimitiveSeries;
 import org.ojalgo.type.CalendarDateUnit;
 
 public abstract class FinancialData {
@@ -44,8 +44,8 @@ public abstract class FinancialData {
             BasicLogger.debug("\tSeries: {} = {}", tmpEntry.getKey(), tmpEntry.getValue());
         }
 
-        final DataSeries tmpMonthlyDataAAPL = tmpCoordinated.get("Apple").getDataSeries();
-        final DataSeries tmpMonthlyDataGoogle = tmpCoordinated.get("Google").getDataSeries();
+        final PrimitiveSeries tmpMonthlyDataAAPL = tmpCoordinated.get("Apple").asPrimitive();
+        final PrimitiveSeries tmpMonthlyDataGoogle = tmpCoordinated.get("Google").asPrimitive();
 
         final SampleSet tmpYahooSet = SampleSet.wrap(tmpMonthlyDataAAPL.log().differences());
         final SampleSet tmpGoolgleSet = SampleSet.wrap(tmpMonthlyDataGoogle.log().differences());
