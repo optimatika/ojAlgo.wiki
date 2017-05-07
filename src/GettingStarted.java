@@ -1,4 +1,5 @@
 import org.ojalgo.OjAlgoUtils;
+import org.ojalgo.RecoverableCondition;
 import org.ojalgo.matrix.BasicMatrix;
 import org.ojalgo.matrix.BasicMatrix.Builder;
 import org.ojalgo.matrix.PrimitiveMatrix;
@@ -9,7 +10,6 @@ import org.ojalgo.matrix.store.PhysicalStore;
 import org.ojalgo.matrix.store.PrimitiveDenseStore;
 import org.ojalgo.matrix.task.InverterTask;
 import org.ojalgo.matrix.task.SolverTask;
-import org.ojalgo.matrix.task.TaskException;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.random.Weibull;
 
@@ -95,7 +95,7 @@ public class GettingStarted {
         // choose implementaion based on what you know about the matrix.
         try {
             final MatrixStore<Double> storeI = tmpInverter.invert(storeA);
-        } catch (final TaskException exception) {
+        } catch (final RecoverableCondition exception) {
             // Will throw and exception if inversion fails
         }
 
@@ -111,7 +111,7 @@ public class GettingStarted {
         MatrixStore<Double> storeX;
         try {
             storeX = tmpSolver.solve(storeA, storeC);
-        } catch (final TaskException exception) {
+        } catch (final RecoverableCondition exception) {
             // Will throw and exception if solving fails
         }
 
