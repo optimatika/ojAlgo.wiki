@@ -1,5 +1,4 @@
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.Random;
 
 import org.ojalgo.OjAlgoUtils;
@@ -11,9 +10,11 @@ import org.ojalgo.matrix.store.SparseStore;
 import org.ojalgo.matrix.task.iterative.ConjugateGradientSolver;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.series.BasicSeries;
+import org.ojalgo.type.Stopwatch;
 
 public class SparseMatrices {
 
+    private static final String NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN = "{} non-zeroes out of {} matrix elements calculated in {}";
     private static final Random RANDOM = new Random();
 
     public static void main(final String[] args) {
@@ -24,13 +25,15 @@ public class SparseMatrices {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
-        final int dim = 100_000;
+        final int dim = 1000;
 
         final SparseStore<Double> mtrxA = SparseStore.PRIMITIVE.make(dim, dim);
         final SparseStore<Double> mtrxB = SparseStore.PRIMITIVE.make(dim, dim);
         final SparseStore<Double> mtrxC = SparseStore.PRIMITIVE.make(dim, dim);
+        final MatrixStore<Double> mtrxZ = MatrixStore.PRIMITIVE.makeZero(dim, dim).get();
+        final MatrixStore<Double> mtrxI = MatrixStore.PRIMITIVE.makeIdentity(dim).get();
 
-        // 3 matrices * 100k rows * 100k cols * 8 bytes per => would be more than 200GB if dense
+        // 5 matrices * 100k rows * 100k cols * 8 bytes per element => would be more than 372GB if dense
         // This program runs with default settings of any JVM
 
         for (int i = 0; i < dim; i++) {
@@ -45,64 +48,56 @@ public class SparseMatrices {
             mtrxB.set(i, j, val);
         } // Each column of B contains 1 non-zero element at random row
 
+        final Stopwatch stopwatch = new Stopwatch();
+
         BasicLogger.debug();
         BasicLogger.debug("Sparse-Sparse");
-        Instant start = Instant.now();
-        BasicLogger.debug("Start: {}", start);
-        // mtrxA.multiply(mtrxB, mtrxC);
-        Instant end = Instant.now();
-        BasicLogger.debug("  End: {}", end);
-        BasicLogger.debug();
-        BasicLogger.debug("{} non-zeroes out of {} matrix elements calculated in {}s", mtrxC.nonzeros().estimateSize(), mtrxC.count(),
-                ChronoUnit.SECONDS.between(start, end));
+        stopwatch.reset();
+        mtrxA.multiply(mtrxB, mtrxC);
+        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
-        final MatrixStore<Double> mtrxZ = MatrixStore.PRIMITIVE.makeZero(dim, dim).get();
+        // It's the left matrix that decides the multiplication algorithm,
+        // and it knows nothing about the input/right matrix other than that it implements the required interface.
+        // It could be another sparse matrix as in the example above. It could be a full/dense matrix. Or, it could something else...
+
+        // Let's try an all zeros matrix...
 
         BasicLogger.debug();
         BasicLogger.debug("Sparse-Zero");
-        start = Instant.now();
-        BasicLogger.debug("Start: {}", start);
+        stopwatch.reset();
         mtrxA.multiply(mtrxZ, mtrxC);
-        end = Instant.now();
-        BasicLogger.debug("  End: {}", end);
-        BasicLogger.debug();
-        BasicLogger.debug("{} non-zeroes out of {} matrix elements calculated in {}ms", mtrxC.nonzeros().estimateSize(), mtrxC.count(),
-                ChronoUnit.MILLIS.between(start, end));
+        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
-        final MatrixStore<Double> mtrxI = MatrixStore.PRIMITIVE.makeIdentity(dim).get();
+        // ...or an identity matrix...
 
         BasicLogger.debug();
         BasicLogger.debug("Sparse-Identity");
-        start = Instant.now();
-        BasicLogger.debug("Start: {}", start);
+        stopwatch.reset();
         mtrxA.multiply(mtrxI, mtrxC);
-        end = Instant.now();
-        BasicLogger.debug("  End: {}", end);
-        BasicLogger.debug();
-        BasicLogger.debug("{} non-zeroes out of {} matrix elements calculated in {}ms", mtrxC.nonzeros().estimateSize(), mtrxC.count(),
-                ChronoUnit.MILLIS.between(start, end));
+        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+
+        // What if we turn things around so that the identity or zero matrices become "this" (the left matrix)?
 
         BasicLogger.debug();
         BasicLogger.debug("Identity-Sparse");
-        start = Instant.now();
-        BasicLogger.debug("Start: {}", start);
+        stopwatch.reset();
         mtrxI.multiply(mtrxB, mtrxC);
-        end = Instant.now();
-        BasicLogger.debug("  End: {}", end);
-        BasicLogger.debug();
-        BasicLogger.debug("{} non-zeroes out of {} matrix elements calculated in {}ms", mtrxC.nonzeros().estimateSize(), mtrxC.count(),
-                ChronoUnit.MILLIS.between(start, end));
+        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
         BasicLogger.debug();
         BasicLogger.debug("Zero-Sparse");
-        start = Instant.now();
-        BasicLogger.debug("Start: {}", start);
+        stopwatch.reset();
         mtrxZ.multiply(mtrxB, mtrxC);
-        end = Instant.now();
-        BasicLogger.debug("  End: {}", end);
+        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+
+        final MatrixStore<Double> mtrxAA = mtrxZ.logical().right(mtrxA).get();
+        final MatrixStore<Double> mtrxBB = mtrxI.logical().above(mtrxB).get();
+
         BasicLogger.debug();
-        BasicLogger.debug("{} non-zeroes out of {} matrix elements calculated in {}ms", mtrxC.nonzeros().estimateSize(), mtrxC.count(),
-                ChronoUnit.MILLIS.between(start, end));
+        BasicLogger.debug("AAxBB");
+        stopwatch.reset();
+        mtrxAA.multiply(mtrxBB, mtrxC);
+        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
         // SparseStore is backed by ojAlgo's SparseArray implementation
         final SparseArray<Double> array = SparseArray.factory(Primitive64Array.FACTORY, dim).make();
