@@ -25,7 +25,7 @@ public class SparseMatrices {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
-        final int dim = 1000;
+        final int dim = 100_000;
 
         final SparseStore<Double> mtrxA = SparseStore.PRIMITIVE.make(dim, dim);
         final SparseStore<Double> mtrxB = SparseStore.PRIMITIVE.make(dim, dim);
@@ -90,14 +90,18 @@ public class SparseMatrices {
         mtrxZ.multiply(mtrxB, mtrxC);
         BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
-        final MatrixStore<Double> mtrxAA = mtrxZ.logical().right(mtrxA).get();
-        final MatrixStore<Double> mtrxBB = mtrxI.logical().above(mtrxB).get();
+        // Q: Why create identity and zero matrices?
+        // A: The can be used as building blocks for larger logical structures.
+
+        final MatrixStore<Double> mtrxL = mtrxI.logical().right(mtrxA).below(mtrxZ, mtrxB).get();
+
+        // There's much more you can do with that logical builder...
 
         BasicLogger.debug();
-        BasicLogger.debug("AAxBB");
+        BasicLogger.debug("Scale logical structure");
         stopwatch.reset();
-        mtrxAA.multiply(mtrxBB, mtrxC);
-        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+        mtrxL.multiply(3.14);
+        BasicLogger.debug("{} x {} matrix scaled in {}", mtrxL.countRows(), mtrxL.countColumns(), stopwatch.stop());
 
         // SparseStore is backed by ojAlgo's SparseArray implementation
         final SparseArray<Double> array = SparseArray.factory(Primitive64Array.FACTORY, dim).make();
