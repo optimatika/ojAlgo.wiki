@@ -25,7 +25,7 @@ public class SparseMatrices {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
-        final int dim = 10_000;
+        final int dim = 100_000;
 
         final SparseStore<Double> mtrxA = SparseStore.PRIMITIVE.make(dim, dim);
         final SparseStore<Double> mtrxB = SparseStore.PRIMITIVE.make(dim, dim);
@@ -60,20 +60,20 @@ public class SparseMatrices {
         // and it knows nothing about the input/right matrix other than that it implements the required interface.
         // It could be another sparse matrix as in the example above. It could be a full/dense matrix. Or, it could something else...
 
-        // Let's try an all zeros matrix...
-
-        BasicLogger.debug();
-        BasicLogger.debug("Sparse-Zero multiplication");
-        stopwatch.reset();
-        mtrxA.multiply(mtrxZ, mtrxC);
-        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
-
-        // ...or an identity matrix...
+        // Let's try an identity matrix...
 
         BasicLogger.debug();
         BasicLogger.debug("Sparse-Identity multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxI, mtrxC);
+        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+
+        // ...or an all zeros matrix...
+
+        BasicLogger.debug();
+        BasicLogger.debug("Sparse-Zero multiplication");
+        stopwatch.reset();
+        mtrxA.multiply(mtrxZ, mtrxC);
         BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
         // What if we turn things around so that the identity or zero matrices become "this" (the left matrix)?
@@ -100,8 +100,10 @@ public class SparseMatrices {
         BasicLogger.debug();
         BasicLogger.debug("Scale logical structure");
         stopwatch.reset();
-        mtrxL.multiply(3.14);
-        BasicLogger.debug("{} x {} matrix scaled in {}", mtrxL.countRows(), mtrxL.countColumns(), stopwatch.stop());
+        final MatrixStore<Double> mtrxScaled = mtrxL.multiply(3.14);
+        BasicLogger.debug("{} x {} matrix scaled in {}", mtrxScaled.countRows(), mtrxScaled.countColumns(), stopwatch.stop());
+
+        // By now we would have passed 1TB, if dense
 
         // SparseStore is backed by ojAlgo's SparseArray implementation
         final SparseArray<Double> array = SparseArray.factory(Primitive64Array.FACTORY, dim).make();

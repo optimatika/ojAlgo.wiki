@@ -4,6 +4,7 @@
 * [Element Consumers and Suppliers](Element-Consumers-and-Suppliers)
 * [Working with arrays](Working-with-arrays)
 * [Iterative Solver Comparison](Iterative-Solver-Comparison)
+* [Sparse Matrices](Sparse-Matrices)
 
 Performance
 
