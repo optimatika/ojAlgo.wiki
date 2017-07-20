@@ -1,4 +1,4 @@
-ojAlgo is primarily known for its efficient multi-threaded algorthms on dense matrices, but ojAlgo also has sparse and other structured special matrix implementations. here just a little example of what it can do with sparse matrices, and a couple of the other special matrix types.
+ojAlgo is primarily known for its efficient multi-threaded algorthms on dense matrices, but ojAlgo also has sparse and other structured special matrix implementations. Here's just a little example of what it can do with sparse matrices, and a couple of the other special matrix types.
 
 ## Example code
 ```java
