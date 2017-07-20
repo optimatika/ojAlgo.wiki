@@ -25,7 +25,7 @@ public class SparseMatrices {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
-        final int dim = 100_000;
+        final int dim = 10_000;
 
         final SparseStore<Double> mtrxA = SparseStore.PRIMITIVE.make(dim, dim);
         final SparseStore<Double> mtrxB = SparseStore.PRIMITIVE.make(dim, dim);
@@ -51,7 +51,7 @@ public class SparseMatrices {
         final Stopwatch stopwatch = new Stopwatch();
 
         BasicLogger.debug();
-        BasicLogger.debug("Sparse-Sparse");
+        BasicLogger.debug("Sparse-Sparse multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxB, mtrxC);
         BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
@@ -63,7 +63,7 @@ public class SparseMatrices {
         // Let's try an all zeros matrix...
 
         BasicLogger.debug();
-        BasicLogger.debug("Sparse-Zero");
+        BasicLogger.debug("Sparse-Zero multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxZ, mtrxC);
         BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
@@ -71,7 +71,7 @@ public class SparseMatrices {
         // ...or an identity matrix...
 
         BasicLogger.debug();
-        BasicLogger.debug("Sparse-Identity");
+        BasicLogger.debug("Sparse-Identity multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxI, mtrxC);
         BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
@@ -79,13 +79,13 @@ public class SparseMatrices {
         // What if we turn things around so that the identity or zero matrices become "this" (the left matrix)?
 
         BasicLogger.debug();
-        BasicLogger.debug("Identity-Sparse");
+        BasicLogger.debug("Identity-Sparse multiplication");
         stopwatch.reset();
         mtrxI.multiply(mtrxB, mtrxC);
         BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
         BasicLogger.debug();
-        BasicLogger.debug("Zero-Sparse");
+        BasicLogger.debug("Zero-Sparse multiplication");
         stopwatch.reset();
         mtrxZ.multiply(mtrxB, mtrxC);
         BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
