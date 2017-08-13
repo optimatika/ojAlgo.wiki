@@ -128,30 +128,28 @@ public class SparseMatrices {
 
 }
 ```
-
 ## Console output
 ```
 SparseMatrices
 ojAlgo
-2017-07-20
+2017-08-13
 
 
 Sparse-Sparse multiplication
-99956 non-zeroes out of 10000000000 matrix elements calculated in 10625.42318MILLIS
+100793 non-zeroes out of 10000000000 matrix elements calculated in 11254.184933ms
 
 Sparse-Identity multiplication
-100000 non-zeroes out of 10000000000 matrix elements calculated in 3282.761063MILLIS
+100000 non-zeroes out of 10000000000 matrix elements calculated in 2505.734994ms
 
 Sparse-Zero multiplication
-0 non-zeroes out of 10000000000 matrix elements calculated in 31.930066MILLIS
+0 non-zeroes out of 10000000000 matrix elements calculated in 31.577478ms
 
 Identity-Sparse multiplication
-100000 non-zeroes out of 10000000000 matrix elements calculated in 18.62369MILLIS
+100000 non-zeroes out of 10000000000 matrix elements calculated in 18.031377ms
 
 Zero-Sparse multiplication
-0 non-zeroes out of 10000000000 matrix elements calculated in 0.236331MILLIS
+0 non-zeroes out of 10000000000 matrix elements calculated in 0.240624ms
 
 Scale logical structure
-200000 x 200000 matrix scaled in 47.121008MILLIS
-
+200000 x 200000 matrix scaled in 48.686804ms
 ```
