@@ -32,7 +32,7 @@ import org.ojalgo.type.Stopwatch;
  * SOFTWARE.
  */
 
-public class ExtendingWithNewMatrixStore {
+public class CreateCustomMatrixStore {
 
     /**
      * In addition to the required 4 methods, you probably should also implement these.
@@ -126,7 +126,7 @@ public class ExtendingWithNewMatrixStore {
     public static void main(final String[] args) {
 
         BasicLogger.debug();
-        BasicLogger.debug(ExtendingWithNewMatrixStore.class.getSimpleName());
+        BasicLogger.debug(CreateCustomMatrixStore.class.getSimpleName());
         BasicLogger.debug(OjAlgoUtils.getTitle());
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
