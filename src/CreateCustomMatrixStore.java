@@ -122,15 +122,15 @@ public class CreateCustomMatrixStore {
         final PhysicalStore<Double> product = PrimitiveDenseStore.FACTORY.makeZero(DIM + DIM, DIM);
 
         stopwatch.reset();
-        product.fillByMultiplying(mostBasicEye, right);
+        mostBasicEye.multiply(right, product);
         BasicLogger.debug("MostBasicEye multiplied in {}", stopwatch.stop());
 
         stopwatch.reset();
-        product.fillByMultiplying(identityAndZero, right);
+        identityAndZero.multiply(right, product);
         BasicLogger.debug("Built-in ojAlgo multiplied in {}", stopwatch.stop());
 
         stopwatch.reset();
-        product.fillByMultiplying(betterPerformingEye, right);
+        betterPerformingEye.multiply(right, product);
         BasicLogger.debug("BetterPerformingEye multiplied in {}", stopwatch.stop());
 
         BasicLogger.debug();
