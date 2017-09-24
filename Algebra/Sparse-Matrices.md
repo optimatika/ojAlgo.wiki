@@ -153,3 +153,5 @@ Zero-Sparse multiplication
 Scale logical structure
 200000 x 200000 matrix scaled in 48.686804ms
 ```
+
+To more precisely exploit special structures you may want to [create a custom MatrixStore implemenation](Create-Custom-MatrixStore).

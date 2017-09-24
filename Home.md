@@ -10,6 +10,7 @@ Welcome to the ojAlgo wiki!
 * [Working with arrays](Working-with-arrays)
 * [Iterative Solver Comparison](Iterative-Solver-Comparison)
 * [Sparse Matrices](Sparse-Matrices)
+* [Create Custom MatrixStore](Create-Custom-MatrixStore)
 
 ## Optimisation
 
