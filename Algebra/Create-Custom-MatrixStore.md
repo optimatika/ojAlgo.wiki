@@ -190,4 +190,4 @@ Built-in ojAlgo decomposed in 202.867971ms
 BetterPerformingEye decomposed in 57.981169ms
 
 ```
-Another example is [the Apache Commons Math adaptor](https://github.com/optimatika/ojAlgo-extensions/blob/master/ojAlgo-commons-math3/src/main/java/org/ojalgo/commons/math3/linear/RealMatrixWrapper.java)
+Another example is [the Apache Commons Math adaptor](https://github.com/optimatika/ojAlgo-extensions/blob/master/ojAlgo-commons-math3/src/main/java/org/ojalgo/commons/math3/linear/RealMatrixWrapper.java) from the ojAlgo-commons-math3 extensions module.
