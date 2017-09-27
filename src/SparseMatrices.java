@@ -1,4 +1,3 @@
-import java.time.Instant;
 import java.util.Random;
 
 import org.ojalgo.OjAlgoUtils;
@@ -105,14 +104,11 @@ public class SparseMatrices {
 
         // By now we would have passed 1TB, if dense
 
-        // SparseStore is backed by ojAlgo's SparseArray implementation
-        final SparseArray<Double> array = SparseArray.factory(Primitive64Array.FACTORY, dim).make();
+        SparseArray.factory(Primitive64Array.FACTORY, dim).make();
 
-        // Other types that are backed by SparseArray include
-        final LongToNumberMap<Double> map = LongToNumberMap.factory(Primitive64Array.FACTORY).make();
-        final BasicSeries<Instant, Double> series = BasicSeries.INSTANT.build(Primitive64Array.FACTORY);
-        final ConjugateGradientSolver solver = new ConjugateGradientSolver();
-        // ...and others.
+        LongToNumberMap.factory(Primitive64Array.FACTORY).make();
+        BasicSeries.INSTANT.build(Primitive64Array.FACTORY);
+        new ConjugateGradientSolver();
 
     }
 

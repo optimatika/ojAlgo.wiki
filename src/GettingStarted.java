@@ -79,14 +79,7 @@ public class GettingStarted {
         storeCsupplier.supplyTo(storeCpreallocated);
         BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)", storeClater);
 
-        /***********************************************************************
-         * Inverting a matrix
-         */
-
-        final PrimitiveMatrix mtrxI = mtrxA.invert();
-        // With PrimitiveMatrix (BasicMatrix) it is trivial, with only one option.
-        // That method will do its best to always return something - possibly a
-        // generalized inverse.
+        mtrxA.invert();
 
         // With MatrixStore:s you need to use an InverterTask
         final InverterTask<Double> tmpInverter = InverterTask.PRIMITIVE.make(storeA);
@@ -94,23 +87,16 @@ public class GettingStarted {
         // will return one that may be suitable, but most likely you will want to
         // choose implementaion based on what you know about the matrix.
         try {
-            final MatrixStore<Double> storeI = tmpInverter.invert(storeA);
+            tmpInverter.invert(storeA);
         } catch (final RecoverableCondition exception) {
             // Will throw and exception if inversion fails
         }
 
-        /***********************************************************************
-         * Solving an equation system
-         */
-
-        // Same same, but different, as inverting
-
-        final PrimitiveMatrix mtrxX = mtrxA.solve(mtrxC);
+        mtrxA.solve(mtrxC);
 
         final SolverTask<Double> tmpSolver = SolverTask.PRIMITIVE.make(storeA, storeC);
-        MatrixStore<Double> storeX;
         try {
-            storeX = tmpSolver.solve(storeA, storeC);
+            tmpSolver.solve(storeA, storeC);
         } catch (final RecoverableCondition exception) {
             // Will throw and exception if solving fails
         }
@@ -120,7 +106,7 @@ public class GettingStarted {
         final QR<Double> tmpQR = QR.PRIMITIVE.make(storeA);
         tmpQR.decompose(storeA);
         if (tmpQR.isSolvable()) {
-            storeX = tmpQR.getSolution(storeC);
+            tmpQR.getSolution(storeC);
         } else {
             // You should verify that the equation system is solvable,
             // and do something else if it is not.
@@ -141,7 +127,7 @@ public class GettingStarted {
         mtrxBuilder.add(3, 1, 3.14);
         mtrxBuilder.add(3, 0, 2.18);
 
-        final PrimitiveMatrix mtrxM = mtrxBuilder.build();
+        mtrxBuilder.build();
 
         /***********************************************************************
          * Creating matrices by explicitly setting all elements
@@ -149,9 +135,8 @@ public class GettingStarted {
 
         final double[][] tmpData = new double[][] { { 1.0, 2.0, 3.0 }, { 4.0, 5.0, 6.0 }, { 7.0, 8.0, 9.0 } };
 
-        final PrimitiveMatrix mtrxR = mtrxFactory.rows(tmpData);
-        final PrimitiveDenseStore storeR = storeFactory.rows(tmpData);
-        // There more different #rows(...) methods, each with a corresponding #columns(...) method.
+        mtrxFactory.rows(tmpData);
+        storeFactory.rows(tmpData);
 
         // If you don't want/need to first create some (intermediate) array to for
         // the elements, you can of course set them on the matrix directly.
@@ -166,7 +151,7 @@ public class GettingStarted {
             }
         }
 
-        final PrimitiveMatrix mtrxZ = mtrxZbuilder.get();
+        mtrxZbuilder.get();
 
     }
 }
