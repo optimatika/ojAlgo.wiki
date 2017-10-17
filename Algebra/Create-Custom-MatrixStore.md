@@ -1,6 +1,6 @@
 ojAlgo's MatrixStore interface largely defines what you can do with matrices, and the various implementations store the elements differently. There's a whole collection of implementations already in ojAlgo, but maybe you want to implement another one exploiting some special structure.
 
-Here's an example how to implement a simple eye matrix. From this is should be possible to deduce how to implement any other special structered matrix.
+Here's an example how to implement a simple eye matrix. From this it should be possible to deduce how to implement any other special structered matrix.
 
 There are 2 implementations described in the example:
 1) MostBasicEye just implements the 4 methods that all MatrixStore implementations have to implement. As you can see these are trivial to implement, and this class is already fully functional.
