@@ -31,9 +31,9 @@ The presolver functionality of ExpressionsBasedModel is an important part of the
 
 ojAlgo comes with a collection of built-in pure Java solvers. ExpressionsBasedModel analyses the model and selects the appropriate solver. It's possible to specify additional solvers with different capabilities, and these will be used seamlessly by ExpressionsBasedModel. Optimatika has built three such 3:d party solver integrations:
 
- * [CPLEX](https://github.com/optimatika/ojSolverCPLEX)
- * [GUROBI](https://github.com/optimatika/ojSolverGurobi)
- * [MOSEK](https://github.com/optimatika/ojSolverMosek)
+ * [CPLEX](https://github.com/optimatika/ojAlgo-extensions/tree/master/ojAlgo-cplex)
+ * [GUROBI](https://github.com/optimatika/ojAlgo-extensions/tree/master/ojAlgo-gurobi)
+ * [MOSEK](https://github.com/optimatika/ojAlgo-extensions/tree/master/ojAlgo-mosek)
 
 These are all top-tier (non-Java) commercial solvers with performance on a whole different scale from ojAlgo's built-in pure Java solvers. To use these you do not alter the model in any way. All you do is:
 ```java
