@@ -16,7 +16,7 @@ In most cases it is not beneficial to model redundant constraints. In particular
 
 ### 3. Think about how you put together the optimisation model
 
-ojAlgo's built-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they actually are convex. This does not happen automatically.
+ojAlgo's built-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they actually are convex. This does not happen automatically. Currently (still) the built-in solvers can not handle quadratic constraints.
 
 You should pay attention to what numbers are actually fed to the model - extremely large or small numbers can cause problems. Internally ExpressionsBasedModel stores all model parameters as BigDecimal. If you supply the model parameters as BigDecimal then you control the precision and scale of the model parameters, and you should actively set the precision and scale of the model parameters.
 
