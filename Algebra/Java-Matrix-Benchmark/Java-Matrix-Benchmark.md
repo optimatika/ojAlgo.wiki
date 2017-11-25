@@ -2,7 +2,7 @@
 
 The author of EJML benchmark his library against several other libraries (ojAlgo is one of them). To do that he created the Java Matrix Benchmark. This is by far the most ambitious java linear algebra benchmarking suite available. As far as I know all the library (contestant) specific code has been written/reviewed by people with expert knowledge of the individual libraries. Several of those persons also had some influence on what/how to benchmark.
 
-There is a newer version of the Java Matrix Benchmark [at GitHub](https://github.com/lessthanoptimal/Java-Matrix-Benchmark), but there has never been any results published from executions of that code base. (At the time this benchmark was executed it still wasn't 100% functional, but I believe it has been fixed since.) The results published here are based on the older code base.
+There is a newer version of the Java Matrix Benchmark [at GitHub](https://github.com/lessthanoptimal/Java-Matrix-Benchmark), but there has never been any results published from executions of that code base. (At the time this benchmark was executed it still wasn't 100% functional, but I believe it has been fixed since then.) The results published here are based on the older benchmarking code base.
 
 What I did (2015-07-03):
 
@@ -35,7 +35,7 @@ Library | Version | Comment
 [jBLAS](http://jblas.org) | 1.2.4 | 
 [MTJ-N](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | MTJ configured to use native code. In this case Apple's vecLib framework - it is very fast. Running MTJ on a Linux box with some generally available native code library will NOT give you the same performance. It'll probably performance more like jBLAS.
 
-For heavy operations on large matrices using high quality native code (optimised for the specific hardware) will improve performance. With simpler operations (regardless of matrix size) or small matrices (regardless of operation) there is nothing to gain buy calling native code. When everything is to native code's advantage it can easily be 10x faster
+For heavy weight operations on larger matrices using high quality native code (optimised for the specific hardware) will improve performance. With simpler operations (regardless of matrix size) or small matrices (regardless of operation) there is nothing to gain buy calling native code. When everything is to native code's advantage it can easily be 10x faster.
 
 ### Interpreting the results
 
