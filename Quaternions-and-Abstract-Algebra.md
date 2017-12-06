@@ -4,7 +4,7 @@ In ojAlgo there is a [org.ojalgo.scalar.Quaternion](https://github.com/optimatik
 
 ## org.ojalgo.array
 
-You can create 1-, 2- or N-dimensional, sparse or dense, arrays of Quaternion:s – and they can be arbitrarily large (using long indices). The ojAlgo array classes are quite feature rich, and all of it works with Quaternion:s.
+You can create 1-, 2- or N-dimensional, sparse or dense, arrays of Quaternion:s – and they can be arbitrarily large (using long indices). The ojAlgo array classes are quite feature rich, and all of it works with Quaternion:s. Have a look at [Working with arrays](https://github.com/optimatika/ojAlgo/wiki/Working-with-arrays) for some examples.
 
 ## org.ojalgo.function
 
