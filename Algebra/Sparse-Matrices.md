@@ -4,8 +4,6 @@ The example program below outputs various execution times, but the interesting p
 
 The execution times are significantly different for the various matrix multiplication alternatives in the example program. You're encouraged to think about why/how that is, and then check the source code to verify your conclusions. 
 
-To make this program work a few things had to be fixed. To get the same results you need to use the latest source code from the repository (or v44 when it's released).
-
 ## Example code
 ```java
 import java.time.Instant;
