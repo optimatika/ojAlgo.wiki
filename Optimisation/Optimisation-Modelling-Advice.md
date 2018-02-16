@@ -4,6 +4,8 @@ Advice on constructing mathematical programming models with ojAlgo
 
 Don't use the various solvers directly. [ExpressionsBasedModel](http://ojalgo.org/generated/org/ojalgo/optimisation/ExpressionsBasedModel.html) should always be your starting point. Be sure to read its documentation and have a look at [The Diet Problem](The-Diet-Problem) example.
 
+If you need to solve a large number of small models; then maybe bypassing ExpressionsBasedModel is preferable. In this case it is still recommended that you start using ExpressionsBasedModel, and get rid of it later. 
+
 ### 2. Be as terse as possible
 
 Fewer variables and expressions is practically always better. Adding auxiliary variables and expressions may make the model easier to construct and/or read, but most of the time it becomes harder to solve.
@@ -16,7 +18,9 @@ In most cases it is not beneficial to model redundant constraints. In particular
 
 ### 3. Think about how you put together the optimisation model
 
-ojAlgo's built-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they actually are convex. This does not happen automatically. Currently (still) the built-in solvers can not handle quadratic constraints.
+ojAlgo's built-in solvers can handle linear and/or [convex (quadratic) problems](https://en.wikipedia.org/wiki/Convex_optimization) with or without integer variables. When/if you're constructing non-linear expressions you have to make sure they actually are convex. This does not happen automatically.
+
+Currently (still) the built-in solvers can not handle quadratic constraints.
 
 You should pay attention to what numbers are actually fed to the model - extremely large or small numbers can cause problems. Internally ExpressionsBasedModel stores all model parameters as BigDecimal. If you supply the model parameters as BigDecimal then you control the precision and scale of the model parameters, and you should actively set the precision and scale of the model parameters.
 
@@ -39,3 +43,4 @@ These are all top-tier (non-Java) commercial solvers with performance on a whole
 ```java
 ExpressionsBasedModel.addIntegration(...);
 ```
+In fact this is a key feature of ojAlgo. Not only is it one of the very few options for mathematical optimisation on the JVM, but when the supplied solvers aren't enough you switch to some alternative solver simply by registering its integration.
