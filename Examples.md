@@ -15,3 +15,5 @@
 ## Finance
 
 * [Financial Data](Financial-Data)
+
+For each of the wiki pages that have example code there is a corresponding java file. If you clone the wiki repository you get all those example files, and they are continuously kept up to date.
