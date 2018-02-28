@@ -1,6 +1,7 @@
 import static org.ojalgo.function.PrimitiveFunction.*;
 
 import org.ojalgo.OjAlgoUtils;
+import org.ojalgo.matrix.decomposition.QR;
 import org.ojalgo.matrix.store.ElementsConsumer;
 import org.ojalgo.matrix.store.ElementsSupplier;
 import org.ojalgo.matrix.store.PrimitiveDenseStore;
@@ -37,6 +38,8 @@ public class ElementConsumersAndSuppliers {
         final PrimitiveDenseStore tmpMtrxC = PrimitiveDenseStore.FACTORY.makeZero(5 * MATRIX_SIZE_SCALE, 9 * MATRIX_SIZE_SCALE);
         final PrimitiveDenseStore tmpMtrxD = PrimitiveDenseStore.FACTORY.makeZero(9 * MATRIX_SIZE_SCALE, 5 * MATRIX_SIZE_SCALE);
 
+        final QR<Double> decompQR = QR.PRIMITIVE.make();
+
         // Imagine the matrices involved to be gigantic and the iterations (loop) many
         for (int l = 1; l <= ITERATIONS; l++) {
 
@@ -70,6 +73,14 @@ public class ElementConsumersAndSuppliers {
             if (tmpIntermediateG.count() <= 100) {
                 BasicLogger.debug("Resulting D", tmpMtrxD);
             }
+
+            // You can supply it directly to a decomposition's internal storage
+            // (as you decompose it)
+            decompQR.decompose(tmpIntermediateG);
+            // The matrix that was decomposed never "existed" other than as an intermediate state of the matrix decomposition
+
+            BasicLogger.debug();
+            BasicLogger.debug("Is it full rank? {}", decompQR.isFullRank());
         }
 
     }
