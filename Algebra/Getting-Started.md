@@ -15,6 +15,7 @@ The two layers are to some extent interoperable, but most users should choose ei
 Below is some code demonstrating how to do some basic stuff, as well as pointing out some differences between PrimitiveMatrix and PrimitiveDenseStore.
 ```java
 import org.ojalgo.OjAlgoUtils;
+import org.ojalgo.RecoverableCondition;
 import org.ojalgo.matrix.BasicMatrix;
 import org.ojalgo.matrix.BasicMatrix.Builder;
 import org.ojalgo.matrix.PrimitiveMatrix;
@@ -25,7 +26,6 @@ import org.ojalgo.matrix.store.PhysicalStore;
 import org.ojalgo.matrix.store.PrimitiveDenseStore;
 import org.ojalgo.matrix.task.InverterTask;
 import org.ojalgo.matrix.task.SolverTask;
-import org.ojalgo.matrix.task.TaskException;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.random.Weibull;
 
@@ -95,14 +95,7 @@ public class GettingStarted {
         storeCsupplier.supplyTo(storeCpreallocated);
         BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)", storeClater);
 
-        /***********************************************************************
-         * Inverting a matrix
-         */
-
-        final PrimitiveMatrix mtrxI = mtrxA.invert();
-        // With PrimitiveMatrix (BasicMatrix) it is trivial, with only one option.
-        // That method will do its best to always return something - possibly a
-        // generalized inverse.
+        mtrxA.invert();
 
         // With MatrixStore:s you need to use an InverterTask
         final InverterTask<Double> tmpInverter = InverterTask.PRIMITIVE.make(storeA);
@@ -110,24 +103,17 @@ public class GettingStarted {
         // will return one that may be suitable, but most likely you will want to
         // choose implementaion based on what you know about the matrix.
         try {
-            final MatrixStore<Double> storeI = tmpInverter.invert(storeA);
-        } catch (final TaskException exception) {
+            tmpInverter.invert(storeA);
+        } catch (final RecoverableCondition exception) {
             // Will throw and exception if inversion fails
         }
 
-        /***********************************************************************
-         * Solving an equation system
-         */
-
-        // Same same, but different, as inverting
-
-        final PrimitiveMatrix mtrxX = mtrxA.solve(mtrxC);
+        mtrxA.solve(mtrxC);
 
         final SolverTask<Double> tmpSolver = SolverTask.PRIMITIVE.make(storeA, storeC);
-        MatrixStore<Double> storeX;
         try {
-            storeX = tmpSolver.solve(storeA, storeC);
-        } catch (final TaskException exception) {
+            tmpSolver.solve(storeA, storeC);
+        } catch (final RecoverableCondition exception) {
             // Will throw and exception if solving fails
         }
 
@@ -136,7 +122,7 @@ public class GettingStarted {
         final QR<Double> tmpQR = QR.PRIMITIVE.make(storeA);
         tmpQR.decompose(storeA);
         if (tmpQR.isSolvable()) {
-            storeX = tmpQR.getSolution(storeC);
+            tmpQR.getSolution(storeC);
         } else {
             // You should verify that the equation system is solvable,
             // and do something else if it is not.
@@ -157,7 +143,7 @@ public class GettingStarted {
         mtrxBuilder.add(3, 1, 3.14);
         mtrxBuilder.add(3, 0, 2.18);
 
-        final PrimitiveMatrix mtrxM = mtrxBuilder.build();
+        mtrxBuilder.build();
 
         /***********************************************************************
          * Creating matrices by explicitly setting all elements
@@ -165,9 +151,8 @@ public class GettingStarted {
 
         final double[][] tmpData = new double[][] { { 1.0, 2.0, 3.0 }, { 4.0, 5.0, 6.0 }, { 7.0, 8.0, 9.0 } };
 
-        final PrimitiveMatrix mtrxR = mtrxFactory.rows(tmpData);
-        final PrimitiveDenseStore storeR = storeFactory.rows(tmpData);
-        // There more different #rows(...) methods, each with a corresponding #columns(...) method.
+        mtrxFactory.rows(tmpData);
+        storeFactory.rows(tmpData);
 
         // If you don't want/need to first create some (intermediate) array to for
         // the elements, you can of course set them on the matrix directly.
@@ -182,49 +167,47 @@ public class GettingStarted {
             }
         }
 
-        final PrimitiveMatrix mtrxZ = mtrxZbuilder.get();
+        mtrxZbuilder.get();
 
     }
 }
 ```
 ## Console output
 ```
-
 GettingStarted
 ojAlgo
-2016-06-04
+2018-03-15
 
 Different ways to do matrix multiplication with MatrixStore:s
 
 MatrixStore MatrixStore#multiply(MatrixStore)
- 0.035402 0.136427 0.020905
- 0.144587 0.167127 0.328782
- 0.188371 0.219277 0.124169
- 0.060072 0.251923 0.151292
- 0.087232 0.149757 0.083103
+ 0.247755 0.239503 0.127607
+ 0.246613  0.15259 0.167258
+  0.13745 0.118256 0.267297
+ 0.124159 0.183955 0.200316
+ 0.175797 0.263439 0.285527
 void MatrixStore#multiply(Access1D, ElementsConsumer)
- 0.035402 0.136427 0.020905
- 0.144587 0.167127 0.328782
- 0.188371 0.219277 0.124169
- 0.060072 0.251923 0.151292
- 0.087232 0.149757 0.083103
+ 0.247755 0.239503 0.127607
+ 0.246613  0.15259 0.167258
+  0.13745 0.118256 0.267297
+ 0.124159 0.183955 0.200316
+ 0.175797 0.263439 0.285527
 ElementsSupplier MatrixStore#premultiply(Access1D)
- 0.035402 0.136427 0.020905
- 0.144587 0.167127 0.328782
- 0.188371 0.219277 0.124169
- 0.060072 0.251923 0.151292
- 0.087232 0.149757 0.083103
+ 0.247755 0.239503 0.127607
+ 0.246613  0.15259 0.167258
+  0.13745 0.118256 0.267297
+ 0.124159 0.183955 0.200316
+ 0.175797 0.263439 0.285527
 void ElementsConsumer#fillByMultiplying(Access1D, Access1D)
- 0.035402 0.136427 0.020905
- 0.144587 0.167127 0.328782
- 0.188371 0.219277 0.124169
- 0.060072 0.251923 0.151292
- 0.087232 0.149757 0.083103
+ 0.247755 0.239503 0.127607
+ 0.246613  0.15259 0.167258
+  0.13745 0.118256 0.267297
+ 0.124159 0.183955 0.200316
+ 0.175797 0.263439 0.285527
 void ElementsSupplier#supplyTo(ElementsConsumer)
- 0.035402 0.136427 0.020905
- 0.144587 0.167127 0.328782
- 0.188371 0.219277 0.124169
- 0.060072 0.251923 0.151292
- 0.087232 0.149757 0.083103
-
+ 0.247755 0.239503 0.127607
+ 0.246613  0.15259 0.167258
+  0.13745 0.118256 0.267297
+ 0.124159 0.183955 0.200316
+ 0.175797 0.263439 0.285527
 ```
