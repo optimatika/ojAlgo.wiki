@@ -1,6 +1,6 @@
-In the org.ojalgo.array package there are classes supporting 1, 2 or “any” dimensional arrays of double, BigDecimal, ComplexNumber, Quaternion and RationalNumber. The arrays can be sparse or dense and arbitrarily large.
+In the org.ojalgo.array package there are classes supporting 1, 2 or “any” dimensional arrays of `double`, `BigDecimal`, `ComplexNumber`, `Quaternion` and `RationalNumber`. The arrays can be sparse or dense and arbitrarily large.
 
-Further the array package contain List and Map implementations backed by the array classes.
+Further the `array` package contain `List` and `Map` implementations backed by the array classes.
 
 ## Example code
 ```java
