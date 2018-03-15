@@ -13,7 +13,7 @@ An example that demonstrates some of ojAlgo's features related to working with f
 import java.util.Map.Entry;
 
 import org.ojalgo.OjAlgoUtils;
-import org.ojalgo.finance.data.YahooSymbol;
+import org.ojalgo.finance.data.YahooSymbol; //Finance Data is no longer available?
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.random.SampleSet;
 import org.ojalgo.random.process.GeometricBrownianMotion;
