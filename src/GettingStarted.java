@@ -27,8 +27,8 @@ public final class GettingStarted {
         PhysicalStore.Factory<Double, PrimitiveDenseStore> storeFactory =
                 PrimitiveDenseStore.FACTORY;
         // BasicMatrix.Factory and PhysicalStore.Factory are very similar.
-        // Every factory in ojAlgo that makes 2D-structures extends/implements
-        // the same interface.
+        // Every factory in ojAlgo that makes 2D-structures
+        // extends/implements the same interface.
 
         PrimitiveMatrix matrixA = matrixFactory.makeEye(5, 5);
         // Internally this creates an "eye-structure" - not a large array.
@@ -50,17 +50,19 @@ public final class GettingStarted {
         // alternatives, and the returned product is a PrimitiveMatrix
         // (same as the inputs).
 
-        // Doing the same thing using PrimitiveDenseStore (MatrixStore) you have
-        // options...
+        // Doing the same thing using PrimitiveDenseStore (MatrixStore) you
+        // have options...
 
-        BasicLogger.debug("Different ways to do matrix multiplication with MatrixStore:s");
+        BasicLogger.debug("Different ways to do matrix multiplication with " +
+                "MatrixStore:s");
         BasicLogger.debug();
 
         MatrixStore<Double> storeC = storeA.multiply(storeB);
         // One option is to do exactly what you did with PrimitiveMatrix.
-        // The only difference is that the return type is MatrixStore rather than
-        // PhysicalStore, PrimitiveDenseStore or whatever else you input.
-        BasicLogger.debug("MatrixStore MatrixStore#multiply(MatrixStore)", storeC);
+        // The only difference is that the return type is MatrixStore rather
+        // than PhysicalStore, PrimitiveDenseStore or whatever else you input.
+        BasicLogger.debug("MatrixStore MatrixStore#multiply(MatrixStore)",
+                storeC);
 
         PrimitiveDenseStore storeCPreallocated = storeFactory.makeZero(5, 3);
         // Another option is to first create the matrix that should hold the
@@ -68,36 +70,46 @@ public final class GettingStarted {
         storeA.multiply(storeB, storeCPreallocated);
         // and then perform the multiplication. This enables reusing memory
         // (the product matrix).
-        BasicLogger.debug("void MatrixStore#multiply(Access1D, ElementsConsumer)", storeCPreallocated);
+        BasicLogger.debug(
+                "void MatrixStore#multiply(Access1D, ElementsConsumer)",
+                storeCPreallocated);
 
         ElementsSupplier<Double> storeCSupplier = storeB.premultiply(storeA);
         // A third option is the premultiply method:
         // 1) The left and right argument matrices are interchanged.
-        // 2) The return type is an ElementsSupplier rather than a MatrixStore.
+        // 2) The return type is an ElementsSupplier rather than
+        //    a MatrixStore.
         // This is because the multiplication is not yet performed.
-        // It is possible to define additional operation on an ElementsSupplier.
+        // It is possible to define additional operation on
+        // an ElementsSupplier.
         MatrixStore<Double> storeCLater = storeCSupplier.get();
         // The multiplication, and whatever additional operations you defined,
         // is performed when you call #get().
-        BasicLogger.debug("ElementsSupplier MatrixStore#premultiply(Access1D)", storeCLater);
+        BasicLogger.debug(
+                "ElementsSupplier MatrixStore#premultiply(Access1D)",
+                storeCLater);
 
         // A couple of more alternatives that will do the same thing.
         storeCPreallocated.fillByMultiplying(storeA, storeB);
-        BasicLogger.debug("void ElementsConsumer#fillByMultiplying(Access1D, Access1D)", storeCLater);
+        BasicLogger.debug(
+                "void ElementsConsumer#fillByMultiplying(Access1D, Access1D)",
+                storeCLater);
         storeCSupplier.supplyTo(storeCPreallocated);
-        BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)", storeCLater);
+        BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)",
+                storeCLater);
 
         matrixA.invert();
 
         // With MatrixStore:s you need to use an InverterTask
-        InverterTask<Double> tmpInverter = InverterTask.PRIMITIVE.make(storeA);
-        // There are many implementations of that interface. This factory method
-        // will return one that may be suitable, but most likely you will want
-        // to choose implementation based on what you know about the matrix.
+        InverterTask<Double> inverter = InverterTask.PRIMITIVE.make(storeA);
+        // There are many implementations of that interface. This factory
+        // method will return one that may be suitable, but most likely you
+        // will want to choose implementation based on what you know about
+        // the matrix.
         try {
-            tmpInverter.invert(storeA);
+            inverter.invert(storeA);
         } catch (RecoverableCondition e) {
-            // Will throw and exception if inversion fails, rethrowing it
+            // Will throw and exception if inversion fails, rethrowing it.
             throw new RuntimeException(e);
         }
 
@@ -107,12 +119,12 @@ public final class GettingStarted {
         try {
             solver.solve(storeA, storeC);
         } catch (RecoverableCondition e) {
-            // Will throw and exception if solving fails, rethrowing it
+            // Will throw and exception if solving fails, rethrowing it.
             throw new RuntimeException(e);
         }
 
         // Most likely you want to do is to instantiate some matrix
-        // decomposition (there are several)
+        // decomposition (there are several).
 
         QR<Double> qr = QR.PRIMITIVE.make(storeA);
         qr.decompose(storeA);
@@ -128,12 +140,12 @@ public final class GettingStarted {
 
         storeA.set(3, 1, 3.14);
         storeA.set(3, 0, 2.18);
-        // PhysicalStore instances are naturally mutable.
-        // If you want to set or modify something - just do it
+        // PhysicalStore instances are naturally mutable. If you want to set
+        // or modify something - just do it
 
         BasicMatrix.Builder<PrimitiveMatrix> matrixBuilder = matrixA.copy();
-        // PrimitiveMatrix is immutable.
-        // To modify anything, you need to copy it to Builder instance.
+        // PrimitiveMatrix is immutable. To modify anything, you need to copy
+        // it to Builder instance.
 
         matrixBuilder.add(3, 1, 3.14);
         matrixBuilder.add(3, 0, 2.18);
@@ -151,10 +163,13 @@ public final class GettingStarted {
         matrixFactory.rows(tmpData);
         storeFactory.rows(tmpData);
 
-        // If you don't want/need to first create some (intermediate) array for
-        // the elements, you can of course set them on the matrix directly.
+        // If you don't want/need to first create some (intermediate) array
+        // for the elements, you can of course set them on the matrix
+        // directly.
         PrimitiveDenseStore storeZ = storeFactory.makeEye(3, 3);
-        // Since PrimitiveMatrix is immutable this has to be done via a builder.
+
+        // Since PrimitiveMatrix is immutable this has to be done via
+        // a builder.
         BasicMatrix.Builder<PrimitiveMatrix> matrixZBuilder =
                 matrixFactory.getBuilder(3, 3);
 
