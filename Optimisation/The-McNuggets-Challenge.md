@@ -3,7 +3,7 @@ Chicken McNuggets can be ordered in the sizes of 6, 9 and 20 pieces. Being allow
 Example: 98 pieces can be ordered using a combination (4x20 pieces + 2x9 pieces). 14 pieces cannot be ordered (no combination of 6, 9 and 20 equals 14)
 
 ## Code that solves the problem
-```
+```java
 import org.ojalgo.OjAlgoUtils;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.optimisation.Expression;
