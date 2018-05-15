@@ -1,4 +1,4 @@
-[New Java Matrix Benchmark results coming soon!](https://ojalgo.blogspot.com)
+[New Java Matrix Benchmark results available here!](https://ojalgo.blogspot.com)
 
 ![Summary Performance (pure Java only)](http://www.ojalgo.org/generated/ejml/summary_size.png)
 
