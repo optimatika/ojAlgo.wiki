@@ -1,3 +1,5 @@
+[New Java Matrix Benchmark Results coming soon](https://ojalgo.blogspot.com)
+
 ![Summary Performance (pure Java only)](http://www.ojalgo.org/generated/ejml/summary_size.png)
 
 The author of EJML benchmark his library against several other libraries (ojAlgo is one of them). To do that he created the Java Matrix Benchmark. This is by far the most ambitious java linear algebra benchmarking suite available. As far as I know all the library (contestant) specific code has been written/reviewed by people with expert knowledge of the individual libraries. Several of those persons also had some influence on what/how to benchmark.
