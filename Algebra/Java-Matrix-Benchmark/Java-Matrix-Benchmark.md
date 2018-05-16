@@ -2,13 +2,7 @@
 
 The author of EJML benchmark his library against several other libraries (ojAlgo is one of them). To do that he created the Java Matrix Benchmark. This is by far the most ambitious java linear algebra benchmarking suite available. As far as I know all the library (contestant) specific code has been written/reviewed by people with expert knowledge of the individual libraries. Several of those persons also had some influence on what/how to benchmark.
 
-There is a newer version of the Java Matrix Benchmark [at GitHub](https://github.com/lessthanoptimal/Java-Matrix-Benchmark), but there has never been any results published from executions of that code base. (At the time this benchmark was executed it still wasn't 100% functional, but I believe it has been fixed since then.) The results published here are based on the older benchmarking code base.
-
-What I did (2015-07-03):
-
-1. Downloaded the test code and third party libraries from <http://code.google.com/p/java-matrix-benchmark/source/checkout>
-2. Updated all libraries to their latest released versions
-3. Ran the tests (takes about 2 weeks) and generated the charts.
+This is to my knowledge the first published results from the newer/updated version of the [Java Matrix Benchmark](https://github.com/lessthanoptimal/Java-Matrix-Benchmark). The benchmark execution was started 2018-04-04. It took about 6 weeks to run it.
 
 See the sidebar menu for links to pages with charts for the individual tests!
 
@@ -17,23 +11,24 @@ See the sidebar menu for links to pages with charts for the individual tests!
 Library | Version | Comment
 ----------------|----------------|----------------
 [Colt](https://dst.lbl.gov/ACSSoftware/colt/) | 1.2.0 |
-[Commons&nbsp;Math](http://commons.apache.org/proper/commons-math/) | 3.5 |
-[EJML](http://ejml.org/wiki/index.php?title=Main_Page) | 0.27 |
+[Commons&nbsp;Math](http://commons.apache.org/proper/commons-math/) | 3.6.1 |
+[EJML](http://ejml.org/wiki/index.php?title=Main_Page) | 0.33 |
 [JAMA](http://math.nist.gov/javanumerics/jama/) | 1.0.3 |
-[la4j](http://la4j.org) | 0.5.5 |
-[MTJ](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | Configured to run pure Java code.
-[ojAlgo](http://ojalgo.org) | 38.1 |
-[Parallel&nbsp;Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.10.1 | A classpath (class loading order) problem prevented Parallel Colt from functioning properly. In terms of practical results Parallel Colt cannot be included in this comparison. Therefore it has been removed from the summary chart above. Matrix multiplication are the only individual tests where it could participate (and it is included in those particular results charts). Parallel Colt has performed well in previous benchmark executions. (Update 2016-10-31: Just learned that 0.9.4 is the last "official" release, and that shouldn't have this problem.)
-[UJMP](https://ujmp.org) | 0.2.5 | UJMP is a kind of a meta library. It has optional dependecies on many (all) other libraries. Potentially it could always be as fast as the fastest library, but achieving that would require complex configuration and/or execution logic. Further it's been a while since UJMP released a new version (other than maven snapshot builds).
+[la4j](http://la4j.org) | 0.6.0 |
+[MTJ](https://github.com/fommil/matrix-toolkits-java) | 1.0.7 | Configured to run pure Java code.
+[ojAlgo](http://ojalgo.org) | 45.0.0 |
+[Parallel&nbsp;Colt](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | 0.9.4 |
+[UJMP](https://ujmp.org) | 0.3.0 | UJMP is a kind of a meta library. It has optional dependecies on many (all) the other libraries. Potentially it could always be as fast as the fastest library.
 
 #### Native Code Libraries
 
-This is a **Java** linear algebra benchmark, but it contains 2 libraries using native code. These are included in the benchmark calculations but not highlighted when presenting the results.
+This is a **Java** linear algebra benchmark, but it contains 3 libraries using native code. These are included in the benchmark calculations but not highlighted when presenting the results.
 
 Library | Version | Comment
 ----------------|----------------|----------------
-[jBLAS](http://jblas.org) | 1.2.4 | 
-[MTJ-N](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | MTJ configured to use native code. In this case Apple's vecLib framework - it is very fast. Running MTJ on a Linux box with some generally available native code library will NOT give you the same performance. It'll probably performance more like jBLAS.
+[jBLAS](http://jblas.org) | 1.2.4 | jBLAS comes packaged with it's own set of native libraries (I think). Don't know exactly what they are.
+[MTJ-N](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | MTJ configured to use native code. It can use different native libraries. In this case the system had openblas and atlas installed.
+[UJMP-N](https://ujmp.org) | 0.3.0 | UJMP configured to potentially use jBLAS or MTJ-N if those are available.
 
 For heavy weight operations on larger matrices using high quality native code (optimised for the specific hardware) will improve performance. With simpler operations (regardless of matrix size) or small matrices (regardless of operation) there is nothing to gain buy calling native code. When everything is to native code's advantage it can easily be 10x faster.
 
@@ -49,8 +44,13 @@ Each of these 2 charts can be drawn with or excluding the libraries using native
 
 ### Hardware & JVM
 
-MacPro, 2 x 2.26 GHz Quad-Core Intel Xeon, 12 GB 1066 MHz DDR3, OS X 10.10.4 (64-bit kernel), JVM 1.8.0_45-b14 64-bit
+Google Cloud Platform Compute Engine (n1-highmem-4 (4 vCPUs, 26 GB memory) with Intel Skylake processors)
+
+Java(TM) SE Runtime Environment (build 1.8.0_161-b12) 
 
 ### Benchmark Cases
 
 See the sidebar menu...
+
+
+There's more Java, performance and ojAlgo related stuff at [ojBlog](https://ojalgo.blogspot.com).
