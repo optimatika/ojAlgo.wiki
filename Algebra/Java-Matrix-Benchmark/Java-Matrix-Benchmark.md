@@ -1,4 +1,4 @@
-![Summary Performance (pure Java only)](http://www.ojalgo.org/generated/ejml/summary_size.png)
+![Summary Performance (pure Java only)](http://www.ojalgo.org/generated/ejml/summary_siz.png)
 
 The author of EJML benchmark his library against several other libraries (ojAlgo is one of them). To do that he created the Java Matrix Benchmark. This is by far the most ambitious java linear algebra benchmarking suite available. As far as I know all the library (contestant) specific code has been written/reviewed by people with expert knowledge of the individual libraries. Several of those persons also had some influence on what/how to benchmark.
 
@@ -27,7 +27,7 @@ This is a **Java** linear algebra benchmark, but it contains 3 libraries using n
 Library | Version | Comment
 ----------------|----------------|----------------
 [jBLAS](http://jblas.org) | 1.2.4 | jBLAS comes packaged with it's own set of native libraries (I think). Don't know exactly what they are.
-[MTJ-N](https://github.com/fommil/matrix-toolkits-java) | 1.0.3 | MTJ configured to use native code. It can use different native libraries. In this case the system had openblas and atlas installed.
+[MTJ-N](https://github.com/fommil/matrix-toolkits-java) | 1.0.7 | MTJ configured to use native code. It can use different native libraries. In this case the system had openblas and atlas installed.
 [UJMP-N](https://ujmp.org) | 0.3.0 | UJMP configured to potentially use jBLAS or MTJ-N if those are available.
 
 For heavy weight operations on larger matrices using high quality native code (optimised for the specific hardware) will improve performance. With simpler operations (regardless of matrix size) or small matrices (regardless of operation) there is nothing to gain buy calling native code. When everything is to native code's advantage it can easily be 10x faster.
