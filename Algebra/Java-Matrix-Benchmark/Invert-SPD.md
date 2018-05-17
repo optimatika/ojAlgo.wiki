@@ -1,4 +1,4 @@
-### Relative Performance
+
 ![Relative](http://ojalgo.org/generated/jmatbench/oracle8_april2018/relative/invertSymmPosDef.png)
 
 
