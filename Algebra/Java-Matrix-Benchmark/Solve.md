@@ -4,7 +4,7 @@
 
 ### Oracle JVM 9.0.4
 
-![Relative](http://ojalgo.org/generated/jmatbench/oracle9_april2018/relative/solveExact.png)
+![Relative](http://ojalgo.org/generated/jmatbench/oracle9_april2018/rel/solveExact.png)
 
 ### Azul JVM 1.8.0 Zing 18.05.0.0
 
