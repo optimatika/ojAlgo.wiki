@@ -1,10 +1,10 @@
-> Results/charts updated 2018-05-16
+> Results/charts updated 2018-05-31
 
 ![Summary Performance (pure Java only)](http://www.ojalgo.org/generated/jmatbench/oracle8_april2018/summary_size.png)
 
 The author of EJML benchmark his library against several other libraries (ojAlgo is one of them). To do that he created the Java Matrix Benchmark. This is by far the most ambitious java linear algebra benchmarking suite available. As far as I know all the library (contestant) specific code has been written/reviewed by people with expert knowledge of the individual libraries. Several of those persons also had some influence on what/how to benchmark.
 
-This is to my knowledge the first published results from the newer/updated version of the [Java Matrix Benchmark](https://github.com/lessthanoptimal/Java-Matrix-Benchmark). The benchmark execution was started 2018-04-04. It took about 6 weeks to run it.
+This is to my knowledge the first published results from the newer/updated version of the [Java Matrix Benchmark](https://github.com/lessthanoptimal/Java-Matrix-Benchmark). The benchmark execution was started 2018-04-04. It took more than 8 weeks to complete it. (There were some problems so parts had to re-executed.)
 
 See the sidebar menu for links to pages with charts for the individual tests!
 
@@ -44,9 +44,15 @@ If the curve for a specific library is not drawn at all it means that function i
 
 ### Hardware & JVM
 
+Actually the benchmark was executed 3 times using different JVM:s on otherwise identical cloud machines.
+
 Google Cloud Platform Compute Engine (n1-highmem-4 (4 vCPUs, 26 GB memory) with Intel Skylake processors)
 
-Java(TM) SE Runtime Environment (build 1.8.0_161-b12) 
+* Oracle JVM 1.8.0_161
+* Oracle JVM 9.0.4
+* Azul JVM 1.8.0 Zing 18.05.0.0
+
+The summary chart above shows the Oracle 1.8 results. That would be the most relevant JVM for most users. On each of the pages for the individual operations there are three charts shown. One for each of the JVM:s.
 
 ### Benchmark Cases
 
