@@ -8,6 +8,6 @@
 
 ### Azul JVM 1.8.0 Zing 18.05.0.0
 
-Coming soon...
+![Relative](http://ojalgo.org/generated/jmatbench/zing8_april2018/relative/solveOver.png)
 
 There's more Java, performance and ojAlgo related stuff at [ojBlog](https://ojalgo.blogspot.com).
