@@ -1,6 +1,7 @@
 import org.ojalgo.OjAlgoUtils;
 import org.ojalgo.RecoverableCondition;
 import org.ojalgo.matrix.BasicMatrix;
+import org.ojalgo.matrix.MatrixFactory;
 import org.ojalgo.matrix.PrimitiveMatrix;
 import org.ojalgo.matrix.decomposition.QR;
 import org.ojalgo.matrix.store.ElementsSupplier;
@@ -22,7 +23,7 @@ public final class GettingStarted {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
-        BasicMatrix.Factory<PrimitiveMatrix> matrixFactory =
+        MatrixFactory<Double, PrimitiveMatrix> matrixFactory =
                 PrimitiveMatrix.FACTORY;
         PhysicalStore.Factory<Double, PrimitiveDenseStore> storeFactory =
                 PrimitiveDenseStore.FACTORY;
@@ -143,7 +144,7 @@ public final class GettingStarted {
         // PhysicalStore instances are naturally mutable. If you want to set
         // or modify something - just do it
 
-        BasicMatrix.Builder<PrimitiveMatrix> matrixBuilder = matrixA.copy();
+        BasicMatrix.PhysicalBuilder<Double, PrimitiveMatrix> matrixBuilder = matrixA.copy();
         // PrimitiveMatrix is immutable. To modify anything, you need to copy
         // it to Builder instance.
 
@@ -170,7 +171,7 @@ public final class GettingStarted {
 
         // Since PrimitiveMatrix is immutable this has to be done via
         // a builder.
-        BasicMatrix.Builder<PrimitiveMatrix> matrixZBuilder =
+        BasicMatrix.PhysicalBuilder<Double, PrimitiveMatrix> matrixZBuilder =
                 matrixFactory.getBuilder(3, 3);
 
         for (int j = 0; j < 3; j++) {
