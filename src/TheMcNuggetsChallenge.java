@@ -8,7 +8,7 @@ import org.ojalgo.optimisation.Variable;
 public class TheMcNuggetsChallenge {
 
     public static void main(String[] args) {
-        
+
         BasicLogger.debug();
         BasicLogger.debug(TheMcNuggetsChallenge.class.getSimpleName());
         BasicLogger.debug(OjAlgoUtils.getTitle());

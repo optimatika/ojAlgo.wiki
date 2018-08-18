@@ -23,10 +23,8 @@ public final class GettingStarted {
         BasicLogger.debug(OjAlgoUtils.getDate());
         BasicLogger.debug();
 
-        MatrixFactory<Double, PrimitiveMatrix> matrixFactory =
-                PrimitiveMatrix.FACTORY;
-        PhysicalStore.Factory<Double, PrimitiveDenseStore> storeFactory =
-                PrimitiveDenseStore.FACTORY;
+        MatrixFactory<Double, PrimitiveMatrix> matrixFactory = PrimitiveMatrix.FACTORY;
+        PhysicalStore.Factory<Double, PrimitiveDenseStore> storeFactory = PrimitiveDenseStore.FACTORY;
         // BasicMatrix.Factory and PhysicalStore.Factory are very similar.
         // Every factory in ojAlgo that makes 2D-structures
         // extends/implements the same interface.
@@ -37,10 +35,8 @@ public final class GettingStarted {
         // A PrimitiveDenseStore is always a "full array". No smart data
         // structures here.
 
-        PrimitiveMatrix matrixB =
-                matrixFactory.makeFilled(5, 3, new Weibull(5.0, 2.0));
-        PrimitiveDenseStore storeB =
-                storeFactory.makeFilled(5, 3, new Weibull(5.0, 2.0));
+        PrimitiveMatrix matrixB = matrixFactory.makeFilled(5, 3, new Weibull(5.0, 2.0));
+        PrimitiveDenseStore storeB = storeFactory.makeFilled(5, 3, new Weibull(5.0, 2.0));
         // When you create a matrix with random elements you can specify
         // their distribution.
 
@@ -54,16 +50,14 @@ public final class GettingStarted {
         // Doing the same thing using PrimitiveDenseStore (MatrixStore) you
         // have options...
 
-        BasicLogger.debug("Different ways to do matrix multiplication with " +
-                "MatrixStore:s");
+        BasicLogger.debug("Different ways to do matrix multiplication with " + "MatrixStore:s");
         BasicLogger.debug();
 
         MatrixStore<Double> storeC = storeA.multiply(storeB);
         // One option is to do exactly what you did with PrimitiveMatrix.
         // The only difference is that the return type is MatrixStore rather
         // than PhysicalStore, PrimitiveDenseStore or whatever else you input.
-        BasicLogger.debug("MatrixStore MatrixStore#multiply(MatrixStore)",
-                storeC);
+        BasicLogger.debug("MatrixStore MatrixStore#multiply(MatrixStore)", storeC);
 
         PrimitiveDenseStore storeCPreallocated = storeFactory.makeZero(5, 3);
         // Another option is to first create the matrix that should hold the
@@ -71,9 +65,7 @@ public final class GettingStarted {
         storeA.multiply(storeB, storeCPreallocated);
         // and then perform the multiplication. This enables reusing memory
         // (the product matrix).
-        BasicLogger.debug(
-                "void MatrixStore#multiply(Access1D, ElementsConsumer)",
-                storeCPreallocated);
+        BasicLogger.debug("void MatrixStore#multiply(Access1D, ElementsConsumer)", storeCPreallocated);
 
         ElementsSupplier<Double> storeCSupplier = storeB.premultiply(storeA);
         // A third option is the premultiply method:
@@ -86,18 +78,13 @@ public final class GettingStarted {
         MatrixStore<Double> storeCLater = storeCSupplier.get();
         // The multiplication, and whatever additional operations you defined,
         // is performed when you call #get().
-        BasicLogger.debug(
-                "ElementsSupplier MatrixStore#premultiply(Access1D)",
-                storeCLater);
+        BasicLogger.debug("ElementsSupplier MatrixStore#premultiply(Access1D)", storeCLater);
 
         // A couple of more alternatives that will do the same thing.
         storeCPreallocated.fillByMultiplying(storeA, storeB);
-        BasicLogger.debug(
-                "void ElementsConsumer#fillByMultiplying(Access1D, Access1D)",
-                storeCLater);
+        BasicLogger.debug("void ElementsConsumer#fillByMultiplying(Access1D, Access1D)", storeCLater);
         storeCSupplier.supplyTo(storeCPreallocated);
-        BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)",
-                storeCLater);
+        BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)", storeCLater);
 
         matrixA.invert();
 
@@ -155,11 +142,7 @@ public final class GettingStarted {
 
         /* Creating matrices by explicitly setting all elements */
 
-        double[][] tmpData = {
-            {1.0, 2.0, 3.0},
-            {4.0, 5.0, 6.0},
-            {7.0, 8.0, 9.0}
-        };
+        double[][] tmpData = { { 1.0, 2.0, 3.0 }, { 4.0, 5.0, 6.0 }, { 7.0, 8.0, 9.0 } };
 
         matrixFactory.rows(tmpData);
         storeFactory.rows(tmpData);
@@ -171,8 +154,7 @@ public final class GettingStarted {
 
         // Since PrimitiveMatrix is immutable this has to be done via
         // a builder.
-        BasicMatrix.PhysicalBuilder<Double, PrimitiveMatrix> matrixZBuilder =
-                matrixFactory.getBuilder(3, 3);
+        BasicMatrix.PhysicalBuilder<Double, PrimitiveMatrix> matrixZBuilder = matrixFactory.getBuilder(3, 3);
 
         for (int j = 0; j < 3; j++) {
             for (int i = 0; i < 3; i++) {
