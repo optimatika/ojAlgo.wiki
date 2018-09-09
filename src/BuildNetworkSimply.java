@@ -39,12 +39,12 @@ import org.ojalgo.structure.MatrixView;
 
 public class BuildNetworkSimply {
 
-    public static final String OUTPUT_TEST_IMAGES = "./data/images/test/";
-    public static final String OUTPUT_TRAINING_IMAGES = "./data/images/training/";
-    public static final String TEST_IMAGES = "/Users/apete/Developer/optimatika_ws/mnist-reader/data/t10k-images-idx3-ubyte";
-    public static final String TEST_LABELS = "/Users/apete/Developer/optimatika_ws/mnist-reader/data/t10k-labels-idx1-ubyte";
-    public static final String TRAINING_IMAGES = "/Users/apete/Developer/optimatika_ws/mnist-reader/data/train-images-idx3-ubyte";
-    public static final String TRAINING_LABELS = "/Users/apete/Developer/optimatika_ws/mnist-reader/data/train-labels-idx1-ubyte";
+    static final String OUTPUT_TEST_IMAGES = "/Users/apete/Developer/data/images/test/";
+    static final String OUTPUT_TRAINING_IMAGES = "/Users/apete/Developer/data/images/training/";
+    static final String TEST_IMAGES = "/Users/apete/Developer/data/t10k-images-idx3-ubyte";
+    static final String TEST_LABELS = "/Users/apete/Developer/data/t10k-labels-idx1-ubyte";
+    static final String TRAINING_IMAGES = "/Users/apete/Developer/data/train-images-idx3-ubyte";
+    static final String TRAINING_LABELS = "/Users/apete/Developer/data/train-labels-idx1-ubyte";
 
     public static void main(final String[] args) throws IOException {
 
@@ -55,20 +55,20 @@ public class BuildNetworkSimply {
 
         builder.activators(ANN.Activator.SIGMOID, ANN.Activator.SOFTMAX).error(ANN.Error.CROSS_ENTROPY).randomise().rate(0.05);
 
-        ArrayAnyD<Double> traininngLabels = IDX.parse(TRAINING_LABELS);
-        ArrayAnyD<Double> traininngImages = IDX.parse(TRAINING_IMAGES);
-        traininngImages.modifyAll(PrimitiveFunction.DIVIDE.second(255));
+        ArrayAnyD<Double> trainingLabels = IDX.parse(TRAINING_LABELS);
+        ArrayAnyD<Double> trainingImages = IDX.parse(TRAINING_IMAGES);
+        trainingImages.modifyAll(PrimitiveFunction.DIVIDE.second(255));
 
         PrimitiveDenseStore input = PrimitiveDenseStore.FACTORY.makeZero(28, 28);
         PrimitiveDenseStore output = PrimitiveDenseStore.FACTORY.makeZero(10, 1);
 
         for (int l = 0; l < 10; l++) {
-            for (MatrixView<Double> imageData : traininngImages.matrices()) {
+            for (MatrixView<Double> imageData : trainingImages.matrices()) {
                 long imageIndex = imageData.index();
 
                 input.fillMatching(imageData);
 
-                long digitIndex = traininngLabels.longValue(imageIndex);
+                long digitIndex = trainingLabels.longValue(imageIndex);
                 output.fillAll(PrimitiveMath.ZERO);
                 output.set(digitIndex, PrimitiveMath.ONE);
 
@@ -80,7 +80,6 @@ public class BuildNetworkSimply {
             }
         }
 
-        
         ArtificialNeuralNetwork network = builder.get();
 
         ArrayAnyD<Double> testLabels = IDX.parse(TEST_LABELS);
@@ -99,16 +98,16 @@ public class BuildNetworkSimply {
             long expected = testLabels.longValue(imageIndex);
             long actual = output.indexOfLargest();
 
-            if (imageIndex < numberToPrint) {
-                BasicLogger.debug("");
-                BasicLogger.debug("Image {}: {} <=> {}", imageIndex, expected, actual);
-                IDX.print(input, BasicLogger.DEBUG, true, 1.0);
-            }
-
             if (actual == expected) {
                 right++;
             } else {
                 wrong++;
+            }
+
+            if (imageIndex < numberToPrint) {
+                BasicLogger.debug("");
+                BasicLogger.debug("Image {}: {} <=> {}", imageIndex, expected, actual);
+                IDX.print(input, BasicLogger.DEBUG, true, 1.0);
             }
 
             if (generateImages) {
@@ -130,9 +129,10 @@ public class BuildNetworkSimply {
 
         for (int i = 0; i < imageData.countRows(); i++) {
             for (int j = 0; j < imageData.countColumns(); j++) {
-                // The colours are stored inverted in the idx files (255 means "ink"
+                // The colours are stored inverted in the IDX-files (255 means "ink"
                 // and 0 means "no ink". In computer graphics 255 usually means "white"
-                // and 0 "black".)
+                // and 0 "black".) In addition the image data has already been rescaled
+                // to be in the range [0,1]. That's why...
                 int gray = (int) (255.0 * (1.0 - imageData.doubleValue(i, j)));
                 int rgb = 0xFF000000 | (gray << 16) | (gray << 8) | gray;
                 image.setRGB(i, j, rgb);
