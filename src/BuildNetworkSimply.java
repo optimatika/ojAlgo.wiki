@@ -51,7 +51,7 @@ public class BuildNetworkSimply {
         boolean generateImages = false;
         int numberToPrint = 10;
 
-        NetworkBuilder builder = ArtificialNeuralNetwork.builder(28 * 28, 100, 10);
+        NetworkBuilder builder = ArtificialNeuralNetwork.builder(28 * 28, 200, 10);
 
         builder.activators(ANN.Activator.SIGMOID, ANN.Activator.SOFTMAX).error(ANN.Error.CROSS_ENTROPY).randomise().rate(0.05);
 
