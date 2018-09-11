@@ -20,6 +20,10 @@ Welcome to the ojAlgo wiki!
 * [Optimisation Modelling Advice](Optimisation-Modelling-Advice)
 * [The McNuggets Challenge](The-McNuggets-Challenge)
 
+## AI / Machine Learning
+
+* [Artificial Neural Networks](Artificial Neural Networks)
+
 ## Finance
 
 * [Financial Data](Financial-Data)
