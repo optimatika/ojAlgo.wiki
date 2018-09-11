@@ -22,7 +22,7 @@ Welcome to the ojAlgo wiki!
 
 ## AI / Machine Learning
 
-* [Artificial Neural Networks](Artificial Neural Networks)
+* [Artificial Neural Networks](Artificial-Neural-Networks)
 
 ## Finance
 
