@@ -23,7 +23,3 @@ SVD & EvD
 
 * [SVD](SVD) 
 * [EvD-symmetric](EvD-symmetric)
-
-///////77878
-98bjhbkjb
-
