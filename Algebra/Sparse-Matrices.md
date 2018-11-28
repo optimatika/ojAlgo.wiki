@@ -6,7 +6,6 @@ The execution times are significantly different for the various matrix multiplic
 
 ## Example code
 ```java
-import java.time.Instant;
 import java.util.Random;
 
 import org.ojalgo.OjAlgoUtils;
@@ -18,11 +17,12 @@ import org.ojalgo.matrix.store.SparseStore;
 import org.ojalgo.matrix.task.iterative.ConjugateGradientSolver;
 import org.ojalgo.netio.BasicLogger;
 import org.ojalgo.series.BasicSeries;
+import org.ojalgo.type.CalendarDateUnit;
 import org.ojalgo.type.Stopwatch;
 
 public class SparseMatrices {
 
-    private static final String NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN = "{} non-zeroes out of {} matrix elements calculated in {}";
+    private static final String NON_ZEROS = "{} non-zeroes out of {} matrix elements calculated in {}";
     private static final Random RANDOM = new Random();
 
     public static void main(final String[] args) {
@@ -62,7 +62,6 @@ public class SparseMatrices {
         BasicLogger.debug("Sparse-Sparse multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxB, mtrxC);
-        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
 
         // It's the left matrix that decides the multiplication algorithm,
         // and it knows nothing about the input/right matrix other than that it implements the required interface.
@@ -74,7 +73,7 @@ public class SparseMatrices {
         BasicLogger.debug("Sparse-Identity multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxI, mtrxC);
-        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+        BasicLogger.debug(NON_ZEROS, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop(CalendarDateUnit.MILLIS));
 
         // ...or an all zeros matrix...
 
@@ -82,7 +81,7 @@ public class SparseMatrices {
         BasicLogger.debug("Sparse-Zero multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxZ, mtrxC);
-        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+        BasicLogger.debug(NON_ZEROS, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop(CalendarDateUnit.MILLIS));
 
         // What if we turn things around so that the identity or zero matrices become "this" (the left matrix)?
 
@@ -90,13 +89,13 @@ public class SparseMatrices {
         BasicLogger.debug("Identity-Sparse multiplication");
         stopwatch.reset();
         mtrxI.multiply(mtrxB, mtrxC);
-        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+        BasicLogger.debug(NON_ZEROS, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop(CalendarDateUnit.MILLIS));
 
         BasicLogger.debug();
         BasicLogger.debug("Zero-Sparse multiplication");
         stopwatch.reset();
         mtrxZ.multiply(mtrxB, mtrxC);
-        BasicLogger.debug(NON_ZEROES_OUT_OF_MATRIX_ELEMENTS_CALCULATED_IN, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop());
+        BasicLogger.debug(NON_ZEROS, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop(CalendarDateUnit.MILLIS));
 
         // Q: Why create identity and zero matrices?
         // A: The can be used as building blocks for larger logical structures.
@@ -109,18 +108,15 @@ public class SparseMatrices {
         BasicLogger.debug("Scale logical structure");
         stopwatch.reset();
         final MatrixStore<Double> mtrxScaled = mtrxL.multiply(3.14);
-        BasicLogger.debug("{} x {} matrix scaled in {}", mtrxScaled.countRows(), mtrxScaled.countColumns(), stopwatch.stop());
+        BasicLogger.debug("{} x {} matrix scaled in {}", mtrxScaled.countRows(), mtrxScaled.countColumns(), stopwatch.stop(CalendarDateUnit.MILLIS));
 
         // By now we would have passed 1TB, if dense
 
-        // SparseStore is backed by ojAlgo's SparseArray implementation
-        final SparseArray<Double> array = SparseArray.factory(Primitive64Array.FACTORY, dim).make();
+        SparseArray.factory(Primitive64Array.FACTORY, dim).make();
 
-        // Other types that are backed by SparseArray include
-        final LongToNumberMap<Double> map = LongToNumberMap.factory(Primitive64Array.FACTORY).make();
-        final BasicSeries<Instant, Double> series = BasicSeries.INSTANT.build(Primitive64Array.FACTORY);
-        final ConjugateGradientSolver solver = new ConjugateGradientSolver();
-        // ...and others.
+        LongToNumberMap.factory(Primitive64Array.FACTORY).make();
+        BasicSeries.INSTANT.build(Primitive64Array.FACTORY);
+        new ConjugateGradientSolver();
 
     }
 
@@ -130,26 +126,26 @@ public class SparseMatrices {
 ```
 SparseMatrices
 ojAlgo
-2017-08-13
+2018-11-28
 
 
 Sparse-Sparse multiplication
-100793 non-zeroes out of 10000000000 matrix elements calculated in 11254.184933ms
+100229 non-zeroes out of 10000000000 matrix elements calculated in 74.31452ms
 
 Sparse-Identity multiplication
-100000 non-zeroes out of 10000000000 matrix elements calculated in 2505.734994ms
+100000 non-zeroes out of 10000000000 matrix elements calculated in 38.795206ms
 
 Sparse-Zero multiplication
-0 non-zeroes out of 10000000000 matrix elements calculated in 31.577478ms
+0 non-zeroes out of 10000000000 matrix elements calculated in 17.416432ms
 
 Identity-Sparse multiplication
-100000 non-zeroes out of 10000000000 matrix elements calculated in 18.031377ms
+100000 non-zeroes out of 10000000000 matrix elements calculated in 20.767379ms
 
 Zero-Sparse multiplication
-0 non-zeroes out of 10000000000 matrix elements calculated in 0.240624ms
+0 non-zeroes out of 10000000000 matrix elements calculated in 0.16202ms
 
 Scale logical structure
-200000 x 200000 matrix scaled in 48.686804ms
+200000 x 200000 matrix scaled in 36.359936ms
 ```
 
 To more precisely exploit special structures you may want to [create a custom MatrixStore implemenation](Create-Custom-MatrixStore).
