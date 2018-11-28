@@ -62,6 +62,7 @@ public class SparseMatrices {
         BasicLogger.debug("Sparse-Sparse multiplication");
         stopwatch.reset();
         mtrxA.multiply(mtrxB, mtrxC);
+        BasicLogger.debug(NON_ZEROS, mtrxC.nonzeros().estimateSize(), mtrxC.count(), stopwatch.stop(CalendarDateUnit.MILLIS));
 
         // It's the left matrix that decides the multiplication algorithm,
         // and it knows nothing about the input/right matrix other than that it implements the required interface.
