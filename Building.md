@@ -37,3 +37,19 @@ In the future it is desirable to integrate test execution with the build process
 * There are tests that download data from Yahoo Finance and Google Finance. With no access to the Internet these tests fail. Further some tests actually compare data from Google and Yahoo. At times they return different data when it should be the same - and that fails a tests.
 
 Although ojAlgo (still) construct test cases JUnit3-style, you need JUnit 4.+ on your classpath to compile and run the test cases.
+
+##
+
+Do NOT use anything deprecated - it will be removed very soon! Most of what was deprecated at the time of the last release has already been removed. Removing something that was already deprecated is not mentioned in the changelog. If you're lagging behind and need to update over several versions it is recommended that you upgrade incrementally to each intermediate version (and finally to the latest snapshot).
+
+## Older versions
+
+The CVS repository at [SourceForge](http://sourceforge.net/p/ojalgo/code/) contains unbroken history since project start 2003-04-16 up until the release of v42. All released versions (v1 to v42) have a tag/version in that repository. The naming convention for those tags have, however, changed over the years. Here's a table over tag names associted with the releases.
+
+Release Version | CVS tag/version
+----------------|----------------
+1 | jar_1_0
+2 | jar_2
+3 - 31 | Version3, Version4, Version5 ... Version31
+32 - 42 | v32, v33, v34...
+43 - ... | CVS repository no longer updated
