@@ -1,1 +1,1 @@
-[Home](Home) | [Linear Algebra](Linear-Algebra) | [Optimisation](Optimisation) | [Changelog](Changelog)
+[Home](Home) | [Linear Algebra](Linear-Algebra) | [Optimisation](Optimisation) | [Changelog](https://github.com/optimatika/ojAlgo/blob/develop/CHANGELOG.md)
