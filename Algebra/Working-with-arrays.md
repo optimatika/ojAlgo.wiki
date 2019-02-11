@@ -2,6 +2,12 @@ In the org.ojalgo.array package there are classes supporting 1, 2 or “any” d
 
 Further the `array` package contain `List` and `Map` implementations backed by the array classes.
 
+
+<div>
+<script src="https://gist.github.com/apete/b3278dc2f8c2db6a00369c211ba321db.js?file=TrainingANN.java"></script>
+</div>
+
+
 ## Example code
 ```java
 import java.math.BigDecimal;
