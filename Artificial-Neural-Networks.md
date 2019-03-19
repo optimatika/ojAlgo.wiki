@@ -1,3 +1,7 @@
+An updated version of this page can be found at http://www.ojalgo.org/2018/09/introducing-artificial-neural-networks-with-ojalgo/
+
+***
+
 To demonstrate how to use ojAlgo's Neural Network feature this example constructs a network to interpret the [THE MNIST DATABASE of handwritten digits](http://yann.lecun.com/exdb/mnist/).
 
 To run the tests you have to download that data yourself and update the paths in the example code.
