@@ -1,5 +1,5 @@
 We're often asked about how large problems/models the ojAlgo mathematical programming solvers can handle.
-In particular we get this question in relation to the [MarkowitzModel](http://ojalgo.org/generated/org/ojalgo/finance/portfolio/MarkowitzModel.html) class.
+In particular we get this question in relation to the [MarkowitzModel](http://generated.ojalgo.org/org/ojalgo/finance/portfolio/MarkowitzModel.html) class.
 
 To examine this we've created this simple test. It creates a simplified streamlined version of a Markowitz portfolio
 optimisation model.

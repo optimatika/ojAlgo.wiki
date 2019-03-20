@@ -1,6 +1,6 @@
 A relatively new design feature of ojAlgo is the functionality provided by the ElementsSupplier and ElementsConsumer interfaces - they bring important benefits.
 
-Primarily they make it possible to setup chains of operations and have those executed all at once without the need to allocate memory for intermediate results. Further the end result can be "consumed" by predefined memory structures. The chain of operations are encapsulated by [ElementsSupplier](http://ojalgo.org/generated/org/ojalgo/matrix/store/ElementsSupplier.html) instances and [ElementsConsumer](http://ojalgo.org/generated/org/ojalgo/matrix/store/ElementsConsumer.html):s are the memory structures that accept/receive results.
+Primarily they make it possible to setup chains of operations and have those executed all at once without the need to allocate memory for intermediate results. Further the end result can be "consumed" by predefined memory structures. The chain of operations are encapsulated by [ElementsSupplier](http://generated.ojalgo.org/org/ojalgo/matrix/store/ElementsSupplier.html) instances and [ElementsConsumer](http://generated.ojalgo.org/org/ojalgo/matrix/store/ElementsConsumer.html):s are the memory structures that accept/receive results.
 
 ## Example code
 ```java

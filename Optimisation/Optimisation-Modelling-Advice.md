@@ -2,7 +2,7 @@ Advice on constructing mathematical programming models with ojAlgo
 
 ### 1. Use ExpressionsBasedModel
 
-Don't use the various solvers directly. [ExpressionsBasedModel](http://ojalgo.org/generated/org/ojalgo/optimisation/ExpressionsBasedModel.html) should always be your starting point. Be sure to read its documentation and have a look at [The Diet Problem](The-Diet-Problem) example.
+Don't use the various solvers directly. [ExpressionsBasedModel](http://generated.ojalgo.org/org/ojalgo/optimisation/ExpressionsBasedModel.html) should always be your starting point. Be sure to read its documentation and have a look at [The Diet Problem](The-Diet-Problem) example.
 
 If you need to solve a large number of small models; then maybe bypassing ExpressionsBasedModel is preferable. In this case it is still recommended that you start using ExpressionsBasedModel, and get rid of it later. 
 
