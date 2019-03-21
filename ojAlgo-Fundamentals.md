@@ -1,3 +1,7 @@
+There is an updated version of this info at: http://www.ojalgo.org/2019/03/linear-algebra-introduction/
+
+***
+
 A short guide on ojAlgo's various array, vector and matrix classes to help you get started.
 
 ## The Very Basics
