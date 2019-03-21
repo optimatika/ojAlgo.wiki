@@ -1,3 +1,7 @@
+There is an updated version of this info at: http://www.ojalgo.org/2019/03/linear-algebra-introduction/
+
+***
+
 The linear algebra part of ojAlgo is one of its main attractions as well as an essential component to the other parts. It’s not difficult to use at all, but to fully exploit its capabilities there are a few things you need to know.
 
 The `BasicMatrix` interface and its 3 implementations, `BigMatrix`, `ComplexMatrix` and `PrimitiveMatrix`, is what most new users find when they’re looking for “ojAlgo’s matrix class”, but there are actually two matrix implementation layers in ojAlgo. There’s the [BasicMatrix](http://generated.ojalgo.org/org/ojalgo/matrix/BasicMatrix.html) interface and its implementations as well as the [MatrixStore](http://generated.ojalgo.org/org/ojalgo/matrix/store/MatrixStore.html)/[PhysicalStore](http://generated.ojalgo.org/org/ojalgo/matrix/store/PhysicalStore.html) family of interfaces and classes.
