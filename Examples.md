@@ -1,3 +1,7 @@
+We're in the process of migrating all wiki contents to ojAlgo's new web site. All example code is available here: http://www.ojalgo.org/2018/09/ojalgo-examples/
+
+***
+
 ## Linear Algebra / Basics
 
 * [Getting Started](Getting-Started)
