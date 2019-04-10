@@ -1,4 +1,4 @@
-We're in the process of migrating all wiki contents to ojAlgo's new web site. All example code is available here: http://www.ojalgo.org/2018/09/ojalgo-examples/
+We're in the process of migrating all wiki contents to ojAlgo's new web site. All example code is available here: https://www.ojalgo.org/code-examples/
 
 ***
 
