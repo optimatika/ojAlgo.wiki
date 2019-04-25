@@ -1,3 +1,7 @@
+We're in the process of migrating all wiki contents to ojAlgo's new web site: http://www.ojalgo.org/
+
+***
+
 There are two different/parallel ways to build ojAlgo, an Ant script and a Maven configuration. They have different requirements and produce slightly different results.
 
 ojAlgo has zero dependencies (other than JUnit for the unit tests) and there are absolutely no tricks involved in compiling the code. You don't really need a build system to build ojAlgo...
