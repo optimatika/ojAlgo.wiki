@@ -115,10 +115,10 @@ public final class GettingStarted {
         storeCPreallocated.fillByMultiplying(storeA, storeB);
         BasicLogger.debug(
                 "void ElementsConsumer#fillByMultiplying(Access1D, Access1D)",
-                storeCLater);
+                storeCPreallocated);
         storeCSupplier.supplyTo(storeCPreallocated);
         BasicLogger.debug("void ElementsSupplier#supplyTo(ElementsConsumer)",
-                storeCLater);
+                storeCPreallocated);
 
         matrixA.invert();
 
