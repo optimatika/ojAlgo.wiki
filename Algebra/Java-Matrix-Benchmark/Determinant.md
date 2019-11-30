@@ -10,4 +10,4 @@
 
 ![Relative](http://generated.ojalgo.org/jmatbench/oracle9_april2018/rel/det.png)
 
-There's more Java, performance and ojAlgo related stuff at [ojBlog](https://ojalgo.blogspot.com).
+There's more Java, performance and ojAlgo related stuff at [the ojAlgo blog](https://www.ojalgo.org).

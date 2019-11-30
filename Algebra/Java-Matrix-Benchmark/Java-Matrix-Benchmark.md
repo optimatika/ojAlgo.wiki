@@ -58,5 +58,4 @@ The summary chart above shows the Oracle 1.8 results. That would be the most rel
 
 See the sidebar menu...
 
-
-There's more Java, performance and ojAlgo related stuff at [ojBlog](https://ojalgo.blogspot.com).
+There's more Java, performance and ojAlgo related stuff at [the ojAlgo blog](https://www.ojalgo.org).
