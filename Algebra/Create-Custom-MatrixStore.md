@@ -1,3 +1,7 @@
+An updated version of this page can be found at https://www.ojalgo.org/2020/09/sparse-and-special-structure-matrices/
+
+***
+
 ojAlgo's MatrixStore interface largely defines what you can do with matrices, and the various implementations store the elements differently. There's a whole collection of implementations already in ojAlgo, but maybe you want to implement another one exploiting some special structure.
 
 Here's an example how to implement a simple eye matrix. From this it should be possible to deduce how to implement any other special structered matrix.
