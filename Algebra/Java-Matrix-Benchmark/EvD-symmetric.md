@@ -1,3 +1,5 @@
+> There are newer results available at https://github.com/optimatika/ojAlgo/wiki/Java-Matrix-Benchmark
+
 ### Oracle JVM 1.8.0_161
 
 ![Relative](http://generated.ojalgo.org/jmatbench/oracle8_april2018/relative/eigSymm.png)

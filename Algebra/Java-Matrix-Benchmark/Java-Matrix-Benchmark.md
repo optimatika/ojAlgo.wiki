@@ -1,4 +1,4 @@
-> Results/charts updated 2018-06-05
+> There are newer results available at https://github.com/optimatika/ojAlgo/wiki/Java-Matrix-Benchmark
 
 ![Summary Performance (pure Java only)](http://www.ojalgo.org/generated/jmatbench/oracle8_april2018/summary_size.png)
 
