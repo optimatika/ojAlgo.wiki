@@ -1,3 +1,5 @@
+There is an updated version of this at https://www.ojalgo.org/2022/05/iterative-solver-comparison/
+
 Via Google you may find  [linAlg34.pdf](https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxjbGFzczIwNjI1NWNtdXxneDo1ODhmNmM3MWUzOTI5YzY0) that I believe originates from the University of Oxford. Among other things it describes the Jacobi and Gauss-Seidel methods, and contain a detailed comparison of the two. That comparison is in part reproduced here using the built in ojAlgo iterative solvers.
 
 Further the Gauss-Seidel solver is compared to the Conjugate Gradient solver using a small example from Hestenes and Steifel's original paper from 1952.
